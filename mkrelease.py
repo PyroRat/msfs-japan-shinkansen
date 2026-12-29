@@ -7,7 +7,7 @@ F=sorted(os.path.relpath(os.path.join(r,f),P).replace(os.sep,'/') for r,_,fs in 
 L=[dict(path=f,size=os.path.getsize(f'{P}/{f}'),date=134429680000000000) for f in F]; w(P+'/layout.json',dict(content=L))
 w(P+'/manifest.json',{'dependencies':[],'content_type':'SCENERY','title':'Tokaido Shinkansen N700S','manufacturer':'','creator':'N700S Project','package_version':V,'minimum_game_version':'1.9.37','minimum_compatibility_version':'9.35.0.265','export_type':'Community','builder':'Microsoft Flight Simulator 2024','package_order_hint':'CUSTOM_LOCAL_SCENERY','release_notes':{'neutral':{'LastUpdate':'','OlderHistory':''}},'total_package_size':str(sum(x['size'] for x in L)).zfill(20)})
 # checks
-bg=[f for f in F if f.lower().endswith('.bgl')]; assert len(bg)==11,bg; idx=open(P+'/bglIndex.bout','rb').read()
+bg=[f for f in F if f.lower().endswith('.bgl')]; assert len(bg)==15,bg; idx=open(P+'/bglIndex.bout','rb').read()
 for f in bg: assert f.replace('/','\\').lower().encode() in idx.lower(),f
 bad=[f for f in F if any(k in f.lower() for k in('test','soundai','.wav','.pck'))]; assert not bad,bad
 import re

@@ -1,13 +1,14 @@
 """Overture/OSM rail segments -> two directed track centre lines with tunnel / bridge flags"""
-import sys,pyarrow.parquet as pq,shapely,numpy as np,heapq,collections,pickle
+import sys,os,pyarrow.parquet as pq,shapely,numpy as np,heapq,collections,pickle
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"../infra")); import section as sec; onmain=lambda n:any(x in n for x in sec.C["osm"])
 from shapely.ops import substring
 R=6371008.8
 t=pq.read_table(sys.argv[1]).to_pylist(); nm=lambda r:(r['names'] or {}).get('primary') or ''
-near=shapely.union_all([shapely.from_wkb(r['geometry']) for r in t if '東海道新幹線' in nm(r)]).buffer(.0012).union(shapely.Point(135.4985,34.7332).buffer(.006))
+near=shapely.union_all([shapely.from_wkb(r['geometry']) for r in t if onmain(nm(r))]).buffer(.0012).union(shapely.Point(135.4985,34.7332).buffer(.006))
 G=collections.defaultdict(list); n=0
 for r in t:
     if r['class']!='standard_gauge': continue
-    g=shapely.from_wkb(r['geometry']); main='東海道新幹線' in nm(r)
+    g=shapely.from_wkb(r['geometry']); main=onmain(nm(r))
     if not main and not ('新幹線' in nm(r) and g.within(near)): 
         if nm(r) or not g.within(near): continue
     P=np.array(g.coords); dP=np.diff(P,axis=0); seg=np.r_[0,np.cumsum(np.hypot(dP[:,0]*np.cos(np.radians(P[:-1,1])),dP[:,1]))]; L=seg[-1]   # connector 'at' is a length share
@@ -39,7 +40,9 @@ def path(src,dst):
             if d+w<D.get(e[0],9e9): D[e[0]]=d+w; prev[e[0]]=(k,e); heapq.heappush(Q,(d+w,e[0]))
     print('no path; furthest',min((pos[k] for k in D),key=lambda p:p[0]),max((pos[k] for k in D),key=lambda p:p[0]))
 nr=lambda lon,lat,r:[k for k,p in pos.items() if np.hypot(p[0]-lon,p[1]-lat)<r]
-A=nr(139.7690,35.6828,.0018); B=nr(135.4955,34.7330,.0022); print(len(A),len(B))
+if sec.NAME=='tokaido': A=nr(139.7690,35.6828,.0018); B=nr(135.4955,34.7330,.0022)
+else: x0,x1,y0,y1=sec.C['b']; mn={k for k,v in G.items() for e in v if e[6]}; A=[k for k in nr(*sec.C['a']) if k in mn]; B=[k for k in mn if x0<pos[k][0]<x1 and y0<pos[k][1]<y1]
+print(len(A),len(B))
 out={}
 for name,s,d in(('down',A,B),('up',B,A)):
     e=path(s,d)
@@ -56,4 +59,4 @@ for name,s,d in(('down',A,B),('up',B,A)):
     k=np.r_[True,np.hypot(*np.diff(P,axis=0).T)>1e-8]; P,F=P[k],F[k]
     la=np.radians(P[:,1]); ds=np.hypot(np.diff(P[:,0])*np.cos(la[:-1]),np.diff(P[:,1]))*np.pi/180*R
     print(name,len(P),'km',ds.sum()/1e3,'max gap m',ds.max(),'tunnel km',ds[(F[:-1]&1)>0].sum()/1e3,'bridge km',ds[(F[:-1]&2)>0].sum()/1e3, P[0],P[-1]); out[name]=(P,F)
-pickle.dump(out,open('route1.pkl','wb'))
+pickle.dump(out,open(os.path.basename(sec.C['route']),'wb'))
