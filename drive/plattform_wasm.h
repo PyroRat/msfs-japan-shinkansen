@@ -38,6 +38,8 @@ static HRESULT AIRemoveObject(HANDLE h,DWORD o,DWORD r){return SimConnect_AIRemo
 static HRESULT MapClientEventToSimEvent(HANDLE h,DWORD e,const char*n){return SimConnect_MapClientEventToSimEvent(h,e,n);}
 static HRESULT TransmitClientEvent(HANDLE h,DWORD o,DWORD e,DWORD d,DWORD g,DWORD f){return SimConnect_TransmitClientEvent(h,o,e,d,g,f);}
 static HRESULT SubscribeToSystemEvent(HANDLE h,DWORD e,const char*n){return SimConnect_SubscribeToSystemEvent(h,e,n);}
+static void openClock(HANDLE h,DWORD id,DWORD def,DWORD n){ SimConnect_MapClientDataNameToID(h,"N700S_CLOCK",id); SimConnect_CreateClientData(h,id,n,SIMCONNECT_CREATE_CLIENT_DATA_FLAG_READ_ONLY); SimConnect_AddToClientDataDefinition(h,def,0,n,0,SC_UNUSED); }      // read by the sound program, see engine.cpp
+static void SetClientData(HANDLE h,DWORD id,DWORD def,DWORD n,void*p){ SimConnect_SetClientData(h,id,def,SIMCONNECT_CLIENT_DATA_SET_FLAG_DEFAULT,0,n,p); }
 static void gotCamera(const SC_CAMERA*c); static bool inJapan(double a,double o);
 static HRESULT CameraGet(HANDLE,DWORD ref){ FsCameraData d={}; if(!fsCameraGet((int)ref,&d))return -1; const double g=57.29577951308232; double v[3]={d.position.x,d.position.y,d.position.z}; int la=0,lo=1; double f=1;    // the order and unit of the three values are not documented, so look for the pair that lies in Japan
     for(double u:{1.,g})for(int a=0;a<3;a++)for(int o=0;o<3;o++)if(a!=o&&inJapan(v[a]*u,v[o]*u)){la=a;lo=o;f=u;goto found;} found:

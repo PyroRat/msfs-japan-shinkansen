@@ -1,13 +1,36 @@
-"""line.pkl -> n700s_route.bin (N7R3): as before, but with all stations: stopping node, flags (1 every train stops, 2 stopping trains use the side track), platform range along the track"""
-import pickle,struct,numpy as np
-L=pickle.load(open('line.pkl','rb')); END=L['q'][-1]; STEP=10.
-with open('n700s_route3.bin','wb') as f:
+"""line.pkl + sanyo_line.pkl -> ../drive/run/n700s_route.bin (N7R3), n700s_bahnhof.txt and ../efb/strecke.json. Run it after place.py of every section.
+Track: position, height, speed limit, tunnel flag every 10 m. Stations: stopping node, flags (1 every train stops, 2 stopping trains use the side track), platform range along the track.
+The nodes of the older section are taken over as they are, because the platform gates stand at them; the new one goes on in the same 10 m grid."""
+import pickle,struct,json,numpy as np
+STEP=10.; SEC=[pickle.load(open(f,'rb')) for f in('line.pkl','sanyo_line.pkl')]; T=[]
+def part(L,d):
+    k=L['tr'][d]; END=L['q'][-1]; at=lambda e:float(np.interp(e,k['c'],k['s'])); S=[]; old=dict(k['stops'])
+    for x in(L['stn'] if d==0 else L['stn'][::-1]):
+        e=x['c'] if d==0 else END-x['c']; node=int(round(at(e+187.5)/STEP)); assert old.get(x['name'],node)==node; S.append((x['name'],node,(x['type']=='S')|(0 if x['near'] else 2),at(e-x['mod']*12.5),at(e+x['mod']*12.5)))
+    return k,S
+for d in(0,1):
+    P=[part(L,d) for L in(SEC if d==0 else SEC[::-1])]; n0=len(P[0][0]['s']); g,z,v,tun=[np.concatenate([k[c] for k,_ in P]) for c in('g','z','v','tun')]
+    S=P[0][1]+[(a,n+n0,f,lo+n0*STEP,hi+n0*STEP) for a,n,f,lo,hi in P[1][1]]; v=v.astype(float)
+    for i in range(1,len(v)): v[i]=min(v[i],np.sqrt(v[i-1]**2+2*max(.65*(1-(v[i-1]/95)**1.5),.12)*STEP))              # speeding up and braking across the seam
+    for i in range(len(v)-2,-1,-1): v[i]=min(v[i],np.sqrt(v[i+1]**2+2*.6*STEP))
+    w=np.hypot(np.diff(g[:,0])*np.cos(np.radians(g[:-1,1])),np.diff(g[:,1]))*111195.; j=slice(n0-20,n0+20); print('track',d,len(z),'nodes, seam',n0,'spacing there',w[j].min().round(2),w[j].max().round(2),'height steps',abs(np.diff(z))[j].max().round(3),'all',w.min().round(2),w.max().round(2)); assert 9.7<w.min() and w.max()<10.3
+    T.append((g,z,v,tun,S))
+with open('../drive/run/n700s_route.bin','wb') as f:
     f.write(b'N7R3'+struct.pack('<i',2))
-    for d,k in enumerate(L['tr']):
-        at=lambda e:float(np.interp(e,k['c'],k['s'])); S=[]; old=dict(k['stops'])
-        for x in(L['stn'] if d==0 else L['stn'][::-1]):
-            e=x['c'] if d==0 else END-x['c']; node=int(round(at(e+187.5)/STEP)); assert old.get(x['name'],node)==node; S.append((x['name'],node,(x['type']=='S')|(0 if x['near'] else 2),at(e-x['mod']*12.5),at(e+x['mod']*12.5)))
-        f.write(struct.pack('<ifi',len(k['s']),STEP,len(S)))
-        for a,n,g,lo,hi in S: f.write(struct.pack('<16siiff',a.encode(),n,int(g),lo,hi))
-        f.write(np.round(k['g'][:,1]*1e7).astype('<i4').tobytes()+np.round(k['g'][:,0]*1e7).astype('<i4').tobytes()+k['z'].astype('<f4').tobytes()+k['v'].astype('<f4').tobytes()+k['tun'].astype('u1').tobytes())
-        print(S)
+    for g,z,v,tun,S in T:
+        f.write(struct.pack('<ifi',len(z),STEP,len(S)))
+        for a,n,b,lo,hi in S: f.write(struct.pack('<16siiff',a.encode(),n,int(b),lo,hi))
+        f.write(np.round(g[:,1]*1e7).astype('<i4').tobytes()+np.round(g[:,0]*1e7).astype('<i4').tobytes()+z.astype('<f4').tobytes()+v.astype('<f4').tobytes()+tun.astype('u1').tobytes()); print([(a,n,int(b)) for a,n,b,_,_ in S])
+# --- platform pieces for lamps and station sound: name, type, position, heading. The Side type has the same lamps as Near.
+F='../drive/run/n700s_bahnhof.txt'; O=pickle.load(open('sanyo_place.pkl','rb'))['obj']; import section as sec; s=sec.ALL['sanyo']; C0=np.cos(np.radians(s['lat'])); X=SEC[1]['stn']
+new=[]
+for n,x,y,z,h in O:
+    if n.startswith('TKD_Station_'): st=min(X,key=lambda a:np.hypot(*(SEC[1]['p'][int(a['c']/STEP)]-(x,y)))); new.append(f"{st['name']} {'Far' if n.endswith('Far') else 'Near'} {y/sec.M+s['lat']:.8f} {x/C0/sec.M+s['lon']:.8f} {z:.3f} {h:.4f}")
+own={x['name'] for x in X}; old=[l for l in open(F,encoding='utf-8').read().splitlines() if l.split(' ')[0] not in own]; open(F,'w',encoding='utf-8',newline='\n').write('\n'.join(old+new)+'\n'); print(len(old)-1,'+',len(new),'platform pieces')
+# --- map of the EFB app: the older section stays, the new one is added with as few points as 12 m of error allow
+F='../efb/strecke.json'; R=json.load(open(F)); g,_,_,_,S=T[0]; k=[a for a,*_ in S].index('Shin-Osaka'); a,b=S[k][1],S[-1][1]; G=g[a:b+1]; Q=np.c_[(G[:,0]-s['lon'])*C0,G[:,1]-s['lat']]*sec.M
+def thin(i,j):
+    if j-i<2: return []
+    d=Q[j]-Q[i]; e=abs((Q[i+1:j,0]-Q[i,0])*d[1]-(Q[i+1:j,1]-Q[i,1])*d[0])/max(np.hypot(*d),1e-9); m=int(e.argmax())+i+1; return thin(i,m)+[m]+thin(m,j) if e.max()>12 else []
+r=lambda p:[round(float(p[1]),5),round(float(p[0]),5)]; i=next(i for i,x in enumerate(R['s']) if x[0]=='Shin-Osaka'); end=R['s'][i][1:]; R['p']=R['p'][:R['p'].index(end)+1]+[r(G[m]) for m in thin(0,len(G)-1)+[len(G)-1]]; R['s']=R['s'][:i+1]+[[n,*r(g[m])] for n,m,*_ in S[k+1:]]
+open(F,'w',newline='\n').write(json.dumps(R,separators=(',',':'))); print('map',len(R['p']),'points',len(R['s']),'stations')

@@ -65,8 +65,10 @@ for k,c in enumerate(((200,36,40),(236,238,240),(24,96,190),(40,140,70))): x=210
 put('kiosk',np.asarray(im,np.float32),130,0,None,np.asarray(e))
 import line_names as ln
 F='/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'; f1=ImageFont.truetype(F,62,index=0); f2=ImageFont.truetype(F,25,index=0)
-for k,(en,jp) in enumerate(ln.NAMES):
+for k,(en,jp) in enumerate(ln.NAMES[:17]):
     im=Image.new('RGB',(512,128),(246,247,248)); d=ImageDraw.Draw(im); d.rectangle((0,106,512,128),fill=(16,62,150)); d.text((256,38),' '.join(jp) if len(jp)<4 else jp,font=f1,fill=(20,22,26),anchor='mm'); d.text((256,88),en,font=f2,fill=(20,22,26),anchor='mm'); put(f'sign{k}',np.asarray(im),110,0,None,np.asarray(im)*.8)
+import ipaint_add
+for n,(rgb,rough,metal,em,h) in ipaint_add.tiles().items(): put(n,rgb,rough,metal,h,em)
 gy,gx=np.gradient(H); N=np.stack([-gx*.45,-gy*.45,np.ones_like(H)],-1); N/=np.linalg.norm(N,axis=-1,keepdims=True); N=((N*.5+.5)*255).round().astype(np.uint8)   # DirectX: +Y down in the image
 for n,a in(('ALBD',A),('COMP',C),('EMIS',E),('NORM',N)): Image.fromarray(a).save(f'{O}/INFRA_{n}.png')
 for n,s in(('ALBD','DECAL0'),('COMP','METAL_ROUGH_AO'),('EMIS','EMISSIVE'),('NORM','NORMAL')):

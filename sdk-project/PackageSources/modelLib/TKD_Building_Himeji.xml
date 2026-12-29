@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{c215df06-b5e2-5970-b0a2-1fb5ed654977}">
+    <LODS>
+        <LOD minSize="45" ModelFile="TKD_Building_Himeji_LOD00.gltf"/>
+        <LOD minSize="18" ModelFile="TKD_Building_Himeji_LOD01.gltf"/>
+        <LOD minSize="6" ModelFile="TKD_Building_Himeji_LOD02.gltf"/>
+        <LOD minSize="0.5" ModelFile="TKD_Building_Himeji_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

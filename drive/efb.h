@@ -4,7 +4,7 @@
 #include <algorithm>
 static double efbSeen=-99,efbSent=-99; static int efbStation=-1;
 static void app(string&o,const char*f,...){ char b[512]; va_list a; va_start(a,f); vsnprintf(b,sizeof b,f,a); va_end(a); o+=b; }
-static int stationNo(const char*n){ auto&s=trk[0].st; for(size_t i=0;i<s.size();i++)if(!strcmp(s[i].name,n))return (int)i; return -1; }        // numbers follow the order Tokyo -> Shin-Osaka
+static int stationNo(const char*n){ auto&s=trk[0].st; for(size_t i=0;i<s.size();i++)if(!strcmp(s[i].name,n))return (int)i; return -1; }        // numbers follow the order Tokyo -> Okayama
 static void onEfb(const char*b,unsigned int n,void*){ efbSeen=wall(); char t[16]={}; if(b)memcpy(t,b,min(n,15u)); int s=atoi(t); if(s!=efbStation){efbStation=s;efbSent=-99;} }        // the open app calls every two seconds, text = station number or -1
 static void boardJson(string&o){ o+=",\"b\":["; if(efbStation>=0&&efbStation<(int)trk[0].st.size()){ struct Row{double a,d;int dir,type,to,pass,end;}; vector<Row> r; double H=cfg["takt_minuten"]*60; const char*name=trk[0].st[efbStation].name;
         for(int d=0;d<(int)trk.size();d++){ auto&q=trk[d]; int i=-1; for(size_t j=0;j<q.st.size();j++)if(!strcmp(q.st[j].name,name))i=(int)j; if(i<0)continue; vector<Row> v; bool passed=false; long long k0=(long long)floor((clockNow-longest)/H)-2,k1=(long long)floor(clockNow/H)+20;

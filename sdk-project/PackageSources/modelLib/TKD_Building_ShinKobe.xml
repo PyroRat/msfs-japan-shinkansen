@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{4420d28d-ebd2-59e1-a42a-043caf050a72}">
+    <LODS>
+        <LOD minSize="45" ModelFile="TKD_Building_ShinKobe_LOD00.gltf"/>
+        <LOD minSize="18" ModelFile="TKD_Building_ShinKobe_LOD01.gltf"/>
+        <LOD minSize="6" ModelFile="TKD_Building_ShinKobe_LOD02.gltf"/>
+        <LOD minSize="0.5" ModelFile="TKD_Building_ShinKobe_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

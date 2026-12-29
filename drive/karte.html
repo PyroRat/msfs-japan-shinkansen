@@ -17,11 +17,11 @@ button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid #b9c4cc;bor
 </style></head><body>
 <div id="side"><header><h1>Shinkansen Live-Karte</h1><div id="stat" role="status">Verbinde …</div></header><section id="sel"></section><div id="list"></div></div>
 <div id="map"><canvas id="c"></canvas><div id="ctl"><button id="bf" aria-pressed="false">Zug verfolgen</button><button id="bk">Zur Kamera</button><button id="ba">Ganze Strecke</button><button id="bp" aria-label="Vergrößern">+</button><button id="bm" aria-label="Verkleinern">−</button></div>
-<div id="leg"><div><i style="background:var(--os)"></i>Zug nach Osaka</div><div><i style="background:var(--to)"></i>Zug nach Tokio</div><div><i style="background:#fff;border:3px solid var(--ink)"></i>Zug ist im Simulator eingeblendet</div><div><i style="background:var(--cam)"></i>Deine Kamera, Kreis: hier erscheinen Züge</div></div>
+<div id="leg"><div><i style="background:var(--os)"></i>Zug nach Okayama</div><div><i style="background:var(--to)"></i>Zug nach Tokio</div><div><i style="background:#fff;border:3px solid var(--ink)"></i>Zug ist im Simulator eingeblendet</div><div><i style="background:var(--cam)"></i>Deine Kamera, Kreis: hier erscheinen Züge</div></div>
 <div id="att">Karte: <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noreferrer">国土地理院</a> · Strecke: © OpenStreetMap-Mitwirkende</div></div>
 <script>
 "use strict";
-const $=i=>document.getElementById(i),cv=$("c"),g=cv.getContext("2d"),COL=["#0b5cad","#c2410c"],NAME=["Nach Osaka","Nach Tokio"];
+const $=i=>document.getElementById(i),cv=$("c"),g=cv.getContext("2d"),COL=["#0b5cad","#c2410c"],NAME=["Nach Okayama","Nach Tokio"];
 let R=null,S=null,okAt=0,z=7,cx=0,cy=0,W=0,H=0,sel=null,follow=false,pin=null,inited=false;const tiles=new Map();
 const mx=o=>(o+180)/360,my=a=>.5-Math.log(Math.tan(Math.PI/4+a*Math.PI/360))/2/Math.PI,ila=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI,sc=()=>256*2**z,px=(a,o)=>[(mx(o)-cx)*sc()+W/2,(my(a)-cy)*sc()+H/2];
 const f5=(a,o)=>a.toFixed(5)+", "+o.toFixed(5),key=t=>t.d+":"+t.k,mmss=s=>s<60?"unter 1 min":Math.round(s/60)+" min";
@@ -35,7 +35,8 @@ function paint(){q=0;const D=devicePixelRatio||1;g.setTransform(D,0,0,D,0,0);g.f
  const Z=Math.max(5,Math.min(18,Math.round(z))),n=2**Z,s=sc()/n,x0=cx*n-W/2/s,y0=cy*n-H/2/s;for(let x=Math.floor(x0);x<=x0+W/s;x++)for(let y=Math.floor(y0);y<=y0+H/s;y++){if(x<0||y<0||x>=n||y>=n)continue;const t=tile(Z,x,y);if(t.complete&&t.naturalWidth)g.drawImage(t,(x-x0)*s,(y-y0)*s,s+.6,s+.6)}
  if(!R)return;for(const[w,c]of[[7,"#fff"],[3.5,"#33434f"]]){g.beginPath();R.p.forEach((p,i)=>{const[a,b]=px(p[0],p[1]);i?g.lineTo(a,b):g.moveTo(a,b)});g.lineWidth=w;g.strokeStyle=c;g.lineJoin="round";g.stroke()}
  if(S&&S.cam){const[a,b]=px(S.cam[0],S.cam[1]),r=S.radius/40075016.7/Math.cos(S.cam[0]*Math.PI/180)*sc();g.beginPath();g.arc(a,b,r,0,7);g.fillStyle="#0f7b4f14";g.fill();g.lineWidth=1.5;g.strokeStyle="#0f7b4f";g.stroke();dot(a,b,7,"#0f7b4f","#fff",2.5)}
- for(const s of R.s){const[a,b]=px(s[1],s[2]);dot(a,b,5,"#fff","#17242e",2);label(s[0],a+10,b-10,1)}
+ for(const s of R.s){const[a,b]=px(s[1],s[2]);dot(a,b,5,"#fff","#17242e",2)}
+  g.font="600 13px Segoe UI,system-ui,sans-serif";const used=[];for(const i of [0,16,12,21,15,2,19,7,9,17,3,14,10,5,4,1,6,18,8,11,13,20]){const s=R.s[i];if(!s)continue;const[a,b]=px(s[1],s[2]),w=g.measureText(s[0]).width+4;if(a<-w||b<-20||a>W+20||b>H+20||used.some(c=>a<c[0]+c[2]&&c[0]<a+w&&Math.abs(b-c[1])<17))continue;used.push([a,b,w]);label(s[0],a+10,b-10,1)}
  if(S)for(const t of S.trains){const[a,b]=px(t.p[0],t.p[1]);if(a<-20||b<-20||a>W+20||b>H+20)continue;const on=key(t)===sel,r=on?10:7;g.save();g.translate(a,b);g.rotate(t.h*Math.PI/180);g.beginPath();g.moveTo(0,-r*2);g.lineTo(r*.75,-r*.6);g.lineTo(-r*.75,-r*.6);g.fillStyle=COL[t.d];g.fill();g.restore();dot(a,b,r,COL[t.d],t.n==16?"#17242e":"#fff",t.n==16?3.5:2);if(on&&t.f){const[u,v]=px(t.f[0],t.f[1]);g.setLineDash([4,3]);dot(u,v,8,"#ffffffcc",COL[t.d],2.5);g.setLineDash([]);if(Math.hypot(u-a,v-b)>30)label("in 2 min",u+13,v+5)}}
  if(pin){const[a,b]=px(pin[0],pin[1]);dot(a,b,5,"#7a1fa2","#fff",2)}}
 function row(h,a,o){const d=document.createElement("div");d.className="co";const l=document.createElement("div"),s=document.createElement("small"),b=document.createElement("b");s.textContent=h;b.textContent=f5(a,o);l.append(s,b);const k=document.createElement("button");k.textContent="Kopieren";k.onclick=async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement("textarea");x.value=t;document.body.append(x);x.select();document.execCommand("copy");x.remove()}k.textContent="Kopiert";setTimeout(()=>k.textContent="Kopieren",1500)};d.append(l,k);return d}
