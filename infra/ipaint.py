@@ -53,7 +53,7 @@ im=Image.new('RGB',(512,256),(232,234,236)); d=ImageDraw.Draw(im); d.rectangle((
 for x in(0,256): d.rectangle((x+18,28,x+238,138),fill=(120,146,160)); d.rectangle((x+18,28,x+238,36),fill=(80,96,106)); d.line((x+0,0,x+0,256),fill=(150,154,158),width=4); d.rectangle((x+112,192,x+144,224),fill=(240,196,30))
 put('gate',np.asarray(im,np.float32),90)
 g=np.linspace(1,0,256)**1.6; b,f=base('bore',(120,116,108),[(3,.1),(30,.2)]); put('bore',b*g[None,:,None]+2,240); put('black',np.zeros((64,64,3))+1,255); 
-b,f=base('rail',(120,108,100),[(2,.1)]); put('rail',b,90,160); b,f=base('metal',(150,155,158),[(4,.08)]); put('metal',b,130,60); b,f=base('white',(226,228,228),[(8,.03)]); put('white',b,120); b,f=base('blue',(20,74,168),[(8,.05)]); put('blue',b,110)
+b,f=base('rail',(120,108,100),[(2,.1)]); put('rail',b,90,160); b,f=base('metal',(150,155,158),[(4,.08)]); put('metal',b,200,10); b,f=base('white',(226,228,228),[(8,.03)]); put('white',b,120); b,f=base('blue',(20,74,168),[(8,.05)]); put('blue',b,110)
 put('lamp',np.zeros((128,128,3))+240,120,em=np.zeros((128,128,3))+np.array((255,240,210)))
 # underside of the canopy with light strips along the line
 b,f=base('soffit',(170,174,176),[(30,.06)]); e=np.zeros((256,512,3)); 
