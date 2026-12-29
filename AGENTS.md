@@ -9,6 +9,9 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 - Heights in the scenery files are metres above mean sea level.
 - Trains and structures use the same height profile (`infra/line.py`). Change it in one place only, then rebuild `drive/run/n700s_route.bin` with `infra/route3.py`.
 - `infra/place.py` writes all scenery XML. Do not edit the XML by hand.
+- The line is made in sections (`infra/section.py`, environment variable `SECTION`). `line.py`, `urban.py`, `place.py` and `huegel.py` work on one section, `route3.py` joins them. Run `route3.py` after every change.
+- The nodes of the Tokaido section must not move, the platform gates stand at them. A new section continues its 10 m grid.
+- `infra/ipaint_add.py` paints only the later tiles into the texture atlas. `ipaint.py` repaints everything, and other fonts then change the old signs.
 
 ## Scenery
 
@@ -42,6 +45,10 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 ## Sound (open problem)
 
 We tried WAV files through `soundai.xml` on GroundVehicle and StaticObject models, JetWhine, SimVar and animation triggers, and a Wwise sound bank. All of them stayed silent on spawned objects. The next step would be the Wwise profiler connected to the simulator.
+
+Until then `drive/engine.cpp`, built as a Windows program and started with `nur_ton=1`, plays the sound outside the simulator. Once a second the module writes its clock, the train interval and the stopping time into the client data area `N700S_CLOCK`; the program runs the same timetable from it. Tested only against `drive/mock.cpp` (`U_UHR` makes the mock send the clock), not in the simulator. The module therefore has four new imports: `SimConnect_MapClientDataNameToID`, `CreateClientData`, `AddToClientDataDefinition` and `SetClientData`. Compare them with modules that work before a release.
+
+All sounds in `klang/Klang` come from `klang/klang.py`. Do not replace them with recordings or with the melodies of a railway company.
 
 ## Rules for contributions
 

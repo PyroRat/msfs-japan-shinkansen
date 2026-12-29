@@ -17,11 +17,11 @@ button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid #b9c4cc;bor
 </style></head><body>
 <div id="side"><header><h1>Shinkansen Live-Karte</h1><div id="stat" role="status">Verbinde …</div></header><section id="sel"></section><div id="list"></div></div>
 <div id="map"><canvas id="c"></canvas><div id="ctl"><button id="bf" aria-pressed="false">Zug verfolgen</button><button id="bk">Zur Kamera</button><button id="ba">Ganze Strecke</button><button id="bp" aria-label="Vergrößern">+</button><button id="bm" aria-label="Verkleinern">−</button></div>
-<div id="leg"><div><i style="background:var(--os)"></i>Zug nach Osaka</div><div><i style="background:var(--to)"></i>Zug nach Tokio</div><div><i style="background:#fff;border:3px solid var(--ink)"></i>Zug ist im Simulator eingeblendet</div><div><i style="background:var(--cam)"></i>Deine Kamera, Kreis: hier erscheinen Züge</div></div>
+<div id="leg"><div><i style="background:var(--os)"></i>Zug nach Okayama</div><div><i style="background:var(--to)"></i>Zug nach Tokio</div><div><i style="background:#fff;border:3px solid var(--ink)"></i>Zug ist im Simulator eingeblendet</div><div><i style="background:var(--cam)"></i>Deine Kamera, Kreis: hier erscheinen Züge</div></div>
 <div id="att">Karte: <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noreferrer">国土地理院</a> · Strecke: © OpenStreetMap-Mitwirkende</div></div>
 <script>
 "use strict";
-const $=i=>document.getElementById(i),cv=$("c"),g=cv.getContext("2d"),COL=["#0b5cad","#c2410c"],NAME=["Nach Osaka","Nach Tokio"];
+const $=i=>document.getElementById(i),cv=$("c"),g=cv.getContext("2d"),COL=["#0b5cad","#c2410c"],NAME=["Nach Okayama","Nach Tokio"];
 let R=null,S=null,okAt=0,z=7,cx=0,cy=0,W=0,H=0,sel=null,follow=false,pin=null,inited=false;const tiles=new Map();
 const mx=o=>(o+180)/360,my=a=>.5-Math.log(Math.tan(Math.PI/4+a*Math.PI/360))/2/Math.PI,ila=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI,sc=()=>256*2**z,px=(a,o)=>[(mx(o)-cx)*sc()+W/2,(my(a)-cy)*sc()+H/2];
 const f5=(a,o)=>a.toFixed(5)+", "+o.toFixed(5),key=t=>t.d+":"+t.k,mmss=s=>s<60?"unter 1 min":Math.round(s/60)+" min";

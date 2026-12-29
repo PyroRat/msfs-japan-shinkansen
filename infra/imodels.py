@@ -144,7 +144,8 @@ def shell(d):
 # ---------------------------------------------------------------- stations
 DOOR={'head':(5.77,-9.30),'mid':(11.72,-8.84),'tail':(-5.77,9.30)}; OPEN=1.12          # door centres of the cars, half width of a gate opening
 GT=1.30                                                                               # gate height above the platform
-SEC={'near':dict(loop=15.75,p0=HALF+EDGE,p1=15.75-EDGE,edge=18.1),'far':dict(loop=6.75,p0=6.75+EDGE,p1=16.6,edge=16.9)}
+SEC={'near':dict(loop=15.75,p0=HALF+EDGE,p1=15.75-EDGE,edge=18.1),'far':dict(loop=6.75,p0=6.75+EDGE,p1=16.6,edge=16.9),
+ 'side':dict(loop=None,p0=HALF+EDGE,p1=13.9,edge=14.2)}                                     # side: two tracks only, platforms outside (Shin-Kobe)
 def closed(m,x0,x1,y,s,d):
     """closed gate line at platform edge y, s = direction away from the track"""
     xs=np.linspace(x0,x1,(10 if d>=2 else 2 if d==1 else 1)+1); a,b=y+s*.15,y+s*.33; z0,z1=PH,PH+GT
@@ -152,7 +153,8 @@ def closed(m,x0,x1,y,s,d):
     if d>=1: strip(m,xs,a,z1,b,z1,'white',(0,0,1))
 def station(kind,d):
     m=M(); c=SEC[kind]; a,b=-12.53,12.53; xs=np.linspace(a,b,(4 if d>=2 else 1)+1); x1=np.array([a,b])
-    for y in(HALF,-HALF,c['loop'],-c['loop']): track(m,a,b,y,d)
+    Y=(HALF,-HALF,c['loop'],-c['loop']) if c['loop'] else (HALF,-HALF)
+    for y in Y: track(m,a,b,y,d)
     p0,p1,ed=c['p0'],c['p1'],c['edge']
     for s in(1,-1):
         u=(0,0,1); o=(0,s,0); i=(0,-s,0)
@@ -169,7 +171,7 @@ def station(kind,d):
         if kind=='near': closed(m,a,b,s*p1,-s,d)                                        # the gates where trains stop are pieces of their own
         if d>=1:
             for x,e in((a,-1),(b,1)): rib(m,[(x,0,-.25),(x,s*ed,-.25)],[(x,0,-28),(x,s*ed,-28)],'conc',(e,0,0))
-    wires(m,a,b,(HALF,-HALF,c['loop'],-c['loop']),d)
+    wires(m,a,b,Y,d)
     return m
 def throat(kind,k,d):
     """50 m pieces, x runs away from the platforms; local origin in the middle of the piece"""
@@ -255,7 +257,8 @@ if __name__=='__main__':
     for c in DOOR: export(f'TKD_Gate_Fixed_{c.title()}',lambda d:gatefix(c,d),[25,8,3,1])
     export('TKD_Gate_End',gateend,[25,8,3,1]); export('TKD_Gate_Closed',gateclosed,[25,8,3,1])
     import pickle; near=dict((x['name'],x['near']) for x in pickle.load(open('line.pkl','rb'))['stn'])
-    for k,(en,jp) in enumerate(NAMES): export(f'TKD_Sign_{en.replace("-","")}',lambda d:sign(k,'near' if near[en] else 'far',d),[30,10,4,.8])
+    for k,(en,jp) in enumerate(NAMES[:17]): export(f'TKD_Sign_{en.replace("-","")}',lambda d:sign(k,'near' if near[en] else 'far',d),[30,10,4,.8])
+    import buildings; buildings.models(sys.modules['__main__'])                          # Shin-Kobe type of platform, signs and buildings of the Sanyo section
     json.dump(REP,open('rep.json','w')); seen=set()
     for r in REP:
         q=r[0].rstrip('0123456789')

@@ -2,7 +2,7 @@
 static const double ACC=.65,BRK=.6,VLOOP=20,THROAT=150,SIDEWAY=4.6;     // SIDEWAY: distance of the side track from the main track
 enum{EVERY=1,LOOP=2}; static const int SLOTS=20,TYPES=5;
 static const char* TYPE_NAME[TYPES]={"Nozomi","Hikari","Hikari","Hikari","Kodama"};
-static const char* CALLS[TYPES]={"","Odawara Gifu-Hashima Maibara","Toyohashi Gifu-Hashima Maibara","Shizuoka Hamamatsu","*"};      // besides the stations where every train stops
+static const char* CALLS[TYPES]={"","Odawara Gifu-Hashima Maibara Himeji","Toyohashi Gifu-Hashima Maibara Nishi-Akashi Himeji","Shizuoka Hamamatsu Himeji Aioi","*"};      // besides the stations where every train stops
 static char FOLGE[2][SLOTS+1]={"014.3004.0024.3004.0",".3104.0004.3204.0004"};
 static double LEAD[2]={-120,-120};                                             // a Kodama leaves this many seconds before its regular departure, close behind the train in front
 struct Lauf{vector<double> t;vector<float> v;};

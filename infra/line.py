@@ -1,17 +1,18 @@
 """Centre line, structures (viaduct / embankment / tunnel / station) and rail height of the Tokaido Shinkansen -> line.pkl, n700s_route.bin
-usage: line.py [srtm|gsi]"""
+usage: line.py [srtm|gsi], section see section.py"""
 import sys,os,pickle,struct,io,urllib.request,concurrent.futures as cf,numpy as np
 from scipy.ndimage import gaussian_filter1d as gf,median_filter,percentile_filter,minimum_filter1d,maximum_filter1d
 from scipy.optimize import linprog
 from scipy import sparse as sp
 from PIL import Image
+import section as sec
 SRC=sys.argv[1] if len(sys.argv)>1 else 'srtm'
-M=111195.;STEP=10.;C0=np.cos(np.radians(35.1)); HALF=2.15
-loc=lambda P:np.c_[(P[:,0]-137.6)*C0*M,(P[:,1]-35.1)*M]; geo=lambda p:np.c_[p[:,0]/C0/M+137.6,p[:,1]/M+35.1]
-P,F=pickle.load(open('../drive/route1.pkl','rb'))['up']; P=P[::-1]; F=np.r_[F[::-1][1:],0]          # Tokyo -> Osaka, flag i = edge i..i+1
+M=111195.;STEP=10.;C0=sec.C0; LA0,LO0=sec.LA,sec.LO; HALF=2.15; J=pickle.load(open(sec.C['join'],'rb')) if sec.C['join'] else None; OV=sec.OVERLAP
+loc=lambda P:np.c_[(P[:,0]-LO0)*C0*M,(P[:,1]-LA0)*M]; geo=lambda p:np.c_[p[:,0]/C0/M+LO0,p[:,1]/M+LA0]
+P,F=pickle.load(open(sec.C['route'],'rb'))['up']; P=P[::-1]; F=np.r_[F[::-1][1:],0]          # Tokyo -> Osaka, flag i = edge i..i+1
 def arc(p): return np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]
 p=loc(P)
-for e,L in((0,60.),(-1,60.)):                                                                     # straight run-out at both termini
+for e,L in(() if J else ((0,60.),(-1,60.))):                                                                     # straight run-out at both termini
     d=p[e]-p[3 if e==0 else -4]; d/=np.linalg.norm(d); q=p[e]+d*L
     if e==0: p=np.vstack([q,p]);F=np.r_[0,F]
     else: p=np.vstack([p,q]);F=np.r_[F,0]
@@ -19,6 +20,13 @@ s=arc(p); q=np.arange(0,s[-1],STEP); fl=F[np.clip(np.searchsorted(s,q,'right')-1
 p=np.c_[np.interp(q,s,p[:,0]),np.interp(q,s,p[:,1])]; p=np.c_[gf(p[:,0],4,mode='nearest'),gf(p[:,1],4,mode='nearest')]
 def nrm(p): t=np.gradient(p,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; return t,np.c_[-t[:,1],t[:,0]]
 t,left=nrm(p); p=p+left*HALF; s=arc(p); q=np.arange(0,s[-1],STEP); fl=fl[np.clip(np.searchsorted(s,q),0,len(fl)-1)]; p=np.c_[np.interp(q,s,p[:,0]),np.interp(q,s,p[:,1])]   # up track is right of the centre line
+if J:                                                                                              # start on the last nodes of the older section and swing onto the mapped track
+    o=loc(J['g'][-OV:]); k=int(np.argmin(np.hypot(*(p-o[-1]).T))); p,fl=p[k:],fl[k:]; u=(p[1]-p[0])/np.hypot(*(p[1]-p[0])); x=(p[0]-o[-1])@u; r=arc(p)+x; d=o[-1]-(p[0]-u*x); w=np.clip(r/400,0,1); w=w*w*(3-2*w); print('seam: side step',np.hypot(*d).round(2),'m')
+    p=np.vstack([o,(p+d*(1-w)[:,None])[r>5]]); fl=np.r_[np.full(OV,2),fl[r>5]]; s=arc(p); q=np.arange(0,s[-1],STEP); fl=fl[np.clip(np.searchsorted(s,q),0,len(fl)-1)]; p=np.c_[np.interp(q,s,p[:,0]),np.interp(q,s,p[:,1])]
+    e=np.flatnonzero(geo(p)[:,0]<sec.C['b'][1]); k=e[0] if len(e) else len(q); q,p,fl=q[:k],p[:k],fl[:k]
+    t,left=nrm(p)                                                                                  # the mapped main track is not in the middle between the platforms: move the centre line there, metres to the left
+    for c,o in((32190,1.),(54438,4.5),(160425,14.5)): w=np.clip((abs(q-c)-230)/600,0,1) if c<160000 else np.clip((c-230-q)/600,0,1); p=p+left*(o*(1-w*w*(3-2*w)))[:,None]
+    s=arc(p); u=np.arange(0,s[-1],STEP); fl=fl[np.clip(np.searchsorted(s,u),0,len(fl)-1)]; p=np.c_[np.interp(u,s,p[:,0]),np.interp(u,s,p[:,1])]; q=u
 t,left=nrm(p); g=geo(p); n=len(q)
 def runs(m): e=np.flatnonzero(np.diff(np.r_[0,m.astype(int),0])); return [list(x) for x in zip(e[::2],e[1::2])]
 def close(m,gap,mn):
@@ -66,10 +74,13 @@ ST=[('Tokyo','東京',139.7678,35.6810,'S'),('Shinagawa','品川',139.7404,35.62
  ('Kyoto','京都',135.7588,34.9850,'S'),('Shin-Osaka','新大阪',135.5002,34.7335,'S')]
 # platform extent (metres along the centre line) measured from the mapped platforms
 PL=dict(zip([x[0] for x in ST],[(46,476),(6601,7057),(25639,26061),(76921,77333),(95620,96035),(111642,112086),(135147,135553),(167490,167914),(211328,211724),(238773,239172),(273880,274277),(312402,312812),(341623,342026),(366704,367099),(407933,408360),(475924,476330),(514898,515314)]))
-NEAR=('Tokyo','Shinagawa','Shin-Yokohama','Atami','Mishima','Nagoya','Kyoto','Shin-Osaka')            # platforms directly beside the main tracks
+if J:
+    ST=[('Shin-Kobe','新神戸',135.1967,34.7071,'S'),('Nishi-Akashi','西明石',134.9604,34.6669,'P'),('Himeji','姫路',134.6907,34.8264,'P'),('Aioi','相生',134.4743,34.8182,'P'),('Okayama','岡山',133.9181,34.6659,'S')]
+    PL=dict(zip([x[0] for x in ST],[(31990,32394),(54230,54645),(85272,85678),(105300,105702),(160215,160635)]))    # Shin-Kobe stands between two tunnel mouths, 16 pieces have to do
+NEAR=('Tokyo','Shinagawa','Shin-Yokohama','Atami','Mishima','Nagoya','Kyoto','Shin-Osaka','Shin-Kobe','Okayama')            # platforms directly beside the main tracks
 stn=[]
 for nm,jp,lo,la,ty in ST:
-    a,b=PL[nm]; c=round((a+b)/20)*STEP; stn.append(dict(name=nm,jp=jp,c=c,off=0.,type=ty,near=nm in NEAR,real=b-a,mod=17 if b-a>=406 else 16))
+    a,b=PL[nm]; c=round((a+b)/20)*STEP; stn.append(dict(name=nm,**(dict(kind='Side') if nm=='Shin-Kobe' else {}),jp=jp,c=c,off=0.,type=ty,near=nm in NEAR,real=b-a,mod=17 if b-a>=406 else 16))
 print([(x['name'],round(x['c']/1e3,2),x['real'],x['mod']*25) for x in stn])
 sta=np.zeros(n,bool)
 for x in stn: sta|=abs(q-x['c'])<=215
@@ -91,25 +102,30 @@ Z=sp.csr_matrix; O=lambda r,c=m:Z((r,c)); ks=sp.csr_matrix
 Aub=sp.vstack([sp.hstack([D1]+[O(m-1)]*4),sp.hstack([-D1]+[O(m-1)]*4),sp.hstack([D2]+[O(m-2)]*4),sp.hstack([-D2]+[O(m-2)]*4),
   sp.hstack([-I,O(m),O(m),-I,O(m)]),sp.hstack([I,O(m),O(m),O(m),-I])]).tocsr()
 bub=np.r_[G,G,Cv,Cv,-(np.where(Tn,-1e4,zt+lo)),np.where(deep,zz-10,1e4)]
-Aeq=sp.hstack([I,-I,I,O(m),O(m)]).tocsr(); beq=zz+tgt
+Aeq=sp.hstack([I,-I,I,O(m),O(m)]).tocsr(); beq=zz+tgt; zb=[(None,None)]*m
+if J: zb[0]=(J['z'][-OV],)*2; zb[1]=(J['z'][-1]+(J['z'][-1]-J['z'][-OV])/4,)*2                     # height and gradient at the seam
 w=np.where(Tn,0,1.); ol=np.ones(m)
 for it in range(4):                                                                               # contradicting terrain samples (steep slopes, data errors) lose their weight
     wn2=np.where(near&~Bn,2.5,np.where(Bn,.12,np.where(Sn,.12,1.)))*w*ol
-    r=linprog(np.r_[np.zeros(m),wn2,wn2*.7,np.where(Bn,.6,3)*w*ol,.3*deep],A_ub=Aub,b_ub=bub,A_eq=Aeq,b_eq=beq,bounds=[(None,None)]*m+[(0,None)]*(4*m),method='highs-ipm',options=dict(time_limit=60)); d=r.x[:m]-zz-tgt; ol=np.where(Tn,1,1/np.maximum(1,(abs(d)/8)**1.5)); print(r.status,'nodes off by >15 m',int((abs(d[~Tn])>15).sum()))
+    r=linprog(np.r_[np.zeros(m),wn2,wn2*.7,np.where(Bn,.6,3)*w*ol,.3*deep],A_ub=Aub,b_ub=bub,A_eq=Aeq,b_eq=beq,bounds=zb+[(0,None)]*(4*m),method='highs-ipm',options=dict(time_limit=60)); d=r.x[:m]-zz-tgt; ol=np.where(Tn,1,1/np.maximum(1,(abs(d)/8)**1.5)); print(r.status,'nodes off by >15 m',int((abs(d[~Tn])>15).sum()))
 zz2=r.x[:m]; z=np.interp(q,q[K],zz2); z=np.where(maximum_filter1d(sta.astype(float),9)>0,z,gf(z,4,mode='nearest'))
+if J: w=np.clip((q-40)/160,0,1); z=z+(J['z'][-1]-z[OV-1])*(1-w*w*(3-2*w)); z[:OV]=J['z'][-OV:]
 o=~tun; h=(z-zg)[o]; print('height over ground pct 1 5 25 50 75 95 99',np.percentile(h,[1,5,25,50,75,95,99]).round(1),'bridge',np.percentile((z-zg)[br],[1,5,50,95]).round(1),'max grade',abs(np.diff(z)).max()*100,'buried km',(h<0).sum()/100)
 print('km tunnel',tun.sum()/100,'bridge',br.sum()/100,'viaduct runs',len(runs(br)),'tunnels',len(runs(tun)))
 # ---- running: down track left (+), up track right (-); both use the heights of the centre line
 def running(d):
     pp=p+left*HALF*(1 if d==0 else -1); zz=z; tt=tun; cs=q
     if d: pp,zz,tt,cs=pp[::-1],z[::-1],tun[::-1],q[-1]-q[::-1]
-    ss=arc(pp); u=np.arange(0,ss[-1],STEP); P2=np.c_[np.interp(u,ss,pp[:,0]),np.interp(u,ss,pp[:,1])]; c=np.interp(u,ss,cs); zz=np.interp(u,ss,zz); tt=tt[np.clip(np.round(c/STEP).astype(int),0,n-1)]
+    ss=arc(pp); u=np.arange(0,ss[-1],STEP)
+    if J:                                                                                          # the grid of 10 m goes on over the seam: down starts one step after the last node, up ends one step before the first
+        e=loc(J['tr'][d]['g'][[-1 if d==0 else 0]])[0]; a=pp[:-1]; b=pp[1:]-a; x=np.clip(((e-a)*b).sum(1)/(b*b).sum(1),0,1); f=np.hypot(*(a+b*x[:,None]-e).T); k=int(np.argmin(f)); at=ss[k]+x[k]*(ss[k+1]-ss[k]); print('seam track',d,'at',at.round(2),'side error',f[k].round(3)); u=np.arange(at+STEP,ss[-1],STEP) if d==0 else np.arange((at-STEP)%STEP,at-STEP+.01,STEP)
+    u0=u; P2=np.c_[np.interp(u,ss,pp[:,0]),np.interp(u,ss,pp[:,1])]; c=np.interp(u,ss,cs); zz=np.interp(u,ss,zz); tt=tt[np.clip(np.round(c/STEP).astype(int),0,n-1)]
     hd=gf(np.unwrap(np.arctan2(*np.gradient(P2,axis=0).T)),12,mode='nearest'); cur=abs(np.gradient(hd,STEP)); vl=np.clip(np.sqrt(2.45/np.maximum(cur,1e-6)),18,285/3.6); vl=minimum_filter1d(vl,41); stops=[]
     for x in stn:
         if x['type']!='S': continue
         e=x['c'] if d==0 else q[-1]-x['c']; stops.append([x['name'],float(np.interp(e+187.5,c,u))])
     if d: stops=stops[::-1]
-    st=[(a,int(round(b/STEP))) for a,b in stops]
+    st=[(a,int(round((b-u0[0])/STEP))) for a,b in stops]; u=np.arange(len(u0))*STEP
     v=vl.copy()
     for _,j in st: v[j]=0
     for i in range(1,len(v)): v[i]=min(v[i],np.sqrt(v[i-1]**2+2*max(.65*(1-(v[i-1]/95)**1.5),.12)*STEP))
@@ -117,8 +133,8 @@ def running(d):
     return dict(p=P2,g=geo(P2),z=zz,tun=tt,v=v,stops=st,s=u,c=c)
 tr=[running(0),running(1)]
 for k in tr: print(len(k['s']),[(a,round(j/100,2)) for a,j in k['stops']],'>270',(k['v']>75).mean())
-pickle.dump(dict(p=p,t=t,left=left,g=g,z=z,zg=zg,gl=gl,tun=tun,br=br,q=q,stn=stn,tr=tr,src=SRC),open('line.pkl','wb'))
-with open('n700s_route.bin','wb') as f:
+pickle.dump(dict(p=p,t=t,left=left,g=g,z=z,zg=zg,gl=gl,tun=tun,br=br,q=q,stn=stn,tr=tr,src=SRC),open(sec.f('line.pkl'),'wb'))
+with open(sec.f('n700s_route.bin'),'wb') as f:
     f.write(b'N7R2'+struct.pack('<i',2))
     for k in tr:
         f.write(struct.pack('<ifi',len(k['s']),STEP,len(k['stops'])))
