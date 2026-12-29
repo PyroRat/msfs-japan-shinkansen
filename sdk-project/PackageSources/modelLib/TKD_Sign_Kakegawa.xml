@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{474ddb04-ac4e-5d8b-9ef2-14d567c4f0f6}">
+    <LODS>
+        <LOD minSize="30" ModelFile="TKD_Sign_Kakegawa_LOD00.gltf"/>
+        <LOD minSize="10" ModelFile="TKD_Sign_Kakegawa_LOD01.gltf"/>
+        <LOD minSize="4" ModelFile="TKD_Sign_Kakegawa_LOD02.gltf"/>
+        <LOD minSize="0.8" ModelFile="TKD_Sign_Kakegawa_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

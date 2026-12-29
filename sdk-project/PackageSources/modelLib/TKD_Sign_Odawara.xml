@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{2c4bd342-d163-58fa-8ece-46e1793052be}">
+    <LODS>
+        <LOD minSize="30" ModelFile="TKD_Sign_Odawara_LOD00.gltf"/>
+        <LOD minSize="10" ModelFile="TKD_Sign_Odawara_LOD01.gltf"/>
+        <LOD minSize="4" ModelFile="TKD_Sign_Odawara_LOD02.gltf"/>
+        <LOD minSize="0.8" ModelFile="TKD_Sign_Odawara_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

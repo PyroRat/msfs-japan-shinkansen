@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{8d847827-1b0a-5b69-8c1d-a807fe38f122}">
+    <LODS>
+        <LOD minSize="0" ModelFile="N700S_Test_Old.gltf"/>
+    </LODS>
+</ModelInfo>

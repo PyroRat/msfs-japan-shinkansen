@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{eea460fb-59ac-5360-99be-ee6517bcfc22}">
+    <LODS>
+        <LOD minSize="30" ModelFile="TKD_Sign_ShinYokohama_LOD00.gltf"/>
+        <LOD minSize="10" ModelFile="TKD_Sign_ShinYokohama_LOD01.gltf"/>
+        <LOD minSize="4" ModelFile="TKD_Sign_ShinYokohama_LOD02.gltf"/>
+        <LOD minSize="0.8" ModelFile="TKD_Sign_ShinYokohama_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

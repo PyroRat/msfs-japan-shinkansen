@@ -1,0 +1,15 @@
+*.pkl
+*.npy
+__pycache__/
+infra/gsi/
+infra/gsimap/
+infra/ml/
+infra/gate/
+infra/*.bin
+infra/rep.json
+drive/*.exe
+drive/*.dll
+sdk-project/Packages/
+sdk-project/PackagesMetadata/
+sdk-project/_PackageInt/
+*.user

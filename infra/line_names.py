@@ -1,0 +1,1 @@
+NAMES=[('Tokyo', '東京'), ('Shinagawa', '品川'), ('Shin-Yokohama', '新横浜'), ('Odawara', '小田原'), ('Atami', '熱海'), ('Mishima', '三島'), ('Shin-Fuji', '新富士'), ('Shizuoka', '静岡'), ('Kakegawa', '掛川'), ('Hamamatsu', '浜松'), ('Toyohashi', '豊橋'), ('Mikawa-Anjo', '三河安城'), ('Nagoya', '名古屋'), ('Gifu-Hashima', '岐阜羽島'), ('Maibara', '米原'), ('Kyoto', '京都'), ('Shin-Osaka', '新大阪')]

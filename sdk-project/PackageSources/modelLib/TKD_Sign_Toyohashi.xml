@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{31728657-3248-5cc6-9b2a-ee4ee5e28727}">
+    <LODS>
+        <LOD minSize="30" ModelFile="TKD_Sign_Toyohashi_LOD00.gltf"/>
+        <LOD minSize="10" ModelFile="TKD_Sign_Toyohashi_LOD01.gltf"/>
+        <LOD minSize="4" ModelFile="TKD_Sign_Toyohashi_LOD02.gltf"/>
+        <LOD minSize="0.8" ModelFile="TKD_Sign_Toyohashi_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

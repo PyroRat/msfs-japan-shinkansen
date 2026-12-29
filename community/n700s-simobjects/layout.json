@@ -1,0 +1,1199 @@
+{
+  "content": [
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/exterior.xml",
+      "size": 404,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/interior.xml",
+      "size": 404,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/N700S_Door_Green_LOD00.bin",
+      "size": 280968,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/N700S_Door_Green_LOD00.gltf",
+      "size": 2849,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/N700S_Door_Green_LOD01.bin",
+      "size": 100368,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/N700S_Door_Green_LOD01.gltf",
+      "size": 2846,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/N700S_Door_Green_LOD02.bin",
+      "size": 24516,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/N700S_Door_Green_LOD02.gltf",
+      "size": 2832,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/N700S_MidCar_Green_LOD03.bin",
+      "size": 6936,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/N700S_MidCar_Green_LOD03.gltf",
+      "size": 3085,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/N700S_MidCar_Green_LOD04.bin",
+      "size": 2424,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_green/N700S_MidCar_Green_LOD04.gltf",
+      "size": 3077,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/exterior.xml",
+      "size": 399,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/interior.xml",
+      "size": 399,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/N700S_Door_Head_LOD00.bin",
+      "size": 505404,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/N700S_Door_Head_LOD00.gltf",
+      "size": 4193,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/N700S_Door_Head_LOD01.bin",
+      "size": 166032,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/N700S_Door_Head_LOD01.gltf",
+      "size": 4156,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/N700S_Door_Head_LOD02.bin",
+      "size": 56772,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/N700S_Door_Head_LOD02.gltf",
+      "size": 4148,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/N700S_EndCar_Head_LOD03.bin",
+      "size": 17400,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/N700S_EndCar_Head_LOD03.gltf",
+      "size": 4388,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/N700S_EndCar_Head_LOD04.bin",
+      "size": 4884,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_head/N700S_EndCar_Head_LOD04.gltf",
+      "size": 4383,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/exterior.xml",
+      "size": 429,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/interior.xml",
+      "size": 429,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/N700S_Door_Pantograph_LOD00.bin",
+      "size": 338868,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/N700S_Door_Pantograph_LOD00.gltf",
+      "size": 2869,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/N700S_Door_Pantograph_LOD01.bin",
+      "size": 130728,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/N700S_Door_Pantograph_LOD01.gltf",
+      "size": 2869,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/N700S_Door_Pantograph_LOD02.bin",
+      "size": 37140,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/N700S_Door_Pantograph_LOD02.gltf",
+      "size": 2848,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/N700S_MidCar_Pantograph_LOD03.bin",
+      "size": 10152,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/N700S_MidCar_Pantograph_LOD03.gltf",
+      "size": 3138,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/N700S_MidCar_Pantograph_LOD04.bin",
+      "size": 2424,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_pantograph/N700S_MidCar_Pantograph_LOD04.gltf",
+      "size": 3122,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/exterior.xml",
+      "size": 419,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/interior.xml",
+      "size": 419,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/N700S_Door_Standard_LOD00.bin",
+      "size": 288696,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/N700S_Door_Standard_LOD00.gltf",
+      "size": 2861,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/N700S_Door_Standard_LOD01.bin",
+      "size": 105312,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/N700S_Door_Standard_LOD01.gltf",
+      "size": 2858,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/N700S_Door_Standard_LOD02.bin",
+      "size": 28644,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/N700S_Door_Standard_LOD02.gltf",
+      "size": 2844,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/N700S_MidCar_Standard_LOD03.bin",
+      "size": 6936,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/N700S_MidCar_Standard_LOD03.gltf",
+      "size": 3108,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/N700S_MidCar_Standard_LOD04.bin",
+      "size": 2424,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_standard/N700S_MidCar_Standard_LOD04.gltf",
+      "size": 3100,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/exterior.xml",
+      "size": 399,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/interior.xml",
+      "size": 399,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/N700S_Door_Tail_LOD00.bin",
+      "size": 505404,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/N700S_Door_Tail_LOD00.gltf",
+      "size": 3742,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/N700S_Door_Tail_LOD01.bin",
+      "size": 166032,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/N700S_Door_Tail_LOD01.gltf",
+      "size": 3705,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/N700S_Door_Tail_LOD02.bin",
+      "size": 56772,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/N700S_Door_Tail_LOD02.gltf",
+      "size": 3697,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/N700S_EndCar_Tail_LOD03.bin",
+      "size": 17400,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/N700S_EndCar_Tail_LOD03.gltf",
+      "size": 3937,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/N700S_EndCar_Tail_LOD04.bin",
+      "size": 4884,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.door_tail/N700S_EndCar_Tail_LOD04.gltf",
+      "size": 3932,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_head_b/exterior.xml",
+      "size": 149,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_head_b/interior.xml",
+      "size": 149,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_head_b/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_head_b/N700S_Gate_Head_B_LOD00.bin",
+      "size": 1248,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_head_b/N700S_Gate_Head_B_LOD00.gltf",
+      "size": 3230,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_head_f/exterior.xml",
+      "size": 149,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_head_f/interior.xml",
+      "size": 149,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_head_f/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_head_f/N700S_Gate_Head_F_LOD00.bin",
+      "size": 1248,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_head_f/N700S_Gate_Head_F_LOD00.gltf",
+      "size": 3228,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_mid_b/exterior.xml",
+      "size": 148,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_mid_b/interior.xml",
+      "size": 148,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_mid_b/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_mid_b/N700S_Gate_Mid_B_LOD00.bin",
+      "size": 1248,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_mid_b/N700S_Gate_Mid_B_LOD00.gltf",
+      "size": 3221,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_mid_f/exterior.xml",
+      "size": 148,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_mid_f/interior.xml",
+      "size": 148,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_mid_f/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_mid_f/N700S_Gate_Mid_F_LOD00.bin",
+      "size": 1248,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_mid_f/N700S_Gate_Mid_F_LOD00.gltf",
+      "size": 3217,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_tail_b/exterior.xml",
+      "size": 149,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_tail_b/interior.xml",
+      "size": 149,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_tail_b/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_tail_b/N700S_Gate_Tail_B_LOD00.bin",
+      "size": 1248,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_tail_b/N700S_Gate_Tail_B_LOD00.gltf",
+      "size": 3228,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_tail_f/exterior.xml",
+      "size": 149,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_tail_f/interior.xml",
+      "size": 149,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_tail_f/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_tail_f/N700S_Gate_Tail_F_LOD00.bin",
+      "size": 1248,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.gate_tail_f/N700S_Gate_Tail_F_LOD00.gltf",
+      "size": 3230,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/exterior.xml",
+      "size": 410,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/interior.xml",
+      "size": 410,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/N700S_MidCar_Green_LOD00.bin",
+      "size": 276528,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/N700S_MidCar_Green_LOD00.gltf",
+      "size": 3246,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/N700S_MidCar_Green_LOD01.bin",
+      "size": 93120,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/N700S_MidCar_Green_LOD01.gltf",
+      "size": 3242,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/N700S_MidCar_Green_LOD02.bin",
+      "size": 21072,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/N700S_MidCar_Green_LOD02.gltf",
+      "size": 3229,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/N700S_MidCar_Green_LOD03.bin",
+      "size": 6936,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/N700S_MidCar_Green_LOD03.gltf",
+      "size": 3085,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/N700S_MidCar_Green_LOD04.bin",
+      "size": 2424,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.green/N700S_MidCar_Green_LOD04.gltf",
+      "size": 3077,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/exterior.xml",
+      "size": 405,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/interior.xml",
+      "size": 405,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/N700S_EndCar_Head_LOD00.bin",
+      "size": 505608,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/N700S_EndCar_Head_LOD00.gltf",
+      "size": 4582,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/N700S_EndCar_Head_LOD01.bin",
+      "size": 159636,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/N700S_EndCar_Head_LOD01.gltf",
+      "size": 4546,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/N700S_EndCar_Head_LOD02.bin",
+      "size": 48624,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/N700S_EndCar_Head_LOD02.gltf",
+      "size": 4537,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/N700S_EndCar_Head_LOD03.bin",
+      "size": 17400,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/N700S_EndCar_Head_LOD03.gltf",
+      "size": 4388,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/N700S_EndCar_Head_LOD04.bin",
+      "size": 4884,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.head/N700S_EndCar_Head_LOD04.gltf",
+      "size": 4383,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_green/exterior.xml",
+      "size": 213,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_green/interior.xml",
+      "size": 213,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_green/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_green/N700S_Leaf_Green_LOD00.bin",
+      "size": 4680,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_green/N700S_Leaf_Green_LOD00.gltf",
+      "size": 2883,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_green/N700S_Leaf_Green_LOD01.bin",
+      "size": 2124,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_green/N700S_Leaf_Green_LOD01.gltf",
+      "size": 2875,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_head/exterior.xml",
+      "size": 211,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_head/interior.xml",
+      "size": 211,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_head/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_head/N700S_Leaf_Head_LOD00.bin",
+      "size": 9360,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_head/N700S_Leaf_Head_LOD00.gltf",
+      "size": 2868,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_head/N700S_Leaf_Head_LOD01.bin",
+      "size": 4248,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_head/N700S_Leaf_Head_LOD01.gltf",
+      "size": 2860,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_standard/exterior.xml",
+      "size": 219,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_standard/interior.xml",
+      "size": 219,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_standard/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_standard/N700S_Leaf_Standard_LOD00.bin",
+      "size": 9360,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_standard/N700S_Leaf_Standard_LOD00.gltf",
+      "size": 2892,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_standard/N700S_Leaf_Standard_LOD01.bin",
+      "size": 4248,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_standard/N700S_Leaf_Standard_LOD01.gltf",
+      "size": 2884,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_tail/exterior.xml",
+      "size": 211,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_tail/interior.xml",
+      "size": 211,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_tail/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_tail/N700S_Leaf_Tail_LOD00.bin",
+      "size": 9360,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_tail/N700S_Leaf_Tail_LOD00.gltf",
+      "size": 2872,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_tail/N700S_Leaf_Tail_LOD01.bin",
+      "size": 4248,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.leaf_tail/N700S_Leaf_Tail_LOD01.gltf",
+      "size": 2864,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_far/exterior.xml",
+      "size": 208,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_far/interior.xml",
+      "size": 208,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_far/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_far/N700S_Light_Far_LOD00.bin",
+      "size": 31200,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_far/N700S_Light_Far_LOD00.gltf",
+      "size": 5288,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_far/N700S_Light_Far_LOD01.bin",
+      "size": 9360,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_far/N700S_Light_Far_LOD01.gltf",
+      "size": 4170,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_near/exterior.xml",
+      "size": 210,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_near/interior.xml",
+      "size": 210,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_near/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_near/N700S_Light_Near_LOD00.bin",
+      "size": 31200,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_near/N700S_Light_Near_LOD00.gltf",
+      "size": 5228,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_near/N700S_Light_Near_LOD01.bin",
+      "size": 9360,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.light_near/N700S_Light_Near_LOD01.gltf",
+      "size": 4118,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/exterior.xml",
+      "size": 435,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/interior.xml",
+      "size": 435,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/N700S_MidCar_Pantograph_LOD00.bin",
+      "size": 328356,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/N700S_MidCar_Pantograph_LOD00.gltf",
+      "size": 3299,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/N700S_MidCar_Pantograph_LOD01.bin",
+      "size": 119760,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/N700S_MidCar_Pantograph_LOD01.gltf",
+      "size": 3298,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/N700S_MidCar_Pantograph_LOD02.bin",
+      "size": 30540,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/N700S_MidCar_Pantograph_LOD02.gltf",
+      "size": 3278,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/N700S_MidCar_Pantograph_LOD03.bin",
+      "size": 10152,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/N700S_MidCar_Pantograph_LOD03.gltf",
+      "size": 3138,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/N700S_MidCar_Pantograph_LOD04.bin",
+      "size": 2424,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.pantograph/N700S_MidCar_Pantograph_LOD04.gltf",
+      "size": 3122,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_green/exterior.xml",
+      "size": 148,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_green/interior.xml",
+      "size": 148,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_green/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_green/N700S_Room_Green_LOD00.bin",
+      "size": 7140,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_green/N700S_Room_Green_LOD00.gltf",
+      "size": 2282,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_head/exterior.xml",
+      "size": 147,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_head/interior.xml",
+      "size": 147,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_head/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_head/N700S_Room_Head_LOD00.bin",
+      "size": 14952,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_head/N700S_Room_Head_LOD00.gltf",
+      "size": 2280,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_standard/exterior.xml",
+      "size": 151,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_standard/interior.xml",
+      "size": 151,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_standard/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_standard/N700S_Room_Standard_LOD00.bin",
+      "size": 14280,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_standard/N700S_Room_Standard_LOD00.gltf",
+      "size": 2298,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_tail/exterior.xml",
+      "size": 147,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_tail/interior.xml",
+      "size": 147,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_tail/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_tail/N700S_Room_Tail_LOD00.bin",
+      "size": 14952,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.room_tail/N700S_Room_Tail_LOD00.gltf",
+      "size": 2280,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/exterior.xml",
+      "size": 425,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/interior.xml",
+      "size": 425,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/N700S_MidCar_Standard_LOD00.bin",
+      "size": 276528,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/N700S_MidCar_Standard_LOD00.gltf",
+      "size": 3277,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/N700S_MidCar_Standard_LOD01.bin",
+      "size": 93120,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/N700S_MidCar_Standard_LOD01.gltf",
+      "size": 3273,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/N700S_MidCar_Standard_LOD02.bin",
+      "size": 21072,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/N700S_MidCar_Standard_LOD02.gltf",
+      "size": 3260,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/N700S_MidCar_Standard_LOD03.bin",
+      "size": 6936,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/N700S_MidCar_Standard_LOD03.gltf",
+      "size": 3108,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/N700S_MidCar_Standard_LOD04.bin",
+      "size": 2424,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.standard/N700S_MidCar_Standard_LOD04.gltf",
+      "size": 3100,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/exterior.xml",
+      "size": 405,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/interior.xml",
+      "size": 405,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/model.CFG",
+      "size": 60,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/N700S_EndCar_Tail_LOD00.bin",
+      "size": 505608,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/N700S_EndCar_Tail_LOD00.gltf",
+      "size": 4131,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/N700S_EndCar_Tail_LOD01.bin",
+      "size": 159636,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/N700S_EndCar_Tail_LOD01.gltf",
+      "size": 4095,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/N700S_EndCar_Tail_LOD02.bin",
+      "size": 48624,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/N700S_EndCar_Tail_LOD02.gltf",
+      "size": 4086,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/N700S_EndCar_Tail_LOD03.bin",
+      "size": 17400,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/N700S_EndCar_Tail_LOD03.gltf",
+      "size": 3937,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/N700S_EndCar_Tail_LOD04.bin",
+      "size": 4884,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/model.tail/N700S_EndCar_Tail_LOD04.gltf",
+      "size": 3932,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/sim.cfg",
+      "size": 2018,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/GATE_ALBD.PNG.KTX2",
+      "size": 350112,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/GATE_ALBD.PNG.KTX2.json",
+      "size": 127,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/GATE_COMP.PNG.KTX2",
+      "size": 350128,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/GATE_COMP.PNG.KTX2.json",
+      "size": 191,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/GATE_EMIS.PNG.KTX2",
+      "size": 350112,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/GATE_EMIS.PNG.KTX2.json",
+      "size": 127,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/GATE_NORM.PNG.KTX2",
+      "size": 350144,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/GATE_NORM.PNG.KTX2.json",
+      "size": 185,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/N700S_ALBD.PNG.KTX2",
+      "size": 22370272,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/N700S_ALBD.PNG.KTX2.json",
+      "size": 127,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/N700S_COMP.PNG.KTX2",
+      "size": 5593056,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/N700S_COMP.PNG.KTX2.json",
+      "size": 191,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/N700S_EMIS.PNG.KTX2",
+      "size": 1398704,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/N700S_EMIS.PNG.KTX2.json",
+      "size": 127,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/N700S_NORM.PNG.KTX2",
+      "size": 5593072,
+      "date": 134428824610000000
+    },
+    {
+      "path": "SimObjects/Misc/N700S_Zug_A/texture/N700S_NORM.PNG.KTX2.json",
+      "size": 185,
+      "date": 134428824610000000
+    }
+  ]
+}

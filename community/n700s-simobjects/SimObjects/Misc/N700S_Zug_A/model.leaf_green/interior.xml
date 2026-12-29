@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo>
+	<LODS>
+		<LOD minSize="12" ModelFile="N700S_Leaf_Green_LOD00.gltf"/>
+		<LOD minSize="1.5" ModelFile="N700S_Leaf_Green_LOD01.gltf"/>
+	</LODS>
+</ModelInfo>

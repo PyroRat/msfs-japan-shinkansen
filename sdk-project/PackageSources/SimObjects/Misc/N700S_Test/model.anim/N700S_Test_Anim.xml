@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{45683362-3199-500a-9312-5aa689310136}">
+    <LODS>
+        <LOD minSize="0" ModelFile="N700S_Test_Anim.gltf"/>
+    </LODS>
+    <Animation name="N700S_Test_Move" guid="a73def49-5486-5391-ab77-b49a51d13db3" type="Standard" typeParam="AutoPlay"/>
+</ModelInfo>

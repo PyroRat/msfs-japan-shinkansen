@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{25c6aa46-6d75-5f7a-9ffa-cdeb30dd4144}">
+    <LODS>
+        <LOD minSize="2" ModelFile="N700S_Gate_Tail_F_LOD00.gltf"/>
+        <LOD minSize="1" ModelFile="N700S_Gate_Tail_F_LOD01.gltf"/>
+    </LODS>
+</ModelInfo>

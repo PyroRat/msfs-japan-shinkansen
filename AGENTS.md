@@ -1,0 +1,50 @@
+# Notes for contributors and coding agents
+
+These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). Where we do not know the cause, it says so.
+
+## Conventions
+
+- Rail top is height 0 of every train and track model. Cars are 25.0 m apart, forward is +Z in glTF, track centres are 4.3 m apart.
+- Gradients are built into the track models, so `pitch` stays 0.
+- Heights in the scenery files are metres above mean sea level.
+- Trains and structures use the same height profile (`infra/line.py`). Change it in one place only, then rebuild `drive/run/n700s_route.bin` with `infra/route3.py`.
+- `infra/place.py` writes all scenery XML. Do not edit the XML by hand.
+
+## Scenery
+
+- `FlattenMode` 1 is ON and 0 is OFF. The SDK documentation had it the other way round when we checked.
+- A flatten polygon without a proper altitude pulls ground and houses to sea level.
+- In a polygon, `Attribute` elements must come before `Vertex`. Check XML files against `Tools/bin/bglcomp.xsd` before a build.
+- `ModelInfo` needs `version="1.1"`, otherwise ModelLib models are refused.
+
+## SimObjects
+
+- Our models were invisible when they came from the SDK project, and visible as a ready-made package in the Community folder. Cause unknown. Moving models therefore live in `community/`.
+- Keep one mesh primitive per glTF file. Files with several primitives came out scrambled.
+- New objects first fall to the ground. Set their position again about once a second.
+- `emissiveFactor` is in cd/m2. A value of 1 is black, we use values around 1200 for lamps.
+
+## WASM module
+
+- A standalone module goes into `modules/` and is listed in `layout.json`. It starts with the simulator.
+- Compile with `-mcpu=mvp`. Modules with sign extension instructions were not loaded.
+- An unknown import also stops the module from loading. `drive/mkwasm.sh` compares imports with modules that work.
+- No threads, no exceptions, no Windows API. `module_init` opens SimConnect and calls `CallDispatch` once.
+- Module status: `AsoboReport-RunningSession.txt` in the simulator's `LocalState` folder, section `[Wasm_Modules]`. The module's own log is `n700s.log` in its `work` folder.
+- `SimConnect_CameraGet` with reference 2 gives latitude in x and longitude in y, and the heading in the second angle.
+
+## EFB app
+
+- Folder, main file and `internalName` must have the same name.
+- The app sends `N700S_EFB_PING` with a station number (or -1) every 2 seconds. The module answers once a second with `N700S_EFB_STATE`, a JSON text described in `drive/efb.h`.
+- The browser of the EFB is old. Avoid optional chaining, `ResizeObserver`, `replaceChildren` and `roundRect`.
+
+## Sound (open problem)
+
+We tried WAV files through `soundai.xml` on GroundVehicle and StaticObject models, JetWhine, SimVar and animation triggers, and a Wwise sound bank. All of them stayed silent on spawned objects. The next step would be the Wwise profiler connected to the simulator.
+
+## Rules for contributions
+
+- Only your own work or material whose licence allows it. No files from the SDK, from other add-ons, and no JR logos or recordings.
+- Keep the credits for OpenStreetMap and GSI.
+- Run both tests in `modul/` before a pull request, and say what you tested in the simulator.

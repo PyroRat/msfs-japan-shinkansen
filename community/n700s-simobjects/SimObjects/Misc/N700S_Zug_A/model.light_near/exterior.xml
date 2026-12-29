@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo>
+	<LODS>
+		<LOD minSize="8" ModelFile="N700S_Light_Near_LOD00.gltf"/>
+		<LOD minSize="0" ModelFile="N700S_Light_Near_LOD01.gltf"/>
+	</LODS>
+</ModelInfo>

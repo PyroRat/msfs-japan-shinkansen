@@ -1,0 +1,126 @@
+"""Centre line, structures (viaduct / embankment / tunnel / station) and rail height of the Tokaido Shinkansen -> line.pkl, n700s_route.bin
+usage: line.py [srtm|gsi]"""
+import sys,os,pickle,struct,io,urllib.request,concurrent.futures as cf,numpy as np
+from scipy.ndimage import gaussian_filter1d as gf,median_filter,percentile_filter,minimum_filter1d,maximum_filter1d
+from scipy.optimize import linprog
+from scipy import sparse as sp
+from PIL import Image
+SRC=sys.argv[1] if len(sys.argv)>1 else 'srtm'
+M=111195.;STEP=10.;C0=np.cos(np.radians(35.1)); HALF=2.15
+loc=lambda P:np.c_[(P[:,0]-137.6)*C0*M,(P[:,1]-35.1)*M]; geo=lambda p:np.c_[p[:,0]/C0/M+137.6,p[:,1]/M+35.1]
+P,F=pickle.load(open('../drive/route1.pkl','rb'))['up']; P=P[::-1]; F=np.r_[F[::-1][1:],0]          # Tokyo -> Osaka, flag i = edge i..i+1
+def arc(p): return np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]
+p=loc(P)
+for e,L in((0,60.),(-1,60.)):                                                                     # straight run-out at both termini
+    d=p[e]-p[3 if e==0 else -4]; d/=np.linalg.norm(d); q=p[e]+d*L
+    if e==0: p=np.vstack([q,p]);F=np.r_[0,F]
+    else: p=np.vstack([p,q]);F=np.r_[F,0]
+s=arc(p); q=np.arange(0,s[-1],STEP); fl=F[np.clip(np.searchsorted(s,q,'right')-1,0,len(F)-1)]
+p=np.c_[np.interp(q,s,p[:,0]),np.interp(q,s,p[:,1])]; p=np.c_[gf(p[:,0],4,mode='nearest'),gf(p[:,1],4,mode='nearest')]
+def nrm(p): t=np.gradient(p,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; return t,np.c_[-t[:,1],t[:,0]]
+t,left=nrm(p); p=p+left*HALF; s=arc(p); q=np.arange(0,s[-1],STEP); fl=fl[np.clip(np.searchsorted(s,q),0,len(fl)-1)]; p=np.c_[np.interp(q,s,p[:,0]),np.interp(q,s,p[:,1])]   # up track is right of the centre line
+t,left=nrm(p); g=geo(p); n=len(q)
+def runs(m): e=np.flatnonzero(np.diff(np.r_[0,m.astype(int),0])); return [list(x) for x in zip(e[::2],e[1::2])]
+def close(m,gap,mn):
+    m=m.copy()
+    for a,b in runs(~m):
+        if a>0 and b<n and (b-a)*STEP<gap: m[a:b]=True
+    for a,b in runs(m):
+        if (b-a)*STEP<mn: m[a:b]=False
+    return m
+tun=close((fl&1)>0,80,60); br=close(((fl&2)>0)&~tun,60,20)&~tun
+# ---- terrain
+def tiles(z,fn,g):
+    N=2**z*256; la=np.radians(g[:,1]); x=(g[:,0]+180)/360*N-.5; y=(1-np.log(np.tan(la)+1/np.cos(la))/np.pi)/2*N-.5; i=np.floor(x).astype(int);j=np.floor(y).astype(int);u,w=x-i,y-j
+    ks={(a//256,b//256) for dx in(0,1) for dy in(0,1) for a,b in zip(i+dx,j+dy)}
+    with cf.ThreadPoolExecutor(12) as ex: T=dict(ex.map(fn,ks))
+    A=lambda i,j:np.array([T[(a//256,b//256)][b%256,a%256] for a,b in zip(i,j)])
+    return A(i,j)*(1-u)*(1-w)+A(i+1,j)*u*(1-w)+A(i,j+1)*(1-u)*w+A(i+1,j+1)*u*w
+def srtm(k):
+    a=np.asarray(Image.open(f'../drive/tiles/12_{k[0]}_{k[1]}.png' if os.path.exists(f'../drive/tiles/12_{k[0]}_{k[1]}.png') else io.BytesIO(urllib.request.urlopen(f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/{k[0]}/{k[1]}.png',timeout=60).read())).convert('RGB')).astype(np.float32); return k,a[...,0]*256+a[...,1]+a[...,2]/256-32768
+def gsi(k,kind='dem',z=14):
+    f=f'gsi/{kind}_{z}_{k[0]}_{k[1]}.png'
+    if not os.path.exists(f):
+        d=None
+        for tr in range(4):
+            try: d=urllib.request.urlopen(f'https://cyberjapandata.gsi.go.jp/xyz/{kind}_png/{z}/{k[0]}/{k[1]}.png',timeout=60).read(); break
+            except urllib.error.HTTPError as e:
+                if e.code==404: d=b''; break
+            except Exception: d=None
+        if d is None: raise SystemExit('GSI tile failed')
+        open(f,'wb').write(d)
+    if os.path.getsize(f)==0: return k,np.full((256,256),np.nan)
+    a=np.asarray(Image.open(f).convert('RGB')).astype(np.int64); x=a[...,0]*65536+a[...,1]*256+a[...,2]; return k,np.where(x==2**23,np.nan,np.where(x<2**23,x,x-2**24)*.01)
+def ground(g):
+    if SRC=='srtm': return tiles(12,srtm,g)
+    os.makedirs('gsi',exist_ok=True); a=tiles(15,lambda k:gsi(k,'dem5a',15),g); b=tiles(14,gsi,g); return np.where(np.isnan(a),np.where(np.isnan(b),0,b),a)
+z0=ground(g); zl=ground(geo(p+left*25)); zr=ground(geo(p-left*25)); zc=np.maximum(ground(geo(p+left*5)),ground(geo(p-left*5)))
+if SRC=='srtm':                                                                                     # surface model: strip buildings on flat land
+    rel=percentile_filter(z0,90,61)-percentile_filter(z0,10,61); lo=percentile_filter(np.minimum(np.minimum(zl,zr),z0),30,31); zg=np.where(rel<15,gf(lo,8),median_filter(z0,5))
+else: zg=np.maximum(z0,zc-.5)
+gl=np.minimum(np.minimum(zl,zr),zg) if SRC!='srtm' else zg                                                # lowest ground beside the line, sees rivers and valleys next to dykes
+# ---- stations: name, japanese, lon, lat, type (S = trains stop, platform beside the main track; P = through tracks, loops at the platforms)
+ST=[('Tokyo','東京',139.7678,35.6810,'S'),('Shinagawa','品川',139.7404,35.6288,'S'),('Shin-Yokohama','新横浜',139.6174,35.5075,'S'),('Odawara','小田原',139.1553,35.2562,'P'),('Atami','熱海',139.0778,35.1039,'P'),
+ ('Mishima','三島',138.9110,35.1263,'P'),('Shin-Fuji','新富士',138.6633,35.1424,'P'),('Shizuoka','静岡',138.3890,34.9717,'P'),('Kakegawa','掛川',138.0147,34.7694,'P'),('Hamamatsu','浜松',137.7347,34.7039,'P'),
+ ('Toyohashi','豊橋',137.3817,34.7630,'P'),('Mikawa-Anjo','三河安城',137.0605,34.9690,'P'),('Nagoya','名古屋',136.8816,35.1709,'S'),('Gifu-Hashima','岐阜羽島',136.6856,35.3155,'P'),('Maibara','米原',136.2900,35.3145,'P'),
+ ('Kyoto','京都',135.7588,34.9850,'S'),('Shin-Osaka','新大阪',135.5002,34.7335,'S')]
+# platform extent (metres along the centre line) measured from the mapped platforms
+PL=dict(zip([x[0] for x in ST],[(46,476),(6601,7057),(25639,26061),(76921,77333),(95620,96035),(111642,112086),(135147,135553),(167490,167914),(211328,211724),(238773,239172),(273880,274277),(312402,312812),(341623,342026),(366704,367099),(407933,408360),(475924,476330),(514898,515314)]))
+NEAR=('Tokyo','Shinagawa','Shin-Yokohama','Atami','Mishima','Nagoya','Kyoto','Shin-Osaka')            # platforms directly beside the main tracks
+stn=[]
+for nm,jp,lo,la,ty in ST:
+    a,b=PL[nm]; c=round((a+b)/20)*STEP; stn.append(dict(name=nm,jp=jp,c=c,off=0.,type=ty,near=nm in NEAR,real=b-a,mod=17 if b-a>=406 else 16))
+print([(x['name'],round(x['c']/1e3,2),x['real'],x['mod']*25) for x in stn])
+sta=np.zeros(n,bool)
+for x in stn: sta|=abs(q-x['c'])<=215
+if (tun&sta).any(): print('tunnel in station',[(x['name'],int(tun[abs(q-x['c'])<=215].sum())) for x in stn]); tun&=~sta
+# ---- rail height
+K=np.arange(0,n,5); H=50.; m=len(K); wn=lambda a,f:np.array([f(a[max(0,i-2):i+3]) for i in K])
+Tn=wn(tun,np.max)>0; Bn=wn(br,np.mean)>.35; Sn=wn(sta,np.max)>0; zz=wn(zg,np.median); zt=wn(zg,np.max); zm=wn(gl,np.min)
+flat=np.zeros(m-1,bool)
+for x in stn: flat|=abs((K[:-1]+K[1:])/2*STEP-x['c'])<=375
+# the bare-earth model contains the real embankments and cuttings, but not the bridges: beside bridges the ground is already the track level
+cut=np.minimum(wn(zl,np.median),wn(zr,np.median))>zz+1.5
+tgt=np.where(Bn,8.0,np.where(Sn,7.5,np.where(cut,2.0,1.3))); lo=np.where(Bn,5.0,np.where(Sn,1.5,.9)); near=maximum_filter1d(Tn.astype(float),5)>0; near&=~Tn; tgt[near&~Bn]=1.2; lo[near]=.6
+deep=minimum_filter1d(Tn.astype(float),5)>0
+A,Bv,cost=[],[],[]
+I=sp.identity(m).tocsr(); D1=sp.diags([-1,1],[0,1],(m-1,m)).tocsr(); D2=sp.diags([1,-2,1],[0,1,2],(m-2,m)).tocsr()
+G=np.where(flat,.0002*H,.017*H); Cv=np.full(m-2,H*H/12000)
+# z ; over ; under ; below(minimum clearance) ; roof(tunnel cover)
+Z=sp.csr_matrix; O=lambda r,c=m:Z((r,c)); ks=sp.csr_matrix
+Aub=sp.vstack([sp.hstack([D1]+[O(m-1)]*4),sp.hstack([-D1]+[O(m-1)]*4),sp.hstack([D2]+[O(m-2)]*4),sp.hstack([-D2]+[O(m-2)]*4),
+  sp.hstack([-I,O(m),O(m),-I,O(m)]),sp.hstack([I,O(m),O(m),O(m),-I])]).tocsr()
+bub=np.r_[G,G,Cv,Cv,-(np.where(Tn,-1e4,zt+lo)),np.where(deep,zz-10,1e4)]
+Aeq=sp.hstack([I,-I,I,O(m),O(m)]).tocsr(); beq=zz+tgt
+w=np.where(Tn,0,1.); ol=np.ones(m)
+for it in range(4):                                                                               # contradicting terrain samples (steep slopes, data errors) lose their weight
+    wn2=np.where(near&~Bn,2.5,np.where(Bn,.12,np.where(Sn,.12,1.)))*w*ol
+    r=linprog(np.r_[np.zeros(m),wn2,wn2*.7,np.where(Bn,.6,3)*w*ol,.3*deep],A_ub=Aub,b_ub=bub,A_eq=Aeq,b_eq=beq,bounds=[(None,None)]*m+[(0,None)]*(4*m),method='highs-ipm',options=dict(time_limit=60)); d=r.x[:m]-zz-tgt; ol=np.where(Tn,1,1/np.maximum(1,(abs(d)/8)**1.5)); print(r.status,'nodes off by >15 m',int((abs(d[~Tn])>15).sum()))
+zz2=r.x[:m]; z=np.interp(q,q[K],zz2); z=np.where(maximum_filter1d(sta.astype(float),9)>0,z,gf(z,4,mode='nearest'))
+o=~tun; h=(z-zg)[o]; print('height over ground pct 1 5 25 50 75 95 99',np.percentile(h,[1,5,25,50,75,95,99]).round(1),'bridge',np.percentile((z-zg)[br],[1,5,50,95]).round(1),'max grade',abs(np.diff(z)).max()*100,'buried km',(h<0).sum()/100)
+print('km tunnel',tun.sum()/100,'bridge',br.sum()/100,'viaduct runs',len(runs(br)),'tunnels',len(runs(tun)))
+# ---- running: down track left (+), up track right (-); both use the heights of the centre line
+def running(d):
+    pp=p+left*HALF*(1 if d==0 else -1); zz=z; tt=tun; cs=q
+    if d: pp,zz,tt,cs=pp[::-1],z[::-1],tun[::-1],q[-1]-q[::-1]
+    ss=arc(pp); u=np.arange(0,ss[-1],STEP); P2=np.c_[np.interp(u,ss,pp[:,0]),np.interp(u,ss,pp[:,1])]; c=np.interp(u,ss,cs); zz=np.interp(u,ss,zz); tt=tt[np.clip(np.round(c/STEP).astype(int),0,n-1)]
+    hd=gf(np.unwrap(np.arctan2(*np.gradient(P2,axis=0).T)),12,mode='nearest'); cur=abs(np.gradient(hd,STEP)); vl=np.clip(np.sqrt(2.45/np.maximum(cur,1e-6)),18,285/3.6); vl=minimum_filter1d(vl,41); stops=[]
+    for x in stn:
+        if x['type']!='S': continue
+        e=x['c'] if d==0 else q[-1]-x['c']; stops.append([x['name'],float(np.interp(e+187.5,c,u))])
+    if d: stops=stops[::-1]
+    st=[(a,int(round(b/STEP))) for a,b in stops]
+    v=vl.copy()
+    for _,j in st: v[j]=0
+    for i in range(1,len(v)): v[i]=min(v[i],np.sqrt(v[i-1]**2+2*max(.65*(1-(v[i-1]/95)**1.5),.12)*STEP))
+    for i in range(len(v)-2,-1,-1): v[i]=min(v[i],np.sqrt(v[i+1]**2+2*.6*STEP))
+    return dict(p=P2,g=geo(P2),z=zz,tun=tt,v=v,stops=st,s=u,c=c)
+tr=[running(0),running(1)]
+for k in tr: print(len(k['s']),[(a,round(j/100,2)) for a,j in k['stops']],'>270',(k['v']>75).mean())
+pickle.dump(dict(p=p,t=t,left=left,g=g,z=z,zg=zg,gl=gl,tun=tun,br=br,q=q,stn=stn,tr=tr,src=SRC),open('line.pkl','wb'))
+with open('n700s_route.bin','wb') as f:
+    f.write(b'N7R2'+struct.pack('<i',2))
+    for k in tr:
+        f.write(struct.pack('<ifi',len(k['s']),STEP,len(k['stops'])))
+        for a,i in k['stops']: f.write(struct.pack('<16si',a.encode(),i))
+        f.write(np.round(k['g'][:,1]*1e7).astype('<i4').tobytes()+np.round(k['g'][:,0]*1e7).astype('<i4').tobytes()+k['z'].astype('<f4').tobytes()+k['v'].astype('<f4').tobytes()+k['tun'].astype('u1').tobytes())

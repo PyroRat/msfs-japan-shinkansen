@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; x86_64-w64-mingw32-g++ -O2 -std=c++17 -static engine.cpp -o N700S_Verkehr.exe -lwinmm -lws2_32 -lshell32 2>&1 | grep -E "error" | head -20; x86_64-w64-mingw32-g++ -O2 -shared -static mock.cpp -o SimConnect.dll 2>&1 | grep error; ls -la N700S_Verkehr.exe

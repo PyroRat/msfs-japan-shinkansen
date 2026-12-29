@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{e4b5eee7-630c-5ff8-bdae-3b6291c018c8}">
+    <LODS>
+        <LOD minSize="34" ModelFile="TKD_EmbankmentC_End_P18_LOD00.gltf"/>
+        <LOD minSize="12" ModelFile="TKD_EmbankmentC_End_P18_LOD01.gltf"/>
+        <LOD minSize="3.5" ModelFile="TKD_EmbankmentC_End_P18_LOD02.gltf"/>
+        <LOD minSize="0.5" ModelFile="TKD_EmbankmentC_End_P18_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

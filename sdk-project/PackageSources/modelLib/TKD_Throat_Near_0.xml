@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{f67356c9-7066-5644-83d8-cecdd81dc3e3}">
+    <LODS>
+        <LOD minSize="34" ModelFile="TKD_Throat_Near_0_LOD00.gltf"/>
+        <LOD minSize="12" ModelFile="TKD_Throat_Near_0_LOD01.gltf"/>
+        <LOD minSize="3.5" ModelFile="TKD_Throat_Near_0_LOD02.gltf"/>
+        <LOD minSize="0.5" ModelFile="TKD_Throat_Near_0_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>
