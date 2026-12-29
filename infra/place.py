@@ -20,7 +20,6 @@ for st in L['stn']:
         chord(f'TKD_Station_{k}',a+25*i,a+25*i+25)
         if i%2==(n//2)%2: chord(f"TKD_Sign_{st['name'].replace('-','')}",a+25*i,a+25*i+25)
     lo,hi=a,a+n*25; lo0,hi0=lo,hi
-    if sec.NAME!='tokaido': chord(f"TKD_Building_{st['name'].replace('-','')}",c-12.5,c+12.5)                # station building, see buildings.py
     for sg in(1,-1):
         for j in range(0 if k=='Side' else 3):
             s0=(hi0 if sg>0 else lo0)+sg*50*j; s1=s0+sg*50; u,v=min(s0,s1),max(s0,s1)
@@ -113,11 +112,6 @@ def taper(a,b):                                                                 
     st=[s for s in spans if s[2]=='station']; right=any(abs(s[1]-a)<2 for s in st); f=lambda x:(lambda t:t*t*(3-2*t))(float(np.clip(((x-a) if right else (b-x))/150,0,1)))
     return lambda x:max(9.,4.5+13.6*(1-f(x))+1.8)
 polys=[poly(a-1,b+1,taper(a,b) if k=='throat' else W[k]) for a,b,k in merged]
-if sec.NAME!='tokaido':                                                               # room for the station buildings
-    import buildings as bu
-    for st in L['stn']:
-        c=at(st['c']); t=at(st['c']+12.5)-at(st['c']-12.5); t/=np.linalg.norm(t); l=np.array([-t[1],t[0]])
-        for x0,x1,y0,y1 in bu.FOOT[st['name']]: polys.append(np.array([c+t*x+l*y for x,y in((x0,y1),(x1,y1),(x1,y0),(x0,y0))]))
 pickle.dump(polys,open(sec.f('polys.pkl'),'wb'))
 # --- cuttings: the terrain mesh of the simulator is too coarse for them, so it is lowered to just below the track. FlattenMode 1 = on (the SDK documentation has it the wrong way round), altitude in m MSL
 src=open('line.py',encoding='utf-8').read(); nt=dict(); exec("import os,io,urllib.request,urllib.error,concurrent.futures as cf,numpy as np\nfrom PIL import Image\nSRC='gsi'\n"+src[src.index('# ---- terrain'):src.index('z0=ground(g)')],nt)

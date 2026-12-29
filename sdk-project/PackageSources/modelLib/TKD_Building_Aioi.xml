@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ModelInfo version="1.1" guid="{c79287b4-7644-5c80-8f97-f338c8488143}">
-    <LODS>
-        <LOD minSize="45" ModelFile="TKD_Building_Aioi_LOD00.gltf"/>
-        <LOD minSize="18" ModelFile="TKD_Building_Aioi_LOD01.gltf"/>
-        <LOD minSize="6" ModelFile="TKD_Building_Aioi_LOD02.gltf"/>
-        <LOD minSize="0.5" ModelFile="TKD_Building_Aioi_LOD03.gltf"/>
-    </LODS>
-</ModelInfo>
