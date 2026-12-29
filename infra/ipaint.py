@@ -70,6 +70,7 @@ for k,(en,jp) in enumerate(ln.NAMES[:17]):
 import ipaint_add
 for n,(rgb,rough,metal,em,h) in ipaint_add.tiles().items(): put(n,rgb,rough,metal,h,em)
 gy,gx=np.gradient(H); N=np.stack([-gx*.45,-gy*.45,np.ones_like(H)],-1); N/=np.linalg.norm(N,axis=-1,keepdims=True); N=((N*.5+.5)*255).round().astype(np.uint8)   # DirectX: +Y down in the image
+ipaint_add.finish(dict(ALBD=A,COMP=C,EMIS=E,NORM=N))
 for n,a in(('ALBD',A),('COMP',C),('EMIS',E),('NORM',N)): Image.fromarray(a).save(f'{O}/INFRA_{n}.png')
 for n,s in(('ALBD','DECAL0'),('COMP','METAL_ROUGH_AO'),('EMIS','EMISSIVE'),('NORM','NORMAL')):
     open(f'{O}/INFRA_{n}.png.xml','w').write(f'<BitmapConfiguration>\n    <BitmapSlot>MTL_BITMAP_{s}</BitmapSlot>\n    <UserFlags Type="_DEFAULT">+QUALITYHIGH</UserFlags>\n    <ForceNoAlpha>{str(n=="COMP").lower()}</ForceNoAlpha>\n</BitmapConfiguration>\n')

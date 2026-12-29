@@ -222,7 +222,7 @@ def sign(k,kind,d):
             for g in(1,-1): x=g*.06; face([(x,s*yc-g*1.8,z),(x,s*yc+g*1.8,z),(x,s*yc+g*1.8,z+.9),(x,s*yc-g*1.8,z+.9)])
             if d>=2:
                 for g in(1.5,-1.5): m.box((-.04,s*yc+g-.04,z+.9),(.04,s*yc+g+.04,5.45),'metal',skip='+z-z')
-            m.box((8,s*yc-1.2,PH),(16,s*yc+1.2,PH+2.6),'kiosk',skip='-z+z'); m.box((7.8,s*yc-1.4,PH+2.6),(16.2,s*yc+1.4,PH+2.75),'white',skip='-z' if d<2 else '')
+            m.box((3.4,s*yc-1.2,PH),(11.4,s*yc+1.2,PH+2.6),'kiosk',skip='-z+z'); m.box((3.2,s*yc-1.4,PH+2.6),(11.6,s*yc+1.4,PH+2.75),'white',skip='-z' if d<2 else '')
     return m
 # ---------------------------------------------------------------- export
 REP=[]
