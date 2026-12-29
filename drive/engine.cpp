@@ -78,6 +78,7 @@ struct Train{int dir;long long k;const Plan*pl=0;bool alive=true;Car car[NCAR];i
 static const char* CAR[5]={"Head","Tail","Standard","Pantograph","Green"};
 static const char* title(const string&part){ static map<string,string> m; auto&t=m[part]; if(t.empty())t="N700S_A_"+part; return t.c_str(); }
 static const char* partOf(int i){ int w=i+1; return CAR[w==1?0:w==16?1:(w==5||w==12)?3:(w>=8&&w<=10)?4:2]; }
+static string service(const Plan*p){ return p->type==0?"":p->type==4?"_K":"_H"; }     // destination display on the cars: Nozomi, Hikari, Kodama
 struct Pose{double lat,lon,alt,pitch,bank,hdg;};        // same order as data definition 1
 static Pose pose(const Track&q,double s,bool rev,const Plan*pl=0){ double a=s+BOGIE,b=s-BOGIE,la=q.lat(a),lo=q.lon(a),lb=q.lat(b),ob=q.lon(b),za=q.alt(a),zb=q.alt(b); Pose p;
     if(pl){ double oa=pl->side(a),ob2=pl->side(b); if(oa>0||ob2>0){ double c=cos(la*RAD),x=(lo-ob)*c,y=la-lb,h=hypot(x,y),k=1/EARTH/RAD; la+=oa*x/h*k;lo-=oa*y/h*k/c;lb+=ob2*x/h*k;ob-=ob2*y/h*k/c; } }      // to the left
@@ -122,9 +123,9 @@ static double gateOpen(const Gate&g){ auto&q=trk[g.tr]; double o=0; (void)q;  //
 static void dropGate(Gate&g){ for(auto&o:g.obj){ if(o)AIRemoveObject(hs,o,REQ_REMOVE); o=0; } g.on=false;g.asked=0;g.shown=-1; }
 static void manageGates(){ double R=cfg["tueren_km"]*1000; for(auto&g:gates){ double d=dist(user[0],user[1],g.la,g.lo); if(!g.on&&d<R&&wall()>blockUntil){g.on=true;g.asked=0;g.shown=-1;} else if(g.on&&d>R*1.25+200)dropGate(g); } }
 // ---------------------------------------------------------------- train doors: while a train stands near the camera its cars are exchanged for the same cars with open door ways, the leaves are separate objects
-static const double DOORW=.78,HIDE=80;
+static const double DOORW=.84,HIDE=80;
 static double stopTime(const Train*t,double&stay){ double tau=clockNow-dep(t->dir,t->k); for(auto&c:t->pl->c){ double x=tau-c.arr; stay=c.dep-c.arr; if(x>-15&&x<stay+4)return x; } return -99; }   // seconds since the arrival at the platform
-static Pose doorPose(const Train*t,int i,double o){ int c=i%NCAR; Pose p=pose(trk[t->dir],t->s-c*CARLEN,c==NCAR-1,t->pl); if(i>=NCAR&&i<2*NCAR&&o>0){ double in=.055*min(1.,o/.12),sl=DOORW*max(0.,(o-.1)/.9)*(partOf(c)[0]=='G'?1:-1),h=p.hdg*RAD,r=c==NCAR-1?-1:1; double n=sl*cos(h)-in*r*sin(h),e=sl*sin(h)+in*r*cos(h); p.lat+=n/EARTH/RAD;p.lon+=e/EARTH/RAD/cos(p.lat*RAD); } return p; }
+static Pose doorPose(const Train*t,int i,double o){ int c=i%NCAR; Pose p=pose(trk[t->dir],t->s-c*CARLEN,c==NCAR-1,t->pl); if(i>=NCAR&&i<2*NCAR&&o>0){ double in=(c==0?.15:.055)*min(1.,o/.12),sl=DOORW*max(0.,(o-.1)/.9)*(partOf(c)[0]=='T'?-1:1),h=p.hdg*RAD,r=c==NCAR-1?-1:1; double n=sl*cos(h)-in*r*sin(h),e=sl*sin(h)+in*r*cos(h); p.lat+=n/EARTH/RAD;p.lon+=e/EARTH/RAD/cos(p.lat*RAD); } return p; }
 static void moveDoors(Train*t){ double dw=0,x=stopTime(t,dw); auto&q=trk[t->dir]; bool want=x>-15&&x<dw&&t->got==NCAR&&dist(user[0],user[1],q.lat(t->s-190),q.lon(t->s-190))<cfg["zugtueren_km"]*1000*(t->dAsk?1.2:1)+200;
     if(want&&!t->dAsk){t->dAsk=1;t->dGot=0;t->open=false;t->leaf=-1;} if(!t->dAsk)return;
     bool show=want&&t->dGot==3*NCAR&&x>.8&&x<dw-1.5; if(show!=t->open){t->open=show;t->swapAt=wall();t->leaf=-1;} bool both=wall()-t->swapAt<.25;
@@ -143,8 +144,8 @@ static void manageLights(){ double R=cfg["bahnhofslicht_km"]*1000; for(auto&p:pa
 static void dropLights(){ for(auto&p:parts){if(p.obj)AIRemoveObject(hs,p.obj,REQ_REMOVE);p.obj=0;p.on=p.ask=false;} }
 static map<DWORD,int> lpending;
 static void moveGates(){ for(auto&g:gates){ if(!g.on)continue; double o=gateOpen(g); if(fabs(o-g.shown)<1e-3&&!(o!=g.shown&&(o==0||o==1))&&wall()-g.at<1)continue; g.at=wall(); if(g.asked==2*NCAR)g.shown=o;   /* again once per second: a new object first drops to the ground */  for(int i=0;i<2*NCAR;i++)if(g.obj[i]){Pose p=leafPose(g,i,o);SetDataOnSimObject(hs,DEF_POSE,g.obj[i],0,0,sizeof p,&p);} } }
-static void spawnSome(){ int n=0; for(auto*t:trains)while(t->alive&&t->asked<NCAR&&n<4){ int i=t->asked++; double s=t->s-i*CARLEN; auto&q=trk[t->dir]; pending[nextReq]={t,i}; create(title(partOf(i)),pose(q,s,i==NCAR-1,t->pl),nextReq++); n++; }
-    for(auto*t:trains)while(t->alive&&t->dAsk>0&&t->dAsk<=3*NCAR&&n<4){ int i=t->dAsk++-1; Pose p=doorPose(t,i,0); p.alt-=HIDE; string c=partOf(i%NCAR); pending[nextReq]={t,NCAR+i}; create(title(i<NCAR?"Door_"+c:(i<2*NCAR?"Leaf_":"Room_")+(c=="Pantograph"?"Standard":c)),p,nextReq++); n++; }
+static void spawnSome(){ int n=0; for(auto*t:trains)while(t->alive&&t->asked<NCAR&&n<4){ int i=t->asked++; double s=t->s-i*CARLEN; auto&q=trk[t->dir]; pending[nextReq]={t,i}; create(title(partOf(i)+service(t->pl)),pose(q,s,i==NCAR-1,t->pl),nextReq++); n++; }
+    for(auto*t:trains)while(t->alive&&t->dAsk>0&&t->dAsk<=3*NCAR&&n<4){ int i=t->dAsk++-1; Pose p=doorPose(t,i,0); p.alt-=HIDE; string c=partOf(i%NCAR); pending[nextReq]={t,NCAR+i}; create(title(i<NCAR?"Door_"+c+service(t->pl):(i<2*NCAR?"Leaf_":"Room_")+(c=="Pantograph"?"Standard":c)),p,nextReq++); n++; }
     for(int k=0;k<(int)parts.size()&&n<4;k++){ auto&p=parts[k]; if(p.on&&!p.ask){p.ask=true;lpending[nextReq]=k;create(title(p.nah?"Light_Near":"Light_Far"),p.p,nextReq++);n++;} }
     for(int k=0;k<(int)gates.size();k++){ auto&g=gates[k]; while(g.on&&g.asked<2*NCAR&&n<4){ int i=g.asked++,c=i/2; gpending[nextReq]={k,i}; create(title(LEAF[c==0?0:c==NCAR-1?2:1][i%2]),leafPose(g,i,gateOpen(g)),nextReq++); n++; } } }
 static void frame(double dt){ static int fc=0; fc++;
