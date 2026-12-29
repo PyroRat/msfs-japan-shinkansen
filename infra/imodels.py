@@ -156,6 +156,8 @@ def station(kind,d):
     Y=(HALF,-HALF,c['loop'],-c['loop']) if c['loop'] else (HALF,-HALF)
     for y in Y: track(m,a,b,y,d)
     p0,p1,ed=c['p0'],c['p1'],c['edge']
+    if kind=='far':                                                                   # the beds of main and side track leave 30 cm between them
+        for s in(1,-1): strip(m,xs,s*4.25,-.205,s*4.65,-.205,'track',(0,0,1),(.03,.12))
     for s in(1,-1):
         u=(0,0,1); o=(0,s,0); i=(0,-s,0)
         strip(m,xs,s*p0,PH,s*p1,PH,'plat',u); strip(m,x1,s*p0,PH,s*p0,-.2,'conc',i,(0,.15))
@@ -182,7 +184,7 @@ def throat(kind,k,d):
     for y in(HALF,-HALF): track(m,a,b,y,d)
     for s in(1,-1):
         track(m,a,b,lambda x,s=s:s*f(x),d,z=-.17-.0*k); u=(0,0,1); o=(0,s,0); i=(0,-s,0); e=ed(xs)
-        strip(m,xs,s*4.3,-.25,s*(e-.2),-.25,'conc',u); strip(m,xs,s*(e-.2),1.0,s*(e-.2),-.25,'wall',i,(0,.6)); strip(m,xs,s*(e-.2),1.0,s*e,1.0,'conc',u,(0,.05)); strip(m,xs,s*e,1.0,s*e,-2.0,'wall',o); strip(m,xs,s*e,-2,s*e,-28,'conc',o)
+        strip(m,xs,s*4.3,-.25,s*(e-.2),-.25,'conc',u); kind=='far' and strip(m,xs,s*4.25,-.215,s*np.maximum(4.27,f(xs)-2.1),-.215,'track',u,(.03,.2)); strip(m,xs,s*(e-.2),1.0,s*(e-.2),-.25,'wall',i,(0,.6)); strip(m,xs,s*(e-.2),1.0,s*e,1.0,'conc',u,(0,.05)); strip(m,xs,s*e,1.0,s*e,-2.0,'wall',o); strip(m,xs,s*e,-2,s*e,-28,'conc',o)
         if d>=1:
             for x,q in((a,-1),(b,1)): rib(m,[(x,0,-.25),(x,s*ed(np.array([x]))[0],-.25)],[(x,0,-28),(x,s*ed(np.array([x]))[0],-28)],'conc',(q,0,0))
     wires(m,a,b,(HALF,-HALF),d); gantry(m,0,d,w=float(ed(np.array([0.]))[0])-.5); return m
