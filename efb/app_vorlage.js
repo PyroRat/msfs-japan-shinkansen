@@ -2,7 +2,7 @@
    Track data (c) OpenStreetMap contributors (ODbL). Map tiles: Geospatial Information Authority of Japan (GSI). */
 (function () {
   'use strict';
-  var ID = 'ShinkansenMap', ROOT = 'coui://html_ui/efb_ui/efb_apps/' + ID + '/', VERSION = '1.2.0';
+  var ID = 'ShinkansenMap', ROOT = 'coui://html_ui/efb_ui/efb_apps/' + ID + '/', VERSION = '1.1.0';
   var R = /*STRECKE*/;
   var TYPE = ['Nozomi', 'Hikari', 'Hikari', 'Hikari', 'Kodama'], TCOL = ['#b8860b', '#c0392b', '#c0392b', '#c0392b', '#1f6fb2'], COL = ['#0b5cad', '#c2410c'], INK = '#17242e', GRN = '#0f7b4f';
   var DAY = { bg: '#e9eef1', rim: '#ffffff', line: '#33434f', ink: '#17242e', halo: '#ffffff', st: '#ffffff', stR: '#17242e', grn: '#0f7b4f', area: 'rgba(15,123,79,0.08)', col: COL, tcol: TCOL };
