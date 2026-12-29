@@ -116,6 +116,13 @@ def taper(a,b):                                                                 
     st=[s for s in spans if s[2]=='station']; right=any(abs(s[1]-a)<2 for s in st); f=lambda x:(lambda t:t*t*(3-2*t))(float(np.clip(((x-a) if right else (b-x))/150,0,1)))
     return lambda x:max(9.,4.5+13.6*(1-f(x))+1.8)
 polys=[poly(a-1,b+1,taper(a,b) if k=='throat' else W[k]) for a,b,k in merged]
+hill=0; kobe=[st for st in L['stn'] if st.get('kind')=='Side']                          # the real station is wider than ours and photogrammetry: its walls would remain as warped rests beside the platforms
+for st in kobe:
+    c=st['c']; ss=np.arange(c-202,c+223,12.); Q=np.array([at(x) for x in ss]); t=np.gradient(Q,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; wl=np.interp(ss,[c-90,c-40,c+190,c+205],[22.5,28.,28.,22.])[:,None]     # left: the forecourt, right: the hill with its trees
+    hit=lambda P:min(np.hypot(*(P-at(c)).T))<260; polys=[P for (a,b,k),P in zip(merged,polys) if not(k=='station' and a<c<b)]+[np.vstack([Q+l*wl,(Q-l*24.)[::-1]])]
+    for a,b in fused:
+        for w,sg in((a,1),(b,-1)):
+            if abs(w-c)<300: hill=14; u,v=sorted((w-1*sg,w+hill*sg)); polys.append(poly(u,v,13.))     # behind the black wall
 pickle.dump(polys,open(sec.f('polys.pkl'),'wb'))
 # --- cuttings: the terrain mesh of the simulator is too coarse for them, so it is lowered to just below the track. FlattenMode 1 = on (the SDK documentation has it the wrong way round), altitude in m MSL
 src=open('line.py',encoding='utf-8').read(); nt=dict(); exec("import os,io,urllib.request,urllib.error,concurrent.futures as cf,numpy as np\nfrom PIL import Image\nSRC='gsi'\n"+src[src.index('# ---- terrain'):src.index('z0=ground(g)')],nt)
@@ -125,7 +132,8 @@ kind=np.full(len(cs),'',object)
 for a,b,k in spans: kind[(cs>=a)&(cs<b)]=k
 flats=[]
 def flat(s0,s1,w): flats.append((poly(s0,s1,w),min(H(s0),H(s1),H((s0+s1)/2))-.8))
-for a,b in fused: flat(a-22-12,a-3,8.6); flat(b+3,b+22+12,8.6)                             # portal: from the approach walls to the black wall in the tunnel
+deep=lambda w:12 if any(abs(w-st['c'])<300 for st in kobe) else -3                       # Shin-Kobe: the ground behind the wall is steep and would reach into the bore, the earth cover hides the pit
+for a,b in fused: flat(a-22-12,a+deep(a),8.6); flat(b-deep(b),b+22+12,8.6)                             # portal: from the approach walls to the black wall in the tunnel
 need=over&np.isin(kind,['Embankment','Viaduct','station','throat']); need=need|(np.r_[False,need[:-1]]|np.r_[need[1:],False])&(kind=='Embankment'); i=0
 while i<len(cs):
     if not need[i]: i+=1; continue
