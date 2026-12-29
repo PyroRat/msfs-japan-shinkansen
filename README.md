@@ -101,6 +101,10 @@ Copy the folders from `out` into your Community folder. Do not mount the SDK pro
 
 Both run the module against a stand-in for SimConnect, here for 60 seconds at Nagoya. The second one also prints what the EFB app receives.
 
+    python infra/pruef.py
+
+checks the scenery files, models, track data and sounds: missing models or sounds, ids used twice, gaps in the track.
+
 ## Ideas for contributions
 
 - Train and station sound inside the simulator, without the extra program. See the notes in `AGENTS.md`.

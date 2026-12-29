@@ -120,7 +120,7 @@ def running(d):
     if J:                                                                                          # the grid of 10 m goes on over the seam: down starts one step after the last node, up ends one step before the first
         e=loc(J['tr'][d]['g'][[-1 if d==0 else 0]])[0]; a=pp[:-1]; b=pp[1:]-a; x=np.clip(((e-a)*b).sum(1)/(b*b).sum(1),0,1); f=np.hypot(*(a+b*x[:,None]-e).T); k=int(np.argmin(f)); at=ss[k]+x[k]*(ss[k+1]-ss[k]); print('seam track',d,'at',at.round(2),'side error',f[k].round(3)); u=np.arange(at+STEP,ss[-1],STEP) if d==0 else np.arange((at-STEP)%STEP,at-STEP+.01,STEP)
     u0=u; P2=np.c_[np.interp(u,ss,pp[:,0]),np.interp(u,ss,pp[:,1])]; c=np.interp(u,ss,cs); zz=np.interp(u,ss,zz); tt=tt[np.clip(np.round(c/STEP).astype(int),0,n-1)]
-    hd=gf(np.unwrap(np.arctan2(*np.gradient(P2,axis=0).T)),12,mode='nearest'); cur=abs(np.gradient(hd,STEP)); vl=np.clip(np.sqrt(2.45/np.maximum(cur,1e-6)),18,285/3.6); vl=minimum_filter1d(vl,41); stops=[]
+    hd=gf(np.unwrap(np.arctan2(*np.gradient(P2,axis=0).T)),12,mode='nearest'); cur=abs(np.gradient(hd,STEP)); vl=np.clip(np.sqrt(2.45/np.maximum(cur,1e-6)),18,sec.C['vmax']/3.6); vl=minimum_filter1d(vl,41); stops=[]
     for x in stn:
         if x['type']!='S': continue
         e=x['c'] if d==0 else q[-1]-x['c']; stops.append([x['name'],float(np.interp(e+187.5,c,u))])

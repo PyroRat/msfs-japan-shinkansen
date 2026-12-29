@@ -9,7 +9,7 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 - Heights in the scenery files are metres above mean sea level.
 - Trains and structures use the same height profile (`infra/line.py`). Change it in one place only, then rebuild `drive/run/n700s_route.bin` with `infra/route3.py`.
 - `infra/place.py` writes all scenery XML. Do not edit the XML by hand.
-- The line is made in sections (`infra/section.py`, environment variable `SECTION`). `line.py`, `urban.py`, `place.py` and `huegel.py` work on one section, `route3.py` joins them. Run `route3.py` after every change.
+- The line is made in sections (`infra/section.py`, environment variable `SECTION`). `line.py`, `urban.py`, `place.py` and `huegel.py` work on one section, `route3.py` joins them. Run `route3.py` after every change. The top speed is `vmax` in `section.py`.
 - The nodes of the Tokaido section must not move, the platform gates stand at them. A new section continues its 10 m grid.
 - `infra/ipaint_add.py` paints only the later tiles into the texture atlas. `ipaint.py` repaints everything, and other fonts then change the old signs.
 
@@ -54,4 +54,4 @@ All sounds in `klang/Klang` come from `klang/klang.py`. Do not replace them with
 
 - Only your own work or material whose licence allows it. No files from the SDK, from other add-ons, and no JR logos or recordings.
 - Keep the credits for OpenStreetMap and GSI.
-- Run both tests in `modul/` before a pull request, and say what you tested in the simulator.
+- Run `infra/pruef.py` and both tests in `modul/` before a pull request, and say what you tested in the simulator.
