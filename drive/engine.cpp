@@ -36,7 +36,6 @@ FN(HRESULT,AICreateSimulatedObject,HANDLE,const char*,SC_INITPOS,DWORD)
 FN(HRESULT,AIRemoveObject,HANDLE,DWORD,DWORD) FN(HRESULT,AIReleaseControl,HANDLE,DWORD,DWORD)
 FN(HRESULT,MapClientEventToSimEvent,HANDLE,DWORD,const char*) FN(HRESULT,TransmitClientEvent,HANDLE,DWORD,DWORD,DWORD,DWORD,DWORD)
 FN(HRESULT,SubscribeToSystemEvent,HANDLE,DWORD,const char*) FN(HRESULT,GetNextDispatch,HANDLE,SC_RECV**,DWORD*) FN(HRESULT,CameraGet,HANDLE,DWORD)
-FN(HRESULT,MapClientDataNameToID,HANDLE,const char*,DWORD) FN(HRESULT,AddToClientDataDefinition,HANDLE,DWORD,DWORD,DWORD,float,DWORD) FN(HRESULT,RequestClientData,HANDLE,DWORD,DWORD,DWORD,DWORD,DWORD,DWORD,DWORD,DWORD)
 static string exeDir;
 static FILE*logFile=0;                                      // N700S_Verkehr.log next to the exe: same text as the window plus details
 static void say(bool win,const char*f,...){ char b[1024]; va_list a; va_start(a,f); vsnprintf(b,sizeof b,f,a); va_end(a); if(win){fputs(b,stdout);fflush(stdout);} if(logFile){SYSTEMTIME t;GetLocalTime(&t);fprintf(logFile,"%02d:%02d:%02d %s",t.wHour,t.wMinute,t.wSecond,b);fflush(logFile);} }
@@ -48,14 +47,14 @@ static bool loadSC(){
     HMODULE m=0; for(auto&s:c) if(GetFileAttributesA(s.c_str())!=INVALID_FILE_ATTRIBUTES && (m=LoadLibraryA(s.c_str()))){printf("SimConnect: %s\n",s.c_str());break;}
     if(!m) return false;
 #define L(n) n=(P_##n)(void*)GetProcAddress(m,"SimConnect_" #n);
-    L(Open)L(Close)L(AddToDataDefinition)L(RequestDataOnSimObject)L(SetDataOnSimObject)L(AICreateSimulatedObject_EX1)L(AICreateSimulatedObject)L(AIRemoveObject)L(AIReleaseControl)L(MapClientEventToSimEvent)L(TransmitClientEvent)L(SubscribeToSystemEvent)L(GetNextDispatch)L(CameraGet)L(MapClientDataNameToID)L(AddToClientDataDefinition)L(RequestClientData)
+    L(Open)L(Close)L(AddToDataDefinition)L(RequestDataOnSimObject)L(SetDataOnSimObject)L(AICreateSimulatedObject_EX1)L(AICreateSimulatedObject)L(AIRemoveObject)L(AIReleaseControl)L(MapClientEventToSimEvent)L(TransmitClientEvent)L(SubscribeToSystemEvent)L(GetNextDispatch)L(CameraGet)
     return Open&&Close&&AddToDataDefinition&&RequestDataOnSimObject&&SetDataOnSimObject&&(AICreateSimulatedObject_EX1||AICreateSimulatedObject)&&AIRemoveObject&&GetNextDispatch;
 }
 static ifstream openData(const char*n){ return ifstream(exeDir+n,ios::binary); }
 static LARGE_INTEGER qf,q0; static double wall(){LARGE_INTEGER q;QueryPerformanceCounter(&q);return double(q.QuadPart-q0.QuadPart)/qf.QuadPart;}
 #endif
 // ---------------------------------------------------------------- settings
-static map<string,double> cfg={{"takt_minuten",6},{"radius_km",15},{"max_zuege",3},{"hoehe_m",0},{"tueren_km",3},{"erster_zug_sofort",1},{"halt_sekunden",60},{"neigung_vorzeichen",-1},{"kamera_folgen",1},{"karte",1},{"karte_port",8770},{"karte_oeffnen",1},{"zugtueren_km",1.2},{"bahnhofslicht_km",6},{"ton",1},{"ton_lautstaerke",100},{"ton_zug",100},{"ton_bahnhof",100},{"ton_durchsagen",100},{"nur_ton",0}};
+static map<string,double> cfg={{"takt_minuten",6},{"radius_km",15},{"max_zuege",3},{"hoehe_m",0},{"tueren_km",3},{"erster_zug_sofort",1},{"halt_sekunden",60},{"neigung_vorzeichen",-1},{"kamera_folgen",1},{"karte",1},{"karte_port",8770},{"karte_oeffnen",1},{"zugtueren_km",1.2},{"bahnhofslicht_km",6},{"ton",1},{"ton_lautstaerke",100},{"ton_zug",100},{"ton_bahnhof",100},{"ton_durchsagen",100}};
 static void loadCfg(){ auto f=openData("n700s.ini"); string l; while(getline(f,l)){ size_t c=l.find(';'); if(c!=string::npos)l.resize(c); size_t e=l.find('='); if(e==string::npos)continue; string k=l.substr(0,e); k.erase(remove_if(k.begin(),k.end(),[](unsigned char x){return isspace(x);}),k.end()); if(cfg.count(k)) cfg[k]=atof(l.c_str()+e+1);} 
     cfg["takt_minuten"]=max(3.0,cfg["takt_minuten"]); cfg["radius_km"]=min(40.0,max(2.0,cfg["radius_km"])); cfg["max_zuege"]=min(8.0,max(1.0,cfg["max_zuege"])); cfg["tueren_km"]=min(10.0,max(0.0,cfg["tueren_km"])); cfg["halt_sekunden"]=max(30.0,cfg["halt_sekunden"]); }
 // ---------------------------------------------------------------- route
@@ -87,16 +86,9 @@ static Pose pose(const Track&q,double s,bool rev,const Plan*pl=0){ double a=s+BO
 static HANDLE hs=0; static vector<Train*> trains; static double user[3]={0,0,0},plane[3]={0,0,0},cam[3]={0,0,0},camHdg=0; static double camAt=-99,camAsk=-99,camBlock=-99; static int camUsed=-1; static bool chkOpen=false; static bool haveUser=false,paused=false,quitSim=false; static volatile bool stopAll=false;
 static map<DWORD,pair<Train*,int>> pending; static DWORD nextReq=1000; static int createFail=0; static double blockUntil=0;
 static double clockNow=0,offset=0;
-// Sound only (nur_ton=1): the module moves the trains in the simulator, this program plays the sound to it. The module sends its clock and timetable settings once a second.
-struct Uhr{double jetzt,takt,halt;}; enum{CD_UHR=1,CDEF_UHR=1,REQ_UHR=80,ID_CLIENT=16}; static double uhrAt=-99;
-#ifdef N700S_WASM
-static bool onlySound(){return false;} static void sendClock(){ Uhr u={clockNow,cfg["takt_minuten"],cfg["halt_sekunden"]}; SetClientData(hs,CD_UHR,CDEF_UHR,sizeof u,&u); }
-#else
-static bool onlySound(){return cfg["nur_ton"]>0;} static void sendClock(){}
-#endif
 enum{DEF_POSE=1,DEF_USER=2,REQ_USER=10,REQ_REMOVE=60,REQ_CHECK=70,EV_PAUSE=1,EV_FZLL=2,EV_FZALT=3,EV_FZATT=4};
 // ground=1: some sim versions never draw objects that are created in the air. The exact height is set right after creation.
-static void create(const char*title,const Pose&p,DWORD req,DWORD ground=1){ if(onlySound())return; SC_INITPOS i={p.lat,p.lon,p.alt/.3048,p.pitch,0,p.hdg,ground,0}; if(AICreateSimulatedObject_EX1)AICreateSimulatedObject_EX1(hs,title,"",i,req); else AICreateSimulatedObject(hs,title,i,req); }
+static void create(const char*title,const Pose&p,DWORD req,DWORD ground=1){ SC_INITPOS i={p.lat,p.lon,p.alt/.3048,p.pitch,0,p.hdg,ground,0}; if(AICreateSimulatedObject_EX1)AICreateSimulatedObject_EX1(hs,title,"",i,req); else AICreateSimulatedObject(hs,title,i,req); }
 static void freeze(DWORD o){ if(TransmitClientEvent)for(DWORD e:{EV_FZLL,EV_FZALT,EV_FZATT})TransmitClientEvent(hs,o,e,1,1,0x10); }
 static void kill(Train*t){ for(auto&c:t->car)if(c.obj)AIRemoveObject(hs,c.obj,REQ_REMOVE); for(auto&o:t->door){if(o)AIRemoveObject(hs,o,REQ_REMOVE);o=0;} t->alive=false; for(auto&c:t->car)c.obj=0; }
 static double nearest(const Track&q,double la,double lo,double&best){ best=1e12;int bi=0; for(int i=0;i<q.n;i+=10){double d=dist(la,lo,q.la[i]*1e-7,q.lo[i]*1e-7);if(d<best){best=d;bi=i;}} int c=bi; for(int i=max(0,c-10);i<min(q.n,c+11);i++){double d=dist(la,lo,q.la[i]*1e-7,q.lo[i]*1e-7);if(d<best){best=d;bi=i;}} return bi*q.step; }
@@ -105,7 +97,6 @@ static void manage(){                                       // once per second: 
     static bool shifted=false; static double lastMsg=-99; double H=cfg["takt_minuten"]*60,R=cfg["radius_km"]*1000,dw=cfg["halt_sekunden"];
     double d0; double s0=nearest(trk[0],user[0],user[1],d0);
     static double begun=wall(); if(wall()-begun>5)shifted=true;    // the clock is only set at program start, so the map stays true when you move there
-    if(onlySound()){ shifted=true; if(wall()-uhrAt>5){for(auto*t:trains)kill(t);trains.clear();return;} }     // no clock, no trains: the module is not running
     if(!shifted&&cfg["erster_zug_sofort"]>0&&d0<10000){ double best=1e12; for(int k=0;k<SLOTS;k++){ if(!planOf(0,k).runs())continue; double x=clockNow+35-planOf(0,k).tauAt(max(s0,trk[0].first*(double)trk[0].step+1))-k*H,P=SLOTS*H; x-=P*floor(x/P+.5); if(fabs(x)<fabs(best))best=x; } offset-=best; clockNow-=best; shifted=true; }
     struct Cand{double d;int dir;long long k;}; vector<Cand> c;
     for(int d=0;d<(int)trk.size();d++){ auto&q=trk[d]; long long k1=(long long)floor((clockNow-(d?H/2:0))/H)+2; for(long long k=k1;dep(d,k)>clockNow-longest-dw;k--){ auto&pl=planOf(d,k); if(!pl.runs())continue; double tau=clockNow-dep(d,k); if(tau<pl.c[0].arr||tau>pl.total()+dw)continue; double s=pl.sAt(tau),m=1e12; for(double o:{0.,-200.,-375.})m=min(m,dist(user[0],user[1],q.lat(s+o),q.lon(s+o))); c.push_back({m,d,k}); } }
@@ -152,7 +143,7 @@ static void manageLights(){ double R=cfg["bahnhofslicht_km"]*1000; for(auto&p:pa
 static void dropLights(){ for(auto&p:parts){if(p.obj)AIRemoveObject(hs,p.obj,REQ_REMOVE);p.obj=0;p.on=p.ask=false;} }
 static map<DWORD,int> lpending;
 static void moveGates(){ for(auto&g:gates){ if(!g.on)continue; double o=gateOpen(g); if(fabs(o-g.shown)<1e-3&&!(o!=g.shown&&(o==0||o==1))&&wall()-g.at<1)continue; g.at=wall(); if(g.asked==2*NCAR)g.shown=o;   /* again once per second: a new object first drops to the ground */  for(int i=0;i<2*NCAR;i++)if(g.obj[i]){Pose p=leafPose(g,i,o);SetDataOnSimObject(hs,DEF_POSE,g.obj[i],0,0,sizeof p,&p);} } }
-static void spawnSome(){ if(onlySound())return; int n=0; for(auto*t:trains)while(t->alive&&t->asked<NCAR&&n<4){ int i=t->asked++; double s=t->s-i*CARLEN; auto&q=trk[t->dir]; pending[nextReq]={t,i}; create(title(partOf(i)),pose(q,s,i==NCAR-1,t->pl),nextReq++); n++; }
+static void spawnSome(){ int n=0; for(auto*t:trains)while(t->alive&&t->asked<NCAR&&n<4){ int i=t->asked++; double s=t->s-i*CARLEN; auto&q=trk[t->dir]; pending[nextReq]={t,i}; create(title(partOf(i)),pose(q,s,i==NCAR-1,t->pl),nextReq++); n++; }
     for(auto*t:trains)while(t->alive&&t->dAsk>0&&t->dAsk<=3*NCAR&&n<4){ int i=t->dAsk++-1; Pose p=doorPose(t,i,0); p.alt-=HIDE; string c=partOf(i%NCAR); pending[nextReq]={t,NCAR+i}; create(title(i<NCAR?"Door_"+c:(i<2*NCAR?"Leaf_":"Room_")+(c=="Pantograph"?"Standard":c)),p,nextReq++); n++; }
     for(int k=0;k<(int)parts.size()&&n<4;k++){ auto&p=parts[k]; if(p.on&&!p.ask){p.ask=true;lpending[nextReq]=k;create(title(p.nah?"Light_Near":"Light_Far"),p.p,nextReq++);n++;} }
     for(int k=0;k<(int)gates.size();k++){ auto&g=gates[k]; while(g.on&&g.asked<2*NCAR&&n<4){ int i=g.asked++,c=i/2; gpending[nextReq]={k,i}; create(title(LEAF[c==0?0:c==NCAR-1?2:1][i%2]),leafPose(g,i,gateOpen(g)),nextReq++); n++; } } }
@@ -171,7 +162,7 @@ static void tick(){                                         // called on every r
     static double last=-1,acc=0,filt=1/60.; double w=wall(); if(last<0){last=w;return;} double dt=w-last; last=w; if(dt>1){dt=1;} if(paused)return;
     // smooth the frame time so that message jitter does not shake the train, but follow real time
     static double lag=0; filt+=(min(dt,.1)-filt)*.1; lag+=dt; double step=filt+(lag-filt)*.08; if(step<0)step=0; if(lag>.3)step=lag; lag-=step; clockNow+=step;
-    if(!haveUser||fabs(user[0])+fabs(user[1])<.01)return; acc+=dt; if(acc>1||(trains.empty()&&acc>.25)){acc=0;manage();if(!onlySound()){manageGates();manageLights();}sendClock();if(mapPort)buildState();} frame(step); }
+    if(!haveUser||fabs(user[0])+fabs(user[1])<.01)return; acc+=dt; if(acc>1||(trains.empty()&&acc>.25)){acc=0;manage();manageGates();manageLights();if(mapPort)buildState();} frame(step); }
 static bool inJapan(double a,double o){return a>24&&a<46&&o>122&&o<147;}
 static void gotCamera(const SC_CAMERA*c){ double x=c->x,y=c->y; static int m=0; if(m++<3)note("Kamera roh: %.6f %.6f %.2f ref %d, Blick %.2f Kurs %.2f Neigung %.2f\n",x,y,c->z,c->ref,c->pitch,c->hdg,c->bank);
     if(!inJapan(x,y)&&inJapan(x/RAD,y/RAD)){x/=RAD;y/=RAD;} if(!(fabs(x)<=90&&fabs(y)<=180)||fabs(x)+fabs(y)<.01)return; cam[0]=x;cam[1]=y;cam[2]=c->z;camHdg=c->hdg;camAt=wall(); }
@@ -183,19 +174,11 @@ static void setupSession(){
     def(DEF_USER,"PLANE LATITUDE","degrees");def(DEF_USER,"PLANE LONGITUDE","degrees");def(DEF_USER,"PLANE ALTITUDE","meters");
     if(MapClientEventToSimEvent){MapClientEventToSimEvent(hs,EV_FZLL,"FREEZE_LATITUDE_LONGITUDE_SET");MapClientEventToSimEvent(hs,EV_FZALT,"FREEZE_ALTITUDE_SET");MapClientEventToSimEvent(hs,EV_FZATT,"FREEZE_ATTITUDE_SET");}
     if(SubscribeToSystemEvent)SubscribeToSystemEvent(hs,EV_PAUSE,"Pause");
-#ifdef N700S_WASM
-    openClock(hs,CD_UHR,CDEF_UHR,sizeof(Uhr));
-#else
-    if(onlySound()){ if(MapClientDataNameToID&&AddToClientDataDefinition&&RequestClientData){ MapClientDataNameToID(hs,"N700S_CLOCK",CD_UHR); AddToClientDataDefinition(hs,CDEF_UHR,0,sizeof(Uhr),0,SC_UNUSED); RequestClientData(hs,CD_UHR,REQ_UHR,CDEF_UHR,3,0,0,0,0); printf("Nur Ton: warte auf das Modul im Simulator\n"); } else printf("Nur Ton: diese SimConnect.dll ist zu alt\n"); }
-#endif
     RequestDataOnSimObject(hs,REQ_USER,DEF_USER,SC_USER,PERIOD_VISUAL,0,0,0,0);
 }
 static void onMessage(SC_RECV*r){ switch(r->id){
           case ID_OPEN:printf("Verbunden mit dem Simulator\n");break; case ID_QUIT:quitSim=true;break;
           case ID_EVENT:{auto*e=(SC_EVENT*)r;if(e->event==EV_PAUSE)paused=e->data!=0;break;}
-#ifndef N700S_WASM
-          case ID_CLIENT:{auto*d=(SC_DATA*)r; if(d->req==REQ_UHR&&onlySound()){ Uhr u; memcpy(&u,d->d,sizeof u); if(!(u.takt>=3&&u.halt>=30))break; if(u.takt!=cfg["takt_minuten"]||u.halt!=cfg["halt_sekunden"]){ cfg["takt_minuten"]=u.takt;cfg["halt_sekunden"]=u.halt; for(auto*t:trains)kill(t); trains.clear(); buildPlans(); } if(uhrAt<0)printf("Ton laeuft nach der Uhr des Moduls\n"); double e=u.jetzt-clockNow; clockNow+=fabs(e)>.5?e:e*.2; uhrAt=wall(); } break;}
-#endif
           case ID_CAMERA:gotCamera((SC_CAMERA*)r);break;
           case ID_EXC:{auto*e=(SC_EXC*)r; note("Ausnahme %lu, Paket %lu, Index %lu\n",e->exc,e->sendId,e->index); if(e->exc==EXC_CAMERA){camBlock=wall()+5;} else if(e->exc==22){ if(!createFail++)printf("FEHLER: Der Simulator findet die Zugmodelle nicht. Liegt die neueste Fassung von n700s-simobjects im Community-Ordner, und wurde der Simulator danach neu gestartet?\n"); blockUntil=wall()+30; for(auto*t:trains)kill(t); for(auto&g:gates)dropGate(g); dropLights(); } else {static int m=0;if(m++<8)printf("SimConnect-Hinweis %lu\n",e->exc);} break;}
           case ID_ASSIGNED:{auto*a=(SC_ASSIGNED*)r; auto lt=lpending.find(a->req); if(lt!=lpending.end()){ auto&p=parts[lt->second]; lpending.erase(lt); if(p.on&&!p.obj){p.obj=a->obj;freeze(a->obj);SetDataOnSimObject(hs,DEF_POSE,a->obj,0,0,sizeof p.p,&p.p);} else AIRemoveObject(hs,a->obj,REQ_REMOVE); break; } auto gt=gpending.find(a->req);
@@ -220,7 +203,7 @@ int main(){
     buildPlans(); initGates(); if(!loadStations())printf("n700s_bahnhof.txt fehlt, Bahnhoefe bleiben dunkel und still\n");
     startMap(); startSound();
     if(!loadSC()){printf("SimConnect.dll nicht gefunden. Installiere die MSFS 2024 SDK oder kopiere SimConnect.dll aus\n[SDK]\\SimConnect SDK\\lib neben diese Datei.\n");getchar();return 1;}
-    SetConsoleCtrlHandler(ctrl,TRUE); FILETIME ft;GetSystemTimeAsFileTime(&ft); clockNow=fmod(((unsigned long long)ft.dwHighDateTime<<32|ft.dwLowDateTime)/1e7-11644473600.,86400.*7)+86400.*7;     // seconds since 1970, the same clock as in the module
+    SetConsoleCtrlHandler(ctrl,TRUE); FILETIME ft;GetSystemTimeAsFileTime(&ft); clockNow=fmod(((unsigned long long)ft.dwHighDateTime<<32|ft.dwLowDateTime)/1e7,86400.*7)+86400.*7;
     bool said=false; while(!stopAll){ if(FAILED(Open(&hs,"N700S Traffic",0,0,0,0))){ if(!said){printf("Warte auf den Simulator...\n");fflush(stdout);said=true;} for(int i=0;i<30&&!stopAll;i++)Sleep(100); continue; } quitSim=false; session(); Close(hs); said=false; if(quitSim)printf("Simulator beendet\n"); }
     return 0; }
 #endif

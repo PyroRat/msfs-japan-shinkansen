@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ModelInfo version="1.1" guid="{a0cbe422-c462-5369-bf28-178f34ccf6f2}">
-    <LODS>
-        <LOD minSize="45" ModelFile="TKD_Building_NishiAkashi_LOD00.gltf"/>
-        <LOD minSize="18" ModelFile="TKD_Building_NishiAkashi_LOD01.gltf"/>
-        <LOD minSize="6" ModelFile="TKD_Building_NishiAkashi_LOD02.gltf"/>
-        <LOD minSize="0.5" ModelFile="TKD_Building_NishiAkashi_LOD03.gltf"/>
-    </LODS>
-</ModelInfo>
