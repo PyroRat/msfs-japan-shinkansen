@@ -164,6 +164,8 @@ def station(kind,d):
         strip(m,x1,s*ed,2.2 if kind=='near' else 2.6,s*ed,0,'wall',o); strip(m,x1,s*ed,0,s*ed,-9,'facade',o); strip(m,x1,s*ed,-9,s*ed,-28,'conc',o)
         r0,r1=p0+.15,p1-.15 if kind=='near' else ed+.4; zr=5.55                       # canopy
         strip(m,xs,s*r0,zr+.3,s*(r0+r1)/2,zr+.05,'roof',u,(0,.5)); strip(m,xs,s*(r0+r1)/2,zr+.05,s*r1,zr+.3,'roof',u,(.5,1)); strip(m,xs,s*r0,zr-.1,s*r1,zr-.1,'soffit',(0,0,-1))
+        if d>=1:                                                                      # tongues below roof and floor: in curves the pieces gape on the outer side and light shone through
+            for e in((a-.22,a+.02),(b-.02,b+.22)): e=np.array(e); strip(m,e,s*(r0+.02),zr+.28,s*(r0+r1)/2,zr+.03,'roof',u,(0,.5)); strip(m,e,s*(r0+r1)/2,zr+.03,s*(r1-.02),zr+.28,'roof',u,(.5,1)); strip(m,e,s*p0,PH-.02,s*p1,PH-.02,'plat',u)
         strip(m,x1,s*r0,zr+.3,s*r0,zr-.1,'white',i); strip(m,x1,s*r1,zr+.3,s*r1,zr-.1,'white',o)
         if d>=1:
             for x in(-6.25,6.25): m.box((x-.18,s*(p0+p1)/2-.18,PH),(x+.18,s*(p0+p1)/2+.18,zr-.1),'white',skip='+z-z')
