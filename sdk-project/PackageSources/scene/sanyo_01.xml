@@ -1329,8 +1329,8 @@
     <SceneryObject instanceId="{09830f39-06e2-5ad9-be85-bcb83473a09e}" lat="34.764568465" lon="135.355735990" alt="19.234" pitch="0" bank="0" heading="270.1629" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{b1b070c0-0a6e-53a0-b39d-bfe07de32594}" scale="1.0"/>
     </SceneryObject>
-    <SceneryObject instanceId="{876d553f-fbca-5c4a-a1a5-4488fc7b131e}" lat="34.764569503" lon="135.355478778" alt="19.253" pitch="0" bank="0" heading="270.4046" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{b1b070c0-0a6e-53a0-b39d-bfe07de32594}" scale="1.0"/>
+    <SceneryObject instanceId="{876d553f-fbca-5c4a-a1a5-4488fc7b131e}" lat="34.764569515" lon="135.355476699" alt="19.238" pitch="0" bank="0" heading="270.4046" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
+        <LibraryObject name="{b1b070c0-0a6e-53a0-b39d-bfe07de32594}" scale="0.985"/>
     </SceneryObject>
     <SceneryObject instanceId="{546b9676-1048-5f2b-826e-e39e045db629}" lat="34.708287632" lon="135.198639199" alt="57.896" pitch="0" bank="0" heading="231.7709" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{55089236-d9b9-5686-8c6f-952767d70e6f}" scale="1.0"/>
@@ -1347,8 +1347,8 @@
     <SceneryObject instanceId="{536c8ba4-e543-5afe-b256-dbadc8b5db41}" lat="34.687799420" lon="135.108912040" alt="121.102" pitch="0" bank="0" heading="253.1556" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{6eb9ae13-fa01-5e0f-969b-b0de72a1f55b}" scale="1.0"/>
     </SceneryObject>
-    <SceneryObject instanceId="{69601b67-936d-5d07-b771-e3d38781c610}" lat="34.687748629" lon="135.108707754" alt="121.149" pitch="0" bank="0" heading="253.2099" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{235e3d99-ceb1-51cf-8625-946ca4c8469f}" scale="1.0"/>
+    <SceneryObject instanceId="{69601b67-936d-5d07-b771-e3d38781c610}" lat="34.687748136" lon="135.108705763" alt="121.134" pitch="0" bank="0" heading="253.2099" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
+        <LibraryObject name="{235e3d99-ceb1-51cf-8625-946ca4c8469f}" scale="0.985"/>
     </SceneryObject>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{7c0efd9c-26dd-5f80-b1d7-07593417e4fd}"/>
@@ -2494,8 +2494,17 @@
         <Vertex lat="34.706348363" lon="135.194980319"/>
         <Vertex lat="34.706546569" lon="135.195358723"/>
     </Polygon>
-    <Polygon altitude="119.75">
+    <Polygon altitude="57.03">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{5c67a2e6-18a1-5052-8afa-5c6057cef698}"/>
+        <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="1"/>
+        <Attribute name="FlattenFalloff" guid="{5548FDB5-2267-4328-8E6F-FD0A45ADEC8F}" type="FLOAT32" value="8.000000"/>
+        <Vertex lat="34.706159261" lon="135.195138647"/>
+        <Vertex lat="34.706012723" lon="135.194849997"/>
+        <Vertex lat="34.706127483" lon="135.194763699"/>
+        <Vertex lat="34.706274021" lon="135.195052350"/>
+    </Polygon>
+    <Polygon altitude="119.75">
+        <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{945d123b-1e60-52a2-8700-0c1ade9ce8b2}"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="1"/>
         <Attribute name="FlattenFalloff" guid="{5548FDB5-2267-4328-8E6F-FD0A45ADEC8F}" type="FLOAT32" value="8.000000"/>
         <Vertex lat="34.688059993" lon="135.110239865"/>
@@ -2506,7 +2515,7 @@
         <Vertex lat="34.688189076" lon="135.110192181"/>
     </Polygon>
     <Polygon altitude="120.21">
-        <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{945d123b-1e60-52a2-8700-0c1ade9ce8b2}"/>
+        <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{f6daa731-242d-592f-be42-a13262d5053e}"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="1"/>
         <Attribute name="FlattenFalloff" guid="{5548FDB5-2267-4328-8E6F-FD0A45ADEC8F}" type="FLOAT32" value="8.000000"/>
         <Vertex lat="34.687824872" lon="135.109297186"/>
