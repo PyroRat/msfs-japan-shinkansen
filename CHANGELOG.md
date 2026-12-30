@@ -4,6 +4,7 @@
 - **Concrete tubes** where a tunnel crosses a valley.
 - New timetable, EFB map to Hakata. Not yet tested in the simulator.
 - **Hakata approach corrected:** the rails lay up to 5 m too low at Yoshizuka, and the simulator terrain covered the viaduct up to Hakata station.
+- **Known issue:** not compatible with SamScene3D RJFF Fukuoka. One of its city buildings stands on the platforms of Hakata station.
 
 # Version 1.1.0 – Okayama Extension & New N700S Model
 
