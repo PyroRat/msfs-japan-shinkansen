@@ -137,6 +137,7 @@ for it in range(4):                                                             
     r=linprog(np.r_[np.zeros(m),wn2,wn2*.7,np.where(Bn,.6,3)*w*ol,.3*deep],A_ub=Aub,b_ub=bub,A_eq=Aeq,b_eq=beq,bounds=zb+[(0,None)]*(4*m),method='highs-ipm',options=dict(time_limit=60)); d=r.x[:m]-zz-tgt; ol=np.where(Tn,1,1/np.maximum(1,(abs(d)/8)**1.5)); print(r.status,'nodes off by >15 m',int((abs(d[~Tn])>15).sum()))
 zz2=r.x[:m]; z=np.interp(q,q[K],zz2); z=np.where(maximum_filter1d(sta.astype(float),9)>0,z,gf(z,4,mode='nearest'))
 if J: w=np.clip((q-40)/160,0,1); z=z+(J['z'][-1]-z[OV-1])*(1-w*w*(3-2*w)); z[:OV]=J['z'][-OV:]
+z,br=sec.high(q,z,br)
 o=~tun; h=(z-zg)[o]; print('height over ground pct 1 5 25 50 75 95 99',np.percentile(h,[1,5,25,50,75,95,99]).round(1),'bridge',np.percentile((z-zg)[br],[1,5,50,95]).round(1),'max grade',abs(np.diff(z)).max()*100,'buried km',(h<0).sum()/100)
 print('km tunnel',tun.sum()/100,'bridge',br.sum()/100,'viaduct runs',len(runs(br)),'tunnels',len(runs(tun)))
 # ---- running: down track left (+), up track right (-); both use the heights of the centre line

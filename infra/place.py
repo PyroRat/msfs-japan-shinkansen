@@ -146,6 +146,14 @@ while i<len(cs):
     j=i
     while j+1<len(cs) and need[j+1] and kind[j+1]==kind[i] and j-i<29 and np.ptp(ch[i:j+2])<.45: j+=1
     flat(cs[i]-5.5,cs[j]+5.5,{'Embankment':7.5,'Viaduct':7.5,'station':18.,'throat':7.5}[kind[i]]); i=j+1
+if sec.NAME=='hakata':                                                                    # from Yoshizuka to Hakata the terrain of the simulator contains the bank and the elevated tracks of the lines beside ours, up to rail level: down to street level below our viaduct
+    def strip(s0,s1,wl,wr): ss=np.array([s0,(s0+s1)/2,s1]); P=np.array([at(x) for x in ss]); t=np.array([at(min(END,x+4))-at(x-4) for x in ss]); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; return np.vstack([P+l*wl,(P-l*wr)[::-1]])
+    ka=[(a,b,k) for a,b,k in spans if b>389700]; x=389700.; nl=0
+    while x<END-1:
+        k=next((k for a,b,k in ka if a<=x+1<b),'Viaduct'); e=min(x+50,END,*[v for a,b,_ in ka for v in(a,b) if v>x+5]); wl,wr={'station':(23.,14.),'throat':(23.,24.)}.get(k,(9.5,11.))   # left = east; station: right edge hidden below the platforms, the city buildings of an add-on stand on the ground 30 m to the right
+        if not 391615<(x+e)/2<391735: i=np.unique(np.searchsorted(cs,np.linspace(x,e,6)).clip(0,len(cs)-1)); flats.append((strip(x-.5,min(END,e+.5),wl,wr),float(np.median([nt['ground'](gll(cp[i]+cl[i]*o)) for o in(-10,0,10)])))); nl+=1          # not across the river
+        x=e
+    print('street level',nl,'pieces')
 print('flattened',len(flats),'pieces,',round(need.sum()/100,1),'km', {k:int((need&(kind==k)).sum()*10) for k in('Embankment','Viaduct','station','throat')}); pickle.dump(flats,open(sec.f('flats.pkl'),'wb'))
 NF=sec.C['files']; X0,X1=min(o[1] for o in obj),max(o[1] for o in obj)+1; f=[[] for _ in range(NF)]; key=lambda x:NF-1-int((x-X0)/(X1-X0)*NF)
 for k,o in enumerate(obj): f[key(o[1])].append(so(k,o))
