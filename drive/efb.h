@@ -16,6 +16,6 @@ static void efbFrame(){ double w=wall(); if(w-efbSeen>6||w-efbSent<1)return; efb
     for(int d=0;d<(int)trk.size();d++){ auto&q=trk[d]; for(long long k=(long long)floor((clockNow-(d?H/2:0))/H)+1;;k--){ double tau=clockNow-dep(d,k); if(tau>longest)break; auto&pl=planOf(d,k); if(!pl.runs()||tau<pl.c[0].dep||tau>pl.total())continue;
         double s=pl.sAt(tau),v=fabs(pl.vAt(tau))*3.6; Pose p=pose(q,max(0.0,s-187.5),false,&pl); int nx=-1,at=-1; double eta=0;
         for(auto&c:pl.c){ auto&x=q.st[c.st]; double sx=x.node*(double)q.step; if(fabs(s-sx)<5&&v<1)at=stationNo(x.name); else if(sx>s+5){nx=stationNo(x.name);eta=c.arr-tau;break;} }
-        int got=0; for(auto*t:trains)if(t->alive&&t->dir==d&&t->k==k)for(auto&c:t->car)got+=c.obj!=0;
-        app(o,"%s[%d,%d,%lld,%.5f,%.5f,%.0f,%.0f,%d,%d,%d,%d,%.0f,%d]",first?"":",",d,pl.type,k%100000,p.lat,p.lon,p.hdg,v,got==NCAR,(int)q.tun[min(q.n-1,(int)(s/q.step))],at,nx,eta,stationNo(q.st[pl.c.back().st].name)); first=false; } }
+        int got=0,all=NCAR; for(auto*t:trains)if(t->alive&&t->dir==d&&t->k==k&&(all=t->n))for(auto&c:t->car)got+=c.obj!=0;
+        app(o,"%s[%d,%d,%lld,%.5f,%.5f,%.0f,%.0f,%d,%d,%d,%d,%.0f,%d]",first?"":",",d,pl.type,k%100000,p.lat,p.lon,p.hdg,v,got==all,(int)q.tun[min(q.n-1,(int)(s/q.step))],at,nx,eta,stationNo(q.st[pl.c.back().st].name)); first=false; } }
     o+="]"; boardJson(o); o+="}"; fsCommBusCall("N700S_EFB_STATE",o.c_str(),(unsigned)o.size()+1,FsCommBusBroadcast_JS); }
