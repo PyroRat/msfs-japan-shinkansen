@@ -154,6 +154,19 @@ if sec.NAME=='hakata':                                                          
         if not 391615<(x+e)/2<391735: i=np.unique(np.searchsorted(cs,np.linspace(x,e,6)).clip(0,len(cs)-1)); flats.append((strip(x-.5,min(END,e+.5),wl,wr),float(np.median([nt['ground'](gll(cp[i]+cl[i]*o)) for o in(-10,0,10)])))); nl+=1          # not across the river
         x=e
     print('street level',nl,'pieces')
+if sec.NAME=='hakata':                                                                    # the terrain of the simulator holds banks and viaducts that the survey does not have, up to rail level (km 203.3-203.5: track hidden for 170 m). Nothing tells where, so the ground is set to the surveyed level below every open viaduct and bank, except over water and deep valleys
+    og=np.array([nt['ground'](gll(cp+cl*o)) for o in(-7,0,7)]); g5=np.array([[np.isnan(v) for v in nt['tiles'](15,lambda k:nt['gsi'](k,'dem5a',15),gll(cp+cl*o))] for o in(-7,0,7)]); wet=g5.any(0); e=np.flatnonzero(np.diff(np.r_[0,wet.astype(int),0]))
+    for a,b in zip(e[::2],e[1::2]): wet[a:b]=b-a>4                                             # brooks up to 40 m are lowered too, otherwise a wall would stay between the pieces
+    wet=wet|np.r_[False,wet[:-1]]|np.r_[wet[1:],False]
+    done=need|(cs>389700); gm=np.minimum(np.median(og,axis=0),ch-.8)
+    for a,b in fused: done|=(cs>a-36)&(cs<b+36)
+    todo=~done&~wet&np.isin(kind,['Embankment','Viaduct'])&(ch-og.min(0)<15); i=n0=0
+    while i<len(cs):
+        if not todo[i]: i+=1; continue
+        j=i
+        while j+1<len(cs) and todo[j+1] and kind[j+1]==kind[i] and j-i<9 and np.ptp(gm[i:j+2])<.8: j+=1
+        flats.append((poly(cs[i]-5.5,cs[j]+5.5,{'Embankment':7.5,'Viaduct':9.5}[kind[i]]),float(min(np.median(gm[i:j+1]),ch[i:j+1].min()-.8)))); n0+=1; i=j+1
+    print('surveyed ground',n0,'pieces,',todo.sum()/100,'km, water',(wet&np.isin(kind,['Embankment','Viaduct'])).sum()/100,'km')
 print('flattened',len(flats),'pieces,',round(need.sum()/100,1),'km', {k:int((need&(kind==k)).sum()*10) for k in('Embankment','Viaduct','station','throat')}); pickle.dump(flats,open(sec.f('flats.pkl'),'wb'))
 NF=sec.C['files']; X0,X1=min(o[1] for o in obj),max(o[1] for o in obj)+1; f=[[] for _ in range(NF)]; key=lambda x:NF-1-int((x-X0)/(X1-X0)*NF)
 for k,o in enumerate(obj): f[key(o[1])].append(so(k,o))
