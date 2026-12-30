@@ -37,7 +37,7 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 - `emissiveFactor` is in cd/m2. A value of 1 is black, we use values around 1200 for lamps.
 
 - Trains have one title per service: no ending for Nozomi, `_H` for Hikari, `_K` for Kodama. Module and `sim.cfg` must match.
-- Doctor Yellow (class 923, 7 cars) replaces about one Nozomi in 20 (`doctor_yellow` in `n700s.ini`, 0 = never). Titles `DY_Car01` to `DY_Car07`, `DY_Car01_Tail`, `DY_Car07_Tail`. It calls like a Nozomi, but neither train doors nor platform doors open. If the titles are missing, the module goes back to the Nozomi. `drive/dytest.cpp` checks this without the simulator.
+- Doctor Yellow (class 923, 7 cars) makes one round trip Tokyo - Hakata in 10 days, like the real one (`doctor_yellow` in `n700s.ini` = days, 0 = never): out in the place of a Nozomi, back a day later, every fourth trip as a Kodama. Titles `DY_Car01` to `DY_Car07`, `DY_Car01_Tail`, `DY_Car07_Tail`. It calls like the train it replaces, but neither train doors nor platform doors open. If the titles are missing, the module goes back to the N700S. `drive/dytest.cpp` checks this without the simulator.
 
 ## WASM module
 
