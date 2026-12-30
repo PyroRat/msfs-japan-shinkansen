@@ -157,7 +157,9 @@ def box(d):
     for x in np.arange(-18.75,25,12.5): m.box((x-.6,-4.6,-28),(x+.6,4.6,-2.5),'conc',skip='+z-z')
     return m
 # ---------------------------------------------------------------- stations
-DOOR={'head':(5.68,-11.68),'mid':(9.665,-11.69),'tail':(-5.68,9.665)}; OPEN=1.12          # door centres of the cars, half width of a gate opening
+# door centres of the 16 cars in the frame of the running train, taken from the train model, and half width of a gate opening. The doors next to a coupling get a narrower opening with one leaf, so that the gates of two cars fit side by side
+DOOR={'01':(-9.28,5.85),'02':(-11.74,11.72),'03':(-8.835,10.553),'04':(-11.72,11.72),'05':(-8.835,11.72),'06':(-11.72,11.72),'07':(-5.717,11.72),'08':(-11.72,),'09':(-8.835,),'10':(11.72,),'11':(-9.206,8.548),'12':(-11.72,11.72),'13':(-8.835,11.72),'14':(-11.72,11.72),'15':(-8.495,9.853),'16':(-5.835,11.715)}
+OPEN=1.12; OPEN_END=.55; ho=lambda q:OPEN_END if abs(q)>11 else OPEN
 GT=1.30                                                                               # gate height above the platform
 SEC={'near':dict(loop=15.75,p0=HALF+EDGE,p1=15.75-EDGE,edge=18.1),'far':dict(loop=6.75,p0=6.75+EDGE,p1=16.6,edge=16.9),
  'side':dict(loop=None,p0=HALF+EDGE,p1=13.9,edge=14.2)}                                     # side: two tracks only, platforms outside (Shin-Kobe)
@@ -205,9 +207,9 @@ def throat(kind,k,d):
     wires(m,a,b,(HALF,-HALF),d); gantry(m,0,d,w=float(ed(np.array([0.]))[0])-.5); return m
 def gatefix(car,d):
     """fixed part of the platform gates of one car, x forward, track centre at y = 0, platform on the left (+y)"""
-    m=M(); D=sorted(DOOR[car]); y0,y1=EDGE+.15,EDGE+.33; z0,z1=PH,PH+GT; e=-8. if car=='tail' else -12.5; f=8. if car=='head' else 25+DOOR['mid'][1]-OPEN     # the opening at the rear reaches into the next car; from +-8 m on the end pieces go on
+    m=M(); D=sorted(DOOR[car]); y0,y1=EDGE+.15,EDGE+.33; z0,z1=PH,PH+GT; e=-8. if car=='16' else -12.5; f=8. if car=='01' else 12.5     # from +-8 m on the end pieces go on
     seg=[]
-    for q in D: seg.append((e,q-OPEN)); e=q+OPEN
+    for q in D: seg.append((e,q-ho(q))); e=q+ho(q)
     seg=[(a,b) for a,b in seg+[(e,f)] if b-a>.05]
     for a,b in seg:
         n=max(1,round((b-a)/2.5)) if d>=2 else 1; xs=np.linspace(a,b,n+1); strip(m,xs,y0,z1,y0,z0,'gate',(0,-1,0)); strip(m,xs,y1,z1,y1,z0,'gate',(0,1,0))
@@ -215,7 +217,7 @@ def gatefix(car,d):
     if d>=1:
         for q in D:
             for s in(1,-1):
-                x=q+s*(OPEN+.16); m.box((x-.16,y0-.05,z0),(x+.16,y1+.12,z1+.12),'blue',skip='-z')
+                w=.16 if s*q<11 else .10; x=q+s*(ho(q)+w); m.box((x-w,y0-.05,z0),(x+w,y1+.12,z1+.12),'blue',skip='-z')
                 if d>=2: m.box((x-.05,y0+.02,z1+.12),(x+.05,y1-.02,z1+.22),'lamp',skip='-z')
     return m
 def gateend(L,d):
@@ -227,10 +229,11 @@ def leaves(car,sg,d):
     """moving leaves that slide towards +x (sg=1) or -x (sg=-1) when the gate opens"""
     m=M()
     for q in DOOR[car]:
-        a,b=(q,q+OPEN+.05) if sg>0 else (q-OPEN-.05,q); y0,y1=EDGE+.205,EDGE+.275; z0,z1=PH+.05,PH+GT-.06
+        if abs(q)>11 and (q<0)!=(sg>0): continue                                       # one leaf that slides towards the middle of the car
+        a,b=(q-OPEN_END-.02,q+OPEN_END+.02) if abs(q)>11 else (q,q+OPEN+.05) if sg>0 else (q-OPEN-.05,q); y0,y1=EDGE+.205,EDGE+.275; z0,z1=PH+.05,PH+GT-.06
         for y,s in((y0,-1),(y1,1)): rib(m,[(a,y,z1),(b,y,z1)],[(a,y,z0),(b,y,z0)],'gate',(0,s,0),ur=(0,.5))
         rib(m,[(a,y0,z1),(b,y0,z1)],[(a,y1,z1),(b,y1,z1)],'white',(0,0,1))
-        x=q; rib(m,[(x,y0,z1),(x,y1,z1)],[(x,y0,z0),(x,y1,z0)],'black',(-sg,0,0))
+        x=a if sg>0 else b; rib(m,[(x,y0,z1),(x,y1,z1)],[(x,y0,z0),(x,y1,z0)],'black',(-sg,0,0))
     return m
 def sign(k,kind,d):
     m=M(); c=SEC[kind]; t=f'sign{k}'; yc=(c['p0']+c['p1'])/2; z=3.55
@@ -279,7 +282,7 @@ if __name__=='__main__':
     for k in('near','far'):
         export(f'TKD_Station_{k.title()}',lambda d:station(k,d),[40,15,5,.5])
         for j in range(3): export(f'TKD_Throat_{k.title()}_{j}',lambda d:throat(k,j,d),W)
-    for c in DOOR: export(f'TKD_Gate_Fixed_{c.title()}',lambda d:gatefix(c,d),[25,8,3,1])
+    for c in DOOR: export(f'TKD_Gate_Fixed_{c}',lambda d:gatefix(c,d),[25,8,3,1])
     for g in range(1,13): export(f'TKD_Gate_End_{g:02d}',lambda d:gateend(g,d),[25,8,3,1])
     export('TKD_Gate_Closed',gateclosed,[25,8,3,1])
     import pickle; near=dict((x['name'],x['near']) for x in pickle.load(open('line.pkl','rb'))['stn'])
@@ -303,7 +306,7 @@ if __name__=='__main__':
     def write(path,name,mesh,far):
         W2(path,name,mesh,far); s=open(path+'.gltf').read().replace('INFRA_','GATE_').replace('"INFRA','"GATE'); open(path+'.gltf','w').write(s)
     for c in DOOR:
-        for sg,n in((1,'F'),(-1,'B')): export(f'N700S_Gate_{c.title()}_{n}',lambda d:leaves(c,sg,d),[2,1],out='gate',nl=2)
+        for sg,n in((1,'F'),(-1,'B')): export(f'N700S_Gate_C{c}_{n}',lambda d:leaves(c,sg,d),[2,1],out='gate',nl=2)
     os.makedirs('gate/texture',exist_ok=True)
     for t in('ALBD','COMP','EMIS','NORM'):
         im=Image.open(f'tex/INFRA_{t}.png'); o=Image.new('RGB',(512,512),(128,128,255) if t=='NORM' else (255,200,0) if t=='COMP' else (0,0,0))

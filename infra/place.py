@@ -36,7 +36,7 @@ for k,t in enumerate(L['tr']):                                                  
     for st in L['stn']:
         e=st['c'] if k==0 else END-st['c']; s0=round(float(np.interp(e+187.5,t['c'],t['s']))/10)*10.; side=0 if st['near'] else 4.6                      # 4.6 m: side track, left of the main track
         for i in range(16):
-            x=s0-25*i; d=A(x+8.75)-A(x-8.75); put('TKD_Gate_Fixed_'+('Head' if i==0 else 'Tail' if i==15 else 'Mid'),(A(x+8.75)+A(x-8.75))/2+lft(d)*side,np.interp(x,s,t['z']),d)
+            x=s0-25*i; d=A(x+8.75)-A(x-8.75); put(f'TKD_Gate_Fixed_{i+1:02d}',(A(x+8.75)+A(x-8.75))/2+lft(d)*side,np.interp(x,s,t['z']),d)
         for sg in(1,-1):                                                                # the rest up to the end of the platform, never beyond it
             m0=s0-187.5; d=A(m0+sg*195.5+5)-A(m0+sg*195.5-5); d/=np.linalg.norm(d); hs=st['mod']*12.5; w=A(m0+sg*195.5); c1=at(st['c']+hs*sg*(1 if k==0 else -1)); left=int(np.floor((c1-w)@d*sg+.02)); y=195.5
             while left>0: g=left if left<=12 else 10; x=m0+sg*(y+g/2); d=A(x+5)-A(x-5); put(f'TKD_Gate_End_{g:02d}',A(x)+lft(d)*side,np.interp(x,s,t['z']),d); y+=g; left-=g
