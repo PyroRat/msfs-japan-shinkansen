@@ -54,7 +54,7 @@ static ifstream openData(const char*n){ return ifstream(exeDir+n,ios::binary); }
 static LARGE_INTEGER qf,q0; static double wall(){LARGE_INTEGER q;QueryPerformanceCounter(&q);return double(q.QuadPart-q0.QuadPart)/qf.QuadPart;}
 #endif
 // ---------------------------------------------------------------- settings
-static map<string,double> cfg={{"takt_minuten",6},{"radius_km",15},{"max_zuege",3},{"hoehe_m",0},{"tueren_km",3},{"erster_zug_sofort",1},{"halt_sekunden",60},{"neigung_vorzeichen",-1},{"kamera_folgen",1},{"karte",1},{"karte_port",8770},{"karte_oeffnen",1},{"zugtueren_km",1.2},{"bahnhofslicht_km",6},{"ton",1},{"ton_lautstaerke",100},{"ton_zug",100},{"ton_bahnhof",100},{"ton_durchsagen",100},{"doctor_yellow",10}};
+static map<string,double> cfg={{"takt_minuten",6},{"radius_km",15},{"max_zuege",3},{"hoehe_m",0},{"tueren_km",3},{"erster_zug_sofort",1},{"halt_sekunden",60},{"neigung_vorzeichen",-1},{"kamera_folgen",1},{"karte",1},{"karte_port",8770},{"karte_oeffnen",1},{"zugtueren_km",1.2},{"bahnhofslicht_km",6},{"ton",1},{"ton_lautstaerke",100},{"ton_zug",100},{"ton_bahnhof",100},{"ton_durchsagen",100},{"doctor_yellow",2}};
 static void loadCfg(){ auto f=openData("n700s.ini"); string l; while(getline(f,l)){ size_t c=l.find(';'); if(c!=string::npos)l.resize(c); size_t e=l.find('='); if(e==string::npos)continue; string k=l.substr(0,e); k.erase(remove_if(k.begin(),k.end(),[](unsigned char x){return isspace(x);}),k.end()); if(cfg.count(k)) cfg[k]=atof(l.c_str()+e+1);} 
     cfg["takt_minuten"]=max(3.0,cfg["takt_minuten"]); cfg["radius_km"]=min(40.0,max(2.0,cfg["radius_km"])); cfg["max_zuege"]=min(8.0,max(1.0,cfg["max_zuege"])); cfg["tueren_km"]=min(10.0,max(0.0,cfg["tueren_km"])); cfg["halt_sekunden"]=max(30.0,cfg["halt_sekunden"]); }
 // ---------------------------------------------------------------- route
@@ -80,7 +80,7 @@ static const char* CAR[5]={"Head","Tail","Standard","Pantograph","Green"};
 static const char* title(const string&part){ static map<string,string> m; auto&t=m[part]; if(t.empty())t="N700S_A_"+part; return t.c_str(); }
 static const char* partOf(int i){ int w=i+1; return CAR[w==1?0:w==16?1:(w==5||w==12)?3:(w>=8&&w<=10)?4:2]; }
 static string service(const Plan*p){ return p->type==0?"":p->type==4?"_K":"_H"; }     // destination display on the cars: Nozomi, Hikari, Kodama
-// Doctor Yellow (class 923, 7 cars): the inspection train runs as rarely as the real one: one round trip Tokyo - Hakata in ten days, out on one day and back on the next.
+// Doctor Yellow (class 923, 7 cars): the inspection train is a rare sight: one round trip Tokyo - Hakata in two days. The real one runs about every ten days (doctor_yellow = 10).
 // Three trips in four take the place of a Nozomi, the fourth that of a Kodama. It calls where that train calls, but no door opens.
 // doctor_yellow = days from trip to trip, 0 = never. The choice follows the calendar, so it does not repeat every week and a train that leaves the range and comes back is still the same one.
 static double clockNow=0;
