@@ -54,7 +54,7 @@ static ifstream openData(const char*n){ return ifstream(exeDir+n,ios::binary); }
 static LARGE_INTEGER qf,q0; static double wall(){LARGE_INTEGER q;QueryPerformanceCounter(&q);return double(q.QuadPart-q0.QuadPart)/qf.QuadPart;}
 #endif
 // ---------------------------------------------------------------- settings
-static map<string,double> cfg={{"takt_minuten",6},{"radius_km",15},{"max_zuege",3},{"hoehe_m",0},{"tueren_km",3},{"erster_zug_sofort",1},{"halt_sekunden",60},{"neigung_vorzeichen",-1},{"kamera_folgen",1},{"karte",1},{"karte_port",8770},{"karte_oeffnen",1},{"zugtueren_km",1.2},{"bahnhofslicht_km",6},{"ton",1},{"ton_lautstaerke",100},{"ton_zug",100},{"ton_bahnhof",100},{"ton_durchsagen",100},{"doctor_yellow",20}};
+static map<string,double> cfg={{"takt_minuten",6},{"radius_km",15},{"max_zuege",3},{"hoehe_m",0},{"tueren_km",3},{"erster_zug_sofort",1},{"halt_sekunden",60},{"neigung_vorzeichen",-1},{"kamera_folgen",1},{"karte",1},{"karte_port",8770},{"karte_oeffnen",1},{"zugtueren_km",1.2},{"bahnhofslicht_km",6},{"ton",1},{"ton_lautstaerke",100},{"ton_zug",100},{"ton_bahnhof",100},{"ton_durchsagen",100},{"doctor_yellow",10}};
 static void loadCfg(){ auto f=openData("n700s.ini"); string l; while(getline(f,l)){ size_t c=l.find(';'); if(c!=string::npos)l.resize(c); size_t e=l.find('='); if(e==string::npos)continue; string k=l.substr(0,e); k.erase(remove_if(k.begin(),k.end(),[](unsigned char x){return isspace(x);}),k.end()); if(cfg.count(k)) cfg[k]=atof(l.c_str()+e+1);} 
     cfg["takt_minuten"]=max(3.0,cfg["takt_minuten"]); cfg["radius_km"]=min(40.0,max(2.0,cfg["radius_km"])); cfg["max_zuege"]=min(8.0,max(1.0,cfg["max_zuege"])); cfg["tueren_km"]=min(10.0,max(0.0,cfg["tueren_km"])); cfg["halt_sekunden"]=max(30.0,cfg["halt_sekunden"]); }
 // ---------------------------------------------------------------- route
@@ -80,10 +80,17 @@ static const char* CAR[5]={"Head","Tail","Standard","Pantograph","Green"};
 static const char* title(const string&part){ static map<string,string> m; auto&t=m[part]; if(t.empty())t="N700S_A_"+part; return t.c_str(); }
 static const char* partOf(int i){ int w=i+1; return CAR[w==1?0:w==16?1:(w==5||w==12)?3:(w>=8&&w<=10)?4:2]; }
 static string service(const Plan*p){ return p->type==0?"":p->type==4?"_K":"_H"; }     // destination display on the cars: Nozomi, Hikari, Kodama
-// Doctor Yellow (class 923, 7 cars): now and then the inspection train runs in the place of a Nozomi. It calls where a Nozomi calls, but no door opens.
-// doctor_yellow = n: about one Nozomi in n, 0 = never. The choice depends on the departure only, so a train that leaves the range and comes back is still the same one.
-static const int NDY=7; static bool dyOff=false;
-static bool isDY(int dir,long long k,const Plan&p){ int n=(int)cfg["doctor_yellow"]; if(dyOff||n<1||p.type!=0)return false; unsigned long long x=(unsigned long long)k*2+dir+0x9E3779B97F4A7C15ull; x=(x^(x>>30))*0xBF58476D1CE4E5B9ull; x=(x^(x>>27))*0x94D049BB133111EBull; x^=x>>31; return x%(unsigned)n==0; }
+// Doctor Yellow (class 923, 7 cars): the inspection train runs as rarely as the real one: one round trip Tokyo - Hakata in ten days, out on one day and back on the next.
+// Three trips in four take the place of a Nozomi, the fourth that of a Kodama. It calls where that train calls, but no door opens.
+// doctor_yellow = days from trip to trip, 0 = never. The choice follows the calendar, so it does not repeat every week and a train that leaves the range and comes back is still the same one.
+static double clockNow=0;
+static const int NDY=7; static bool dyOff=false; static double epoch0=0;      // epoch0 + clock = seconds since 1970; the clock itself starts anew every week
+static void startClock(double unix_){ const double W=86400.*7; clockNow=fmod(unix_,W)+W; epoch0=unix_-clockNow; }
+static bool isDY(int dir,long long k,const Plan&p){ double P=cfg["doctor_yellow"]*86400; if(dyOff||P<=0)return false; double H=cfg["takt_minuten"]*60,T=epoch0+dep(dir,k),back=min(86400.,P*.1);
+    long long c=(long long)floor(T/P); int type=c%4==3?4:0; if(p.type!=type)return false;
+    unsigned long long x=(unsigned long long)c+0x9E3779B97F4A7C15ull; x=(x^(x>>30))*0xBF58476D1CE4E5B9ull; x=(x^(x>>27))*0x94D049BB133111EBull; x^=x>>31;
+    double at=c*P+(x%100000)/1e5*(P-2*back)*.5+(dir?back:0); if(T<at)return false;                                              // the first train of its kind after this moment
+    for(int j=1;j<=SLOTS;j++){ auto&q=planOf(dir,k-j); if(q.runs()&&q.type==type)return T-j*H<at; } return true; }
 static string dyPart(int dir,int i){ int c=dir?NDY-i:i+1; return "DY_Car0"+to_string(c)+(i==NDY-1?"_Tail":""); }       // car 1 is at the Hakata end, car 7 at the Tokyo end
 static bool turned(const Train*t,int i){ return t->dy?(t->dir?i>0:i==NDY-1):i==NCAR-1; }                              // cars 1 to 6 are built with their front to Hakata, car 7 with its nose to the front
 struct Pose{double lat,lon,alt,pitch,bank,hdg;};        // same order as data definition 1
@@ -93,7 +100,7 @@ static Pose pose(const Track&q,double s,bool rev,const Plan*pl=0){ double a=s+BO
 // user = the point the traffic is built around: the active camera if the sim reports it, otherwise the aircraft
 static HANDLE hs=0; static vector<Train*> trains; static double user[3]={0,0,0},plane[3]={0,0,0},cam[3]={0,0,0},camHdg=0; static double camAt=-99,camAsk=-99,camBlock=-99; static int camUsed=-1; static bool chkOpen=false; static bool haveUser=false,paused=false,quitSim=false; static volatile bool stopAll=false;
 static map<DWORD,pair<Train*,int>> pending; static DWORD nextReq=1000; static int createFail=0; static double blockUntil=0;
-static double clockNow=0,offset=0;
+static double offset=0;
 enum{DEF_POSE=1,DEF_USER=2,REQ_USER=10,REQ_REMOVE=60,REQ_CHECK=70,EV_PAUSE=1,EV_FZLL=2,EV_FZALT=3,EV_FZATT=4};
 // ground=1: some sim versions never draw objects that are created in the air. The exact height is set right after creation.
 static void create(const char*title,const Pose&p,DWORD req,DWORD ground=1){ SC_INITPOS i={p.lat,p.lon,p.alt/.3048,p.pitch,0,p.hdg,ground,0}; if(AICreateSimulatedObject_EX1)AICreateSimulatedObject_EX1(hs,title,"",i,req); else AICreateSimulatedObject(hs,title,i,req); }
@@ -211,7 +218,7 @@ int main(){
     buildPlans(); initGates(); if(!loadStations())printf("n700s_bahnhof.txt fehlt, Bahnhoefe bleiben dunkel und still\n");
     startMap(); startSound();
     if(!loadSC()){printf("SimConnect.dll nicht gefunden. Installiere die MSFS 2024 SDK oder kopiere SimConnect.dll aus\n[SDK]\\SimConnect SDK\\lib neben diese Datei.\n");getchar();return 1;}
-    SetConsoleCtrlHandler(ctrl,TRUE); FILETIME ft;GetSystemTimeAsFileTime(&ft); clockNow=fmod(((unsigned long long)ft.dwHighDateTime<<32|ft.dwLowDateTime)/1e7,86400.*7)+86400.*7;
+    SetConsoleCtrlHandler(ctrl,TRUE); FILETIME ft;GetSystemTimeAsFileTime(&ft); startClock(((unsigned long long)ft.dwHighDateTime<<32|ft.dwLowDateTime)/1e7-11644473600.);
     bool said=false; while(!stopAll){ if(FAILED(Open(&hs,"N700S Traffic",0,0,0,0))){ if(!said){printf("Warte auf den Simulator...\n");fflush(stdout);said=true;} for(int i=0;i<30&&!stopAll;i++)Sleep(100); continue; } quitSim=false; session(); Close(hs); said=false; if(quitSim)printf("Simulator beendet\n"); }
     return 0; }
 #endif

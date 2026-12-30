@@ -11,13 +11,15 @@ static double NOW=0; static int fake_clock(int,timespec*t){t->tv_sec=(time_t)NOW
 #include "engine.cpp"
 struct Ob{string t;double p[6];}; static map<DWORD,Ob> ob; static DWORD no=100; static deque<pair<DWORD,DWORD>> asg; static bool missing=false; static int excq=0; static double CA,CO; static map<string,int> created;
 #include "stubs.inc"
-int main(int c,char**v){ int N=atoi(v[1]); missing=c>2&&atoi(v[2]); loadCfg(); if(!loadRoute()){puts("route");return 1;} buildPlans(); initGates(); loadStations(); cfg["doctor_yellow"]=N; hs=(HANDLE)1; clockNow=86400*7+1000; setupSession();
+int main(int c,char**v){ double N=atof(v[1]); missing=c>2&&atoi(v[2]); loadCfg(); if(!loadRoute()){puts("route");return 1;} buildPlans(); initGates(); loadStations(); cfg["doctor_yellow"]=N; hs=(HANDLE)1; startClock(1798650000+1000); setupSession();
   // how often
-  for(int d=0;d<2;d++){int n=0,z=0;for(long long k=0;k<20000;k++){auto&p=planOf(d,k);if(p.runs()&&p.type==0){z++;n+=isDY(d,k,p);}} fprintf(stderr,"dir %d: Nozomi %d je Tag %.0f, davon Doctor Yellow %d (einer in %.1f), im Mittel alle %.1f h\n",d,z,z/20000.*240,n,n?z/(double)n:0,n?20000*.1/n:0);}
+  vector<double> run[2]; int koda=0,noz=0; const int DAYS=4000; for(int d=0;d<2;d++)for(long long k=0;k<240LL*DAYS;k++){auto&p=planOf(d,k);if(!p.runs())continue;noz+=p.type==0&&!d;if(isDY(d,k,p)){run[d].push_back(dep(d,k));koda+=p.type==4&&!d;}}
+  if(run[0].size()&&run[1].size()){double lo=1e12,hi=0,rl=1e12,rh=0;for(size_t i=1;i<run[0].size();i++){double g=run[0][i]-run[0][i-1];lo=min(lo,g);hi=max(hi,g);} size_t j=0;for(double o:run[0]){while(j<run[1].size()&&run[1][j]<o)j++;if(j<run[1].size()){rl=min(rl,run[1][j]-o);rh=max(rh,run[1][j]-o);}}
+    fprintf(stderr,"%d Tage: hin %zu, zurueck %zu, davon hin als Kodama %d; Nozomi je Tag %.0f; Abstand der Fahrten %.1f bis %.1f Tage, Rueckfahrt nach %.1f bis %.1f h\n",DAYS,run[0].size(),run[1].size(),koda,noz/(double)DAYS,lo/86400,hi/86400,rl/3600,rh/3600);} else fprintf(stderr,"keine Fahrten\n");
   int bad=0,seen[2]={0,0},gmax=0; double maxgap=0; auto&q0_=trk[0];
   for(int d=0;d<2;d++){ // camera at Nagoya
     int st=-1; for(size_t i=0;i<trk[d].st.size();i++)if(!strcmp(trk[d].st[i].name,"Nagoya"))st=i; double s=trk[d].st[st].node*(double)trk[d].step-90; CA=trk[d].lat(s);CO=trk[d].lon(s); (void)q0_;
-    for(int f=0;f<60*60*(N==1?14:30);f++){ NOW+=1/30.; while(!asg.empty()){SC_ASSIGNED a={};a.id=ID_ASSIGNED;a.req=asg.front().first;a.obj=asg.front().second;asg.pop_front();onMessage(&a);} if(excq){excq=0;SC_EXC e={};e.id=ID_EXC;e.exc=22;onMessage(&e);}
+    for(int f=0;f<60*60*(N<1?40:12);f++){ NOW+=1/30.; while(!asg.empty()){SC_ASSIGNED a={};a.id=ID_ASSIGNED;a.req=asg.front().first;a.obj=asg.front().second;asg.pop_front();onMessage(&a);} if(excq){excq=0;SC_EXC e={};e.id=ID_EXC;e.exc=22;onMessage(&e);}
       user[0]=cam[0]=CA;user[1]=cam[1]=CO;camAt=wall();haveUser=true;tick();
       for(auto*t:trains)if(t->dy&&t->got==t->n){ if(t->n!=7)bad++; seen[t->dir]|=1; bool stand=false; double dw; if(stopTime(t,dw)>5&&dw-stopTime(t,dw)>5&&t->pl->stay[0]>=0)stand=true; if(stand)seen[t->dir]|=2; if(t->dAsk)bad++;
         for(int i=0;i<7;i++){ auto&o=ob[t->car[i].obj]; string w=dyPart(t->dir,i); if(o.t!=w)bad++; double hd=o.p[5]; Pose p=pose(trk[t->dir],t->s-i*25,false,t->pl); double x=fabs(remainder(hd-p.hdg,360)); bool r=x>90; bool want=t->dir==0?i==6:i>0; if(r!=want)bad++; if(i){auto&a=ob[t->car[i-1].obj]; double g=dist(a.p[0],a.p[1],o.p[0],o.p[1]); maxgap=max(maxgap,fabs(g-25));} }
