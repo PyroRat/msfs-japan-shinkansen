@@ -187,52 +187,52 @@
         <LibraryObject name="{7f6de576-f49e-5ade-b39b-adc68f9bec81}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{fce3fc60-94b4-5f90-af22-a7bef7ee49a8}" lat="34.163250616" lon="132.148918206" alt="23.538" pitch="0" bank="0" heading="207.1474" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{82d78989-8b32-5362-87cc-1d17b4f15e15}" scale="1.0"/>
+        <LibraryObject name="{0383a404-ac4c-5893-9576-45e1d6ec8b6f}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{9d36eafe-4912-5b60-82c8-b1c00f000674}" lat="34.163451189" lon="132.149041888" alt="23.533" pitch="0" bank="0" heading="207.1322" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{c1276663-58c9-5498-9dd8-d46b63a4cfb2}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{e7b75f24-6d67-5e4a-bf07-e0ba99634307}" lat="34.163651772" lon="132.149165525" alt="23.528" pitch="0" bank="0" heading="207.1279" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{a8d15cfa-3643-5f96-b8ee-0c440feac819}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{45037b26-878a-5479-8b76-cf70165b29ce}" lat="34.163852352" lon="132.149289157" alt="23.523" pitch="0" bank="0" heading="207.1299" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{223badc9-0cfe-56b2-8a32-8b9b6601e8ca}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{907d3942-1731-57f4-ba44-a83ddc5ad7f9}" lat="34.164052927" lon="132.149412800" alt="23.518" pitch="0" bank="0" heading="207.1332" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{bf3e8a8c-e48f-5918-a631-baab1c9289b6}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{4881195c-b7b9-5478-a825-1e82d8a20484}" lat="34.164253497" lon="132.149536456" alt="23.513" pitch="0" bank="0" heading="207.1353" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{8f0c44b6-a455-5c73-b2f1-75d35d318380}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{3587289f-e64d-526e-a868-24f5448d6b8d}" lat="34.164454066" lon="132.149660118" alt="23.508" pitch="0" bank="0" heading="207.1357" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{1a86f134-76e4-585d-9e51-91cebfbe4d23}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{952590f8-b65c-5204-abd8-463049856c9a}" lat="34.164654637" lon="132.149783780" alt="23.503" pitch="0" bank="0" heading="207.1351" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{ea0efa43-3bce-5d70-ac4d-c15d2508edd4}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{05b2ac39-53ff-5233-b48d-f1e91dc431e0}" lat="34.164855208" lon="132.149907439" alt="23.498" pitch="0" bank="0" heading="207.1341" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{a828d806-0c7f-5c14-b8ea-72cea3e77d9f}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{e9e5ae8e-b42a-5b5d-be22-9885b65ccba8}" lat="34.165055782" lon="132.150031094" alt="23.493" pitch="0" bank="0" heading="207.1332" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{9b1590ac-c159-55df-a8c4-fa070a9ad328}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{913bb861-3025-5179-99d3-470183e8b0e0}" lat="34.165256357" lon="132.150154745" alt="23.488" pitch="0" bank="0" heading="207.1322" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{2c3f20ab-7ad1-57e5-a2fd-f8870c0524b8}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{3fe1a407-ff56-5d0c-9511-d0e2cceeaf21}" lat="34.165456934" lon="132.150278393" alt="23.483" pitch="0" bank="0" heading="207.1313" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{7bb4a939-dbbd-54de-a3db-9058cb49c8f9}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{fbe2cd46-d1b9-501d-8d8b-e530639399b3}" lat="34.165657513" lon="132.150402037" alt="23.478" pitch="0" bank="0" heading="207.1302" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{2e647b5e-2b73-5591-a9f4-a4373c356df6}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{9b8578e5-5c86-5cc7-ab71-72d16c159ee3}" lat="34.165858093" lon="132.150525677" alt="23.473" pitch="0" bank="0" heading="207.1295" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{35c5b78a-ccee-56a3-8409-d252c9bcf709}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{7402fe8d-847f-5d58-bc8e-4d5c9d86182b}" lat="34.166058673" lon="132.150649316" alt="23.468" pitch="0" bank="0" heading="207.1298" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{1b66789c-ca4d-50b9-b0ac-f0ab1162b7c3}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{01858270-2806-5aba-a81f-31fc8bea9c76}" lat="34.166259250" lon="132.150772959" alt="23.463" pitch="0" bank="0" heading="207.1318" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{65a21af4-1111-5f6e-842b-71d3379932b2}" scale="1.0"/>
+        <LibraryObject name="{ee83dd2a-24a8-524f-83de-f922bb9ab9b2}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{acec4405-77b8-583c-9981-ce9c762f7242}" lat="34.163146326" lon="132.148853863" alt="23.535" pitch="0" bank="0" heading="207.1605" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{b875a6f7-b527-543b-a06d-1dc9a5b430e4}" scale="1.0"/>
@@ -247,52 +247,52 @@
         <LibraryObject name="{ddaf8a5f-3767-5af6-b80b-b13b30e730a1}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{1053c2df-4098-507d-89a7-8461a7271ba9}" lat="34.052465320" lon="131.800866052" alt="12.758" pitch="0" bank="0" heading="330.9009" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{82d78989-8b32-5362-87cc-1d17b4f15e15}" scale="1.0"/>
+        <LibraryObject name="{0383a404-ac4c-5893-9576-45e1d6ec8b6f}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{2107673e-e293-5c24-910e-a55b29c4a52e}" lat="34.052268709" lon="131.800999966" alt="12.763" pitch="0" bank="0" heading="330.0180" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{c1276663-58c9-5498-9dd8-d46b63a4cfb2}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{1c439926-a5e5-5868-99ba-9dcecf10dc69}" lat="34.052073798" lon="131.801137402" alt="12.768" pitch="0" bank="0" heading="329.1460" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{a8d15cfa-3643-5f96-b8ee-0c440feac819}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{20c72878-1faa-5a92-827f-7f416244b516}" lat="34.051880689" lon="131.801278477" alt="12.773" pitch="0" bank="0" heading="328.2638" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{223badc9-0cfe-56b2-8a32-8b9b6601e8ca}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{6e2ba22d-3d56-5ae5-882f-cafce7c873f2}" lat="34.051689385" lon="131.801423108" alt="12.778" pitch="0" bank="0" heading="327.3510" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{bf3e8a8c-e48f-5918-a631-baab1c9289b6}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{d4112b37-d58d-5d31-b032-87ed75e3b57a}" lat="34.051500085" lon="131.801571564" alt="12.783" pitch="0" bank="0" heading="326.3934" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{8f0c44b6-a455-5c73-b2f1-75d35d318380}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{8c922906-099c-5b3e-b342-35205cf07383}" lat="34.051312856" lon="131.801723825" alt="12.788" pitch="0" bank="0" heading="325.3949" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{1a86f134-76e4-585d-9e51-91cebfbe4d23}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{27cc1f6f-d7ba-5022-86ee-8d1a2c83b978}" lat="34.051127926" lon="131.801880129" alt="12.793" pitch="0" bank="0" heading="324.3696" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{ea0efa43-3bce-5d70-ac4d-c15d2508edd4}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{2abdee57-71df-516c-bc83-c74043b874c9}" lat="34.050945308" lon="131.802040305" alt="12.798" pitch="0" bank="0" heading="323.3461" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{a828d806-0c7f-5c14-b8ea-72cea3e77d9f}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{37226850-9ff2-5778-a45e-523ded0db485}" lat="34.050765132" lon="131.802204376" alt="12.803" pitch="0" bank="0" heading="322.3557" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{9b1590ac-c159-55df-a8c4-fa070a9ad328}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{a3932604-a347-5741-81a6-9cae6cb028fc}" lat="34.050587262" lon="131.802371967" alt="12.808" pitch="0" bank="0" heading="321.4188" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{2c3f20ab-7ad1-57e5-a2fd-f8870c0524b8}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{91e0d06a-a717-518f-b99d-28973fc4efa9}" lat="34.050411695" lon="131.802542934" alt="12.813" pitch="0" bank="0" heading="320.5500" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{7bb4a939-dbbd-54de-a3db-9058cb49c8f9}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{1ae20526-07c6-584d-9b56-0738472231cc}" lat="34.050238213" lon="131.802716854" alt="12.818" pitch="0" bank="0" heading="319.7516" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{2e647b5e-2b73-5591-a9f4-a4373c356df6}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{72477c55-e76d-5ca0-9c53-32d33cfe668c}" lat="34.050066745" lon="131.802893520" alt="12.823" pitch="0" bank="0" heading="319.0365" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{35c5b78a-ccee-56a3-8409-d252c9bcf709}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{feba1e8c-26f3-5dc6-a88e-5bb1d00a3e99}" lat="34.049897020" lon="131.803072482" alt="12.828" pitch="0" bank="0" heading="318.4137" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{1b66789c-ca4d-50b9-b0ac-f0ab1162b7c3}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{1534c097-d66c-51da-9c64-e24180919bee}" lat="34.049728870" lon="131.803253435" alt="12.833" pitch="0" bank="0" heading="317.8997" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{65a21af4-1111-5f6e-842b-71d3379932b2}" scale="1.0"/>
+        <LibraryObject name="{ee83dd2a-24a8-524f-83de-f922bb9ab9b2}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{bbae1f79-c628-5be8-a535-64269d61b6c9}" lat="34.052552276" lon="131.800808073" alt="12.756" pitch="0" bank="0" heading="331.2958" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{93800003-3bad-5cca-adcd-80dfd94caf34}" scale="1.0"/>
@@ -301,52 +301,52 @@
         <LibraryObject name="{5f6bcd11-d85f-554a-864e-3809b77c8c7a}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{f004d3d1-d1a5-5047-9d39-aab9755af255}" lat="34.166366028" lon="132.150674268" alt="23.461" pitch="0" bank="0" heading="27.1325" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{82d78989-8b32-5362-87cc-1d17b4f15e15}" scale="1.0"/>
+        <LibraryObject name="{0383a404-ac4c-5893-9576-45e1d6ec8b6f}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{b230c7f6-6ea2-5304-af5f-eec924023ea9}" lat="34.166165449" lon="132.150550621" alt="23.466" pitch="0" bank="0" heading="27.1301" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{c1276663-58c9-5498-9dd8-d46b63a4cfb2}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{dcc7aa93-90b5-5725-84c5-72e2931fbf28}" lat="34.165964869" lon="132.150426981" alt="23.471" pitch="0" bank="0" heading="27.1294" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{a8d15cfa-3643-5f96-b8ee-0c440feac819}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{bf42d8e3-7d79-5b1f-b335-7a29e2dfd1c3}" lat="34.165764289" lon="132.150303342" alt="23.476" pitch="0" bank="0" heading="27.1300" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{223badc9-0cfe-56b2-8a32-8b9b6601e8ca}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{be7cbe15-29ce-581a-a7c5-450170f28f4c}" lat="34.165563711" lon="132.150179700" alt="23.481" pitch="0" bank="0" heading="27.1309" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{bf3e8a8c-e48f-5918-a631-baab1c9289b6}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{49fc6d13-a520-578b-94b5-b6d83174b414}" lat="34.165363135" lon="132.150056054" alt="23.486" pitch="0" bank="0" heading="27.1319" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{8f0c44b6-a455-5c73-b2f1-75d35d318380}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{8153cf69-bce7-56a9-8588-eea80bd74e78}" lat="34.165162560" lon="132.149932405" alt="23.491" pitch="0" bank="0" heading="27.1328" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{1a86f134-76e4-585d-9e51-91cebfbe4d23}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{4cb23cc7-45a8-5843-836c-df494b8a094c}" lat="34.164961988" lon="132.149808752" alt="23.496" pitch="0" bank="0" heading="27.1338" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{ea0efa43-3bce-5d70-ac4d-c15d2508edd4}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{80022eac-8b6d-59f8-b095-73a2919ebd2f}" lat="34.164761417" lon="132.149685095" alt="23.501" pitch="0" bank="0" heading="27.1348" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{a828d806-0c7f-5c14-b8ea-72cea3e77d9f}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{e8d5adae-f23d-5d62-9add-989fabb6645f}" lat="34.164560847" lon="132.149561434" alt="23.506" pitch="0" bank="0" heading="27.1356" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{9b1590ac-c159-55df-a8c4-fa070a9ad328}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{7a4e8bab-f1a1-5901-97cd-f8dc35789af3}" lat="34.164360277" lon="132.149437772" alt="23.511" pitch="0" bank="0" heading="27.1355" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{2c3f20ab-7ad1-57e5-a2fd-f8870c0524b8}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{0b3aa1d1-fa33-5fbe-8f1b-f392c85b72d3}" lat="34.164159705" lon="132.149314114" alt="23.516" pitch="0" bank="0" heading="27.1338" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{7bb4a939-dbbd-54de-a3db-9058cb49c8f9}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{b7f3a76a-d131-53e0-801c-dff08bb5a4da}" lat="34.163959128" lon="132.149190465" alt="23.521" pitch="0" bank="0" heading="27.1307" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{2e647b5e-2b73-5591-a9f4-a4373c356df6}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{515e090a-cb8e-5680-8871-0f7d1cb455de}" lat="34.163758546" lon="132.149066829" alt="23.526" pitch="0" bank="0" heading="27.1281" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{35c5b78a-ccee-56a3-8409-d252c9bcf709}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{27f7dba9-591e-5e36-b55b-6c7de6174d72}" lat="34.163557965" lon="132.148943198" alt="23.531" pitch="0" bank="0" heading="27.1301" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{1b66789c-ca4d-50b9-b0ac-f0ab1162b7c3}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{e6dec181-220a-50eb-9491-f53ea2ec6257}" lat="34.163357404" lon="132.148819541" alt="23.536" pitch="0" bank="0" heading="27.1424" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{65a21af4-1111-5f6e-842b-71d3379932b2}" scale="1.0"/>
+        <LibraryObject name="{ee83dd2a-24a8-524f-83de-f922bb9ab9b2}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{4a95867f-e993-5f97-9daa-dafcc7493a23}" lat="34.166470328" lon="132.150738569" alt="23.459" pitch="0" bank="0" heading="27.1345" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{b875a6f7-b527-543b-a06d-1dc9a5b430e4}" scale="1.0"/>
@@ -361,52 +361,52 @@
         <LibraryObject name="{b875a6f7-b527-543b-a06d-1dc9a5b430e4}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{1f65f7f2-f2f4-5ab2-8f7d-fb4f397e2a1e}" lat="34.049823388" lon="131.803347865" alt="12.832" pitch="0" bank="0" heading="137.9342" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{82d78989-8b32-5362-87cc-1d17b4f15e15}" scale="1.0"/>
+        <LibraryObject name="{0383a404-ac4c-5893-9576-45e1d6ec8b6f}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{bb0ce282-81bd-5603-8d61-e1541806f2d9}" lat="34.049991110" lon="131.803167693" alt="12.827" pitch="0" bank="0" heading="138.4605" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{c1276663-58c9-5498-9dd8-d46b63a4cfb2}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{b15ca5dd-cbaf-5104-86af-bef3550a2e88}" lat="34.050160250" lon="131.802989583" alt="12.822" pitch="0" bank="0" heading="139.0897" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{a8d15cfa-3643-5f96-b8ee-0c440feac819}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{2a975e44-ba2c-5fb3-9d95-db379e7f2d48}" lat="34.050331114" lon="131.802813994" alt="12.817" pitch="0" bank="0" heading="139.8160" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{223badc9-0cfe-56b2-8a32-8b9b6601e8ca}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{26903a30-8b5d-5452-9c3c-857f00ac39d8}" lat="34.050503834" lon="131.802641154" alt="12.812" pitch="0" bank="0" heading="140.6207" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{bf3e8a8c-e48f-5918-a631-baab1c9289b6}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{2f445b00-bdb3-5848-8a37-31ee8d694e95}" lat="34.050678648" lon="131.802471485" alt="12.807" pitch="0" bank="0" heading="141.4997" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{8f0c44b6-a455-5c73-b2f1-75d35d318380}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{12a5052c-84a4-53c7-9989-52da195936c2}" lat="34.050855605" lon="131.802305146" alt="12.802" pitch="0" bank="0" heading="142.4431" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{1a86f134-76e4-585d-9e51-91cebfbe4d23}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{c4debce1-c0d0-5dab-b1d7-93ded125ca1c}" lat="34.051034899" lon="131.802142540" alt="12.797" pitch="0" bank="0" heading="143.4419" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{ea0efa43-3bce-5d70-ac4d-c15d2508edd4}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{6e36b659-936b-5982-a19c-88307a29f31c}" lat="34.051216496" lon="131.801983710" alt="12.792" pitch="0" bank="0" heading="144.4698" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{a828d806-0c7f-5c14-b8ea-72cea3e77d9f}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{8120d8b8-ce0b-5956-ae71-9037f7dc27a3}" lat="34.051400485" lon="131.801828901" alt="12.787" pitch="0" bank="0" heading="145.4964" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{9b1590ac-c159-55df-a8c4-fa070a9ad328}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{53b020f1-1630-5863-bbc1-cba87236d805}" lat="34.051586697" lon="131.801677932" alt="12.782" pitch="0" bank="0" heading="146.4952" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{2c3f20ab-7ad1-57e5-a2fd-f8870c0524b8}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{e793e477-e9b9-54b6-a898-d80fd41d7ad1}" lat="34.051775094" lon="131.801530856" alt="12.777" pitch="0" bank="0" heading="147.4495" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{7bb4a939-dbbd-54de-a3db-9058cb49c8f9}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{fd901608-a9fe-5eed-8607-7f28a009f516}" lat="34.051965446" lon="131.801387389" alt="12.772" pitch="0" bank="0" heading="148.3617" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{2e647b5e-2b73-5591-a9f4-a4373c356df6}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{e30fb2c7-ed6a-5b73-bf39-045a41daa1a3}" lat="34.052157698" lon="131.801247574" alt="12.767" pitch="0" bank="0" heading="149.2434" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{35c5b78a-ccee-56a3-8409-d252c9bcf709}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{32f842de-a1a2-52a6-90fc-3f4bc743e060}" lat="34.052351680" lon="131.801111236" alt="12.762" pitch="0" bank="0" heading="150.1178" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{98fd8315-2182-5481-8d2c-f6b4bc18dbae}" scale="1.0"/>
+        <LibraryObject name="{1b66789c-ca4d-50b9-b0ac-f0ab1162b7c3}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{e63a3c87-dfc4-5594-a15e-1fcc67668ca5}" lat="34.052547407" lon="131.800978574" alt="12.757" pitch="0" bank="0" heading="151.0057" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{65a21af4-1111-5f6e-842b-71d3379932b2}" scale="1.0"/>
+        <LibraryObject name="{ee83dd2a-24a8-524f-83de-f922bb9ab9b2}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{4e375918-2f73-5052-aff1-2fd24caec178}" lat="34.049756571" lon="131.803420338" alt="12.834" pitch="0" bank="0" heading="137.7540" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{80a47713-7241-55cd-aa8d-08a089548295}" scale="1.0"/>
