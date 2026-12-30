@@ -23,7 +23,7 @@ uid=lambda k:'n700s/'+('' if NAME=='tokaido' else NAME+'/')+k
 OVERLAP=5                                                                           # nodes of the older section that are repeated at the start of the new one
 
 def high(q,z,br):
-    """Yoshizuka, 2.5 to 1 km before Hakata: the elevation data lack the real railway bank there (streets pass below the tracks), so line.py laid the rails on the street. Heights by hand, on a viaduct"""
+    """Yoshizuka, 2.5 to 1 km before Hakata: the elevation data lack the real railway bank there (streets pass below the tracks), so line.py laid the rails on the street. Heights by hand, on a viaduct. At 391.51 km between the two decks of the city motorway as the simulator draws them (measured in a screenshot: lower parapet up to 10.5 m, upper girder from 16.7 m; in reality both decks are above the line)"""
     if NAME!='hakata': return z,br
     from scipy.interpolate import PchipInterpolator; from scipy.ndimage import gaussian_filter1d as gf
-    a,b=389900.,391950.; o=lambda s:float(np.interp(s,q,z)); f=PchipInterpolator([a-60,a,390500,390900,391400,b,b+60],[o(a-60),o(a),10.6,10.6,9.8,o(b),o(b+60)]); m=(q>=a)&(q<=b); y=np.where(m,f(np.clip(q,a-60,b+60)),z); y=gf(y,12,mode="nearest"); w=np.clip(np.minimum(q-a,b-q)/200,0,1); w=w*w*(3-2*w); return z*(1-w)+y*w,br|m
+    a,b=389900.,391950.; o=lambda s:float(np.interp(s,q,z)); f=PchipInterpolator([a-60,a,390500,390900,391420,391580,b,b+60],[o(a-60),o(a),10.6,10.65,11.08,11.12,o(b),o(b+60)]); m=(q>=a)&(q<=b); y=np.where(m,f(np.clip(q,a-60,b+60)),z); y=gf(y,12,mode="nearest"); w=np.clip(np.minimum(q-a,b-q)/200,0,1); w=w*w*(3-2*w); return z*(1-w)+y*w,br|m
