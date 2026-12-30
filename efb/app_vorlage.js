@@ -2,15 +2,13 @@
    Track data (c) OpenStreetMap contributors (ODbL). Map tiles: Geospatial Information Authority of Japan (GSI). */
 (function () {
   'use strict';
-  var ID = 'ShinkansenMap', ROOT = 'coui://html_ui/efb_ui/efb_apps/' + ID + '/', VERSION = '1.3.0';
+  var ID = 'ShinkansenMap', ROOT = 'coui://html_ui/efb_ui/efb_apps/' + ID + '/', VERSION = '1.4.0';
   var R = /*STRECKE*/;
   var TYPE = ['Nozomi', 'Hikari', 'Hikari', 'Hikari', 'Kodama', 'Doctor Yellow'], DY = 5, TCOL = ['#b8860b', '#c0392b', '#c0392b', '#c0392b', '#1f6fb2', '#f2c200'], COL = ['#0b5cad', '#c2410c'], INK = '#17242e', GRN = '#0f7b4f';
   var DAY = { bg: '#e9eef1', rim: '#ffffff', line: '#33434f', ink: '#17242e', halo: '#ffffff', st: '#ffffff', stR: '#17242e', grn: '#0f7b4f', area: 'rgba(15,123,79,0.08)', col: COL, tcol: TCOL };
   var NIGHT = { bg: '#0e161d', rim: '#0e161d', line: '#a9bccb', ink: '#e6edf2', halo: '#0b1218', st: '#0e161d', stR: '#d5e0e8', grn: '#35c48a', area: 'rgba(53,196,138,0.10)', col: ['#4d9ff0', '#ff8a4c'], tcol: ['#e8b93a', '#ff6b5e', '#ff6b5e', '#ff6b5e', '#5fa8ee', '#ffd21f'] };
-  var TX = {
-    en: { app: 'Shinkansen Live Map', lang: 'DE', wait: 'Waiting for the trains. Start a flight first.', live: 'Live, trains appear around your camera', lost: 'No new data. Is the simulator paused?', all: 'Whole line', cam: 'My camera', fol: 'Follow', near: 'Trains near you', stations: 'Stations', trains: 'Trains', to: 'to ', in: 'in ', now: 'now', min: ' min', h: ' h ', at: 'standing at ', next: 'next stop ', end: 'arriving', tun: 'in a tunnel', shown: 'in the sim', dep: 'departs', arr: 'arrives', board: 'Next trains', none: 'No train in the next hours', pass: 'passes without stopping', term: 'ends here', local: 'Simulator time', pick: 'Tap a station or a train', dyRun: 'Doctor Yellow is on the line', dyTap: 'Tap to see it', dySeen: 'You spotted Doctor Yellow! Sighting no. ', dyLuck: 'In Japan, seeing Doctor Yellow is said to bring good luck.', dyNum: 'Your sightings: ', dyNone: 'Not spotted yet. Get within 3 km of it.', toO: 'Towards Hakata', toT: 'Towards Tokyo', stand: 'at the platform', day: 'Night: off', night: 'Night: on', auto: 'Night: auto', edit: ' (colours changed)', attr: 'Map: GSI Japan \u00b7 Track: \u00a9 OpenStreetMap contributors' },
-    de: { app: 'Shinkansen Live-Karte', lang: 'EN', wait: 'Warte auf die Z\u00fcge. Starte zuerst einen Flug.', live: 'Live, Z\u00fcge erscheinen rund um deine Kamera', lost: 'Keine neuen Daten. Ist der Simulator pausiert?', all: 'Ganze Strecke', cam: 'Meine Kamera', fol: 'Verfolgen', near: 'Z\u00fcge in deiner N\u00e4he', stations: 'Bahnh\u00f6fe', trains: 'Z\u00fcge', to: 'nach ', in: 'in ', now: 'jetzt', min: ' min', h: ' h ', at: 'h\u00e4lt in ', next: 'n\u00e4chster Halt ', end: 'Ankunft', tun: 'im Tunnel', shown: 'im Simulator', dep: 'Abfahrt', arr: 'Ankunft', board: 'N\u00e4chste Z\u00fcge', none: 'Kein Zug in den n\u00e4chsten Stunden', pass: 'f\u00e4hrt ohne Halt durch', term: 'endet hier', local: 'Simulatorzeit', pick: 'Tippe einen Bahnhof oder einen Zug an', dyRun: 'Doctor Yellow ist unterwegs', dyTap: 'Antippen zum Anzeigen', dySeen: 'Doctor Yellow gesichtet! Sichtung Nr. ', dyLuck: 'Wer Doctor Yellow sieht, hat Gl\u00fcck, sagt man in Japan.', dyNum: 'Deine Sichtungen: ', dyNone: 'Noch nicht gesichtet. Komm bis auf 3 km heran.', toO: 'Richtung Hakata', toT: 'Richtung Tokio', stand: 'am Bahnsteig', day: 'Nacht: aus', night: 'Nacht: an', auto: 'Nacht: Auto', edit: ' (Farben ge\u00e4ndert)', attr: 'Karte: GSI Japan \u00b7 Strecke: \u00a9 OpenStreetMap-Mitwirkende' }
-  };
+  var TX = /*SPRACHEN*/, FONT = 'Arial, TkdJP, TkdSC, sans-serif';
+  function fill(t, a, b) { return t.replace('{0}', a).replace('{1}', b); }
   function mx(o) { return (o + 180) / 360; }
   function my(a) { return 0.5 - Math.log(Math.tan(Math.PI / 4 + a * Math.PI / 360)) / 2 / Math.PI; }
   function km(a, b) { var k = Math.PI / 180, x = (b[1] - a[1]) * Math.cos((a[0] + b[0]) / 2 * k), y = b[0] - a[0]; return Math.sqrt(x * x + y * y) * 111.195; }
@@ -45,7 +43,7 @@
 
   // ------------------------------------------------------------ map and panel, plain DOM inside one element
   function Karte(root) {
-    var self = this, lang = 'en'; try { if (typeof GetStoredData === 'function' && GetStoredData('N700S_EFB_LANG') === 'de') lang = 'de'; } catch (e) { /* default */ }
+    var self = this, lang = 'en'; try { if (typeof GetStoredData === 'function' && TX.hasOwnProperty(GetStoredData('N700S_EFB_LANG'))) lang = GetStoredData('N700S_EFB_LANG'); } catch (e) { /* default */ }
     var T = TX[lang], W = 0, H = 0, z = 7, cx = 0, cy = 0, sel = null, follow = false, view = 'trains', fitted = false, dirty = true, live = true, seen = 0, tiles = {}, count = 0, loading = 0, stamp = 0, drag = null, sig = '', painted = 0, pan = false, mode = 'auto', dark = false, C = DAY;
     try { if (typeof GetStoredData === 'function') { var gm = GetStoredData('N700S_EFB_MODE'); if (gm === 'day' || gm === 'night') mode = gm; } } catch (e) { /* default */ }
     clear(root); root.className = 'tkd';
@@ -55,13 +53,18 @@
     var seenN = 0, seenKey = '', seenAt = 0; try { if (typeof GetStoredData === 'function') { var sd = String(GetStoredData('N700S_EFB_DY') || '').split(';'); seenN = parseInt(sd[0], 10) || 0; seenKey = sd[1] || ''; } } catch (e) { /* default */ }
     function banner() {
       var q = latest && latest.t.filter(function (t) { return t[1] === DY; }) || []; q.forEach(function (t) { if (t[7] && !t[8] && key(t) !== seenKey && km(latest.cam, [t[3], t[4]]) < 3) { seenN++; seenKey = key(t); seenAt = Date.now(); try { if (typeof SetStoredData === 'function') SetStoredData('N700S_EFB_DY', seenN + ';' + seenKey); } catch (e) { /* not kept */ } } });
-      var now = seenAt && Date.now() - seenAt < 20000, s = q.length && now ? T.dySeen + seenN : q.length && view !== 'train' ? T.dyRun + '. ' + T.dyTap : ''; if (banT.textContent !== s) { banT.textContent = s; ban.classList.toggle('on', !!s); } }
+      var now = seenAt && Date.now() - seenAt < 20000, s = q.length && now ? fill(T.dySeen, seenN) : q.length && view !== 'train' ? T.dyRun + (T.type ? '\u3002' : '. ') + T.dyTap : ''; if (banT.textContent !== s) { banT.textContent = s; ban.classList.toggle('on', !!s); } }
     var side = el('div', 'tkd-side', null, root), head = el('div', 'tkd-head', null, side), ttl = el('div', 'tkd-title', '', head), stat = el('div', 'tkd-stat', '', head), tabs = el('div', 'tkd-tabs', null, side), body = el('div', 'tkd-body', null, side);
     function btn(p, cls, f) { var b = el('div', 'tkd-btn ' + cls, '', p); b.addEventListener('click', function (e) { e.stopPropagation(); f(); }); return b; }
     var bF = btn(ctl, '', function () { if (!follow && !sel && latest && latest.t.length) pickTrain(sorted()[0], true); follow = !follow && !!sel; upd(); });
     var bC = btn(ctl, '', function () { follow = false; if (latest) go(latest.cam[0], latest.cam[1], 11); upd(); }), bA = btn(ctl, '', function () { follow = false; fit(); upd(); });
     var bP = btn(ctl, 'tkd-sq', function () { zoom(1); }), bM = btn(ctl, 'tkd-sq', function () { zoom(-1); }); bP.textContent = '+'; bM.textContent = '\u2212';
-    var bT = btn(tabs, 'tkd-tab', function () { view = 'trains'; setStation(-1); panel(true); }), bS = btn(tabs, 'tkd-tab', function () { view = 'stations'; setStation(-1); panel(true); }), bL = btn(tabs, 'tkd-tab tkd-lang', function () { lang = lang === 'en' ? 'de' : 'en'; T = TX[lang]; try { if (typeof SetStoredData === 'function') SetStoredData('N700S_EFB_LANG', lang); } catch (e) { /* not kept */ } upd(); panel(true); }), bN = btn(tabs, 'tkd-tab tkd-mode', function () { mode = mode === 'auto' ? 'night' : mode === 'night' ? 'day' : 'auto'; try { if (typeof SetStoredData === 'function') SetStoredData('N700S_EFB_MODE', mode); } catch (e) { /* not kept */ } theme(true); upd(); panel(true); });
+    var bT = btn(tabs, 'tkd-tab', function () { view = 'trains'; setStation(-1); panel(true); }), bS = btn(tabs, 'tkd-tab', function () { view = 'stations'; setStation(-1); panel(true); }), bE = btn(tabs, 'tkd-tab', function () { view = 'settings'; setStation(-1); panel(true); upd(); });
+    function store(k, v) { try { if (typeof SetStoredData === 'function') SetStoredData(k, v); } catch (e) { /* not kept */ } }
+    function setLang(l) { lang = l; T = TX[l]; store('N700S_EFB_LANG', l); font(); upd(); panel(true); }
+    function setMode(m) { mode = m; store('N700S_EFB_MODE', m); theme(true); upd(); panel(true); }
+    // Chinese and Japanese write some characters differently, so each asks its own font first; both fonts hold only the characters of sprachen.json
+    function font() { FONT = lang === 'zh' ? 'Arial, TkdSC, TkdJP, sans-serif' : 'Arial, TkdJP, TkdSC, sans-serif'; root.style.fontFamily = FONT; }
     // day or night colours; "auto" follows the sun in the simulator
     function theme(force) {
       var n = dark; if (mode === 'auto') { try { var v = SimVar.GetSimVarValue('E:TIME OF DAY', 'Enum'); if (typeof v === 'number' && v >= 0 && v <= 3) n = v >= 2; } catch (e) { n = false; } } else n = mode === 'night';
@@ -70,8 +73,10 @@
     function sc() { return 256 * Math.pow(2, z); }
     function px(a, o) { return [(mx(o) - cx) * sc() + W / 2, (my(a) - cy) * sc() + H / 2]; }
     function key(t) { return t[0] + ':' + t[2]; }
-    function name(i) { return i < 0 ? '' : (lang === 'de' && R.s[i][0] === 'Tokyo') ? 'Tokio' : R.s[i][0]; }
-    function wait(s) { if (s < 30) return T.now; var m = Math.round(s / 60); if (m < 1) m = 1; return T.in + (m < 60 ? m + T.min : Math.floor(m / 60) + T.h + two(m % 60) + T.min); }
+    function name(i) { if (i < 0) return ''; var n = R.s[i][0], S = T.st; return S ? (Array.isArray(S) ? S[i] : S[n]) || n : n; }
+    function kind(k) { return T.type ? T.type[k === DY ? 3 : k === 4 ? 2 : k ? 1 : 0] : TYPE[k]; }
+    function trip(t, to) { return fill(T.to, kind(t), name(to)); }
+    function wait(s) { if (s < 30) return T.now; var m = Math.max(1, Math.round(s / 60)); return fill(T.in, m < 60 ? fill(T.min, m) : fill(T.h, Math.floor(m / 60), two(m % 60))); }
     function clock(s) { var t = 0; try { t = SimVar.GetSimVarValue('E:LOCAL TIME', 'seconds'); } catch (e) { return ''; } if (typeof t !== 'number' || !isFinite(t)) return ''; var m = Math.floor((((t + s) % 86400) + 86400) % 86400 / 60); return two(Math.floor(m / 60)) + ':' + two(m % 60); }
     function train() { if (!sel || !latest) return null; for (var i = 0; i < latest.t.length; i++) if (key(latest.t[i]) === sel) return latest.t[i]; return null; }
     function sorted() { var c = latest.cam, L = latest.t.slice(); L.sort(function (a, b) { return km(c, [a[3], a[4]]) - km(c, [b[3], b[4]]); }); return L; }
@@ -90,7 +95,7 @@
     var more = false, tilesNew = false;
     function sweep() { if (count <= 200) return; Object.keys(tiles).filter(function (k) { return tiles[k].used < stamp && (tiles[k].ok || tiles[k].bad); }).sort(function (a, b) { return tiles[a].used - tiles[b].used; }).slice(0, count - 150).forEach(function (k) { delete tiles[k]; count--; }); }
     function dot(x, y, r, f, s, w) { g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fillStyle = f; g.fill(); if (w) { g.lineWidth = w; g.strokeStyle = s; g.stroke(); } }
-    function label(t, x, y, u) { g.font = 'bold ' + Math.round(u * 1.05) + 'px Arial, sans-serif'; g.lineJoin = 'round'; g.lineWidth = u * 0.32; g.strokeStyle = C.halo; g.strokeText(t, x, y); g.fillStyle = C.ink; g.fillText(t, x, y); }
+    function label(t, x, y, u) { g.font = 'bold ' + Math.round(u * 1.05) + 'px ' + FONT; g.lineJoin = 'round'; g.lineWidth = u * 0.32; g.strokeStyle = C.halo; g.strokeText(t, x, y); g.fillStyle = C.ink; g.fillText(t, x, y); }
     var U = 14;
     // lower canvas: map, line, stations, names. Only drawn again when the view or a tile changes
     function paint() {
@@ -117,11 +122,11 @@
       var i, t, q;
       q = px(latest.cam[0], latest.cam[1]); var r = latest.r / 40075016.7 / Math.cos(latest.cam[0] * Math.PI / 180) * sc(); if (r < 6 * (W + H)) { g.beginPath(); g.arc(q[0], q[1], r, 0, 6.2832); g.fillStyle = C.area; g.fill(); g.lineWidth = u * 0.12; g.strokeStyle = C.grn; g.stroke(); } dot(q[0], q[1], u * 0.5, C.grn, C.halo, u * 0.18);
       var order = latest.t.slice().sort(function (a, b) { return (a[1] === DY) - (b[1] === DY); });      // Doctor Yellow lies on top, larger, yellow and with its name
-      for (i = 0; i < order.length; i++) { t = order[i]; q = px(t[3], t[4]); if (q[0] < -30 || q[1] < -30 || q[0] > W + 30 || q[1] > H + 30) continue; var dy = t[1] === DY, o2 = key(t) === sel, rr = u * (o2 ? 0.75 : 0.5) * (dy ? 1.35 : 1); g.save(); g.translate(q[0], q[1]); g.rotate(t[5] * Math.PI / 180); g.beginPath(); g.moveTo(0, -rr * 2); g.lineTo(rr * 0.75, -rr * 0.6); g.lineTo(-rr * 0.75, -rr * 0.6); g.fillStyle = dy ? C.tcol[DY] : C.col[t[0]]; if (dy) { g.lineWidth = u * 0.4; g.lineJoin = 'round'; g.strokeStyle = '#1b4fa0'; g.stroke(); } g.fill(); g.restore(); dot(q[0], q[1], rr, dy ? C.tcol[DY] : C.col[t[0]], dy ? '#1b4fa0' : t[7] ? C.ink : C.halo, u * (dy || t[7] ? 0.24 : 0.14)); if (dy) { ring.style.left = q[0].toFixed(1) + 'px'; ring.style.top = q[1].toFixed(1) + 'px'; ring.style.display = 'block'; } if (dy) label(TYPE[DY], Math.max(4, Math.min(W - u * 8, q[0] + rr * 2.2)), q[1] + u * 1.9, u * 1.1); }
+      for (i = 0; i < order.length; i++) { t = order[i]; q = px(t[3], t[4]); if (q[0] < -30 || q[1] < -30 || q[0] > W + 30 || q[1] > H + 30) continue; var dy = t[1] === DY, o2 = key(t) === sel, rr = u * (o2 ? 0.75 : 0.5) * (dy ? 1.35 : 1); g.save(); g.translate(q[0], q[1]); g.rotate(t[5] * Math.PI / 180); g.beginPath(); g.moveTo(0, -rr * 2); g.lineTo(rr * 0.75, -rr * 0.6); g.lineTo(-rr * 0.75, -rr * 0.6); g.fillStyle = dy ? C.tcol[DY] : C.col[t[0]]; if (dy) { g.lineWidth = u * 0.4; g.lineJoin = 'round'; g.strokeStyle = '#1b4fa0'; g.stroke(); } g.fill(); g.restore(); dot(q[0], q[1], rr, dy ? C.tcol[DY] : C.col[t[0]], dy ? '#1b4fa0' : t[7] ? C.ink : C.halo, u * (dy || t[7] ? 0.24 : 0.14)); if (dy) { ring.style.left = q[0].toFixed(1) + 'px'; ring.style.top = q[1].toFixed(1) + 'px'; ring.style.display = 'block'; } if (dy) label(kind(DY), Math.max(4, Math.min(W - u * 8, q[0] + rr * 2.2)), q[1] + u * 1.9, u * 1.1); }
     }
     function names(u) {
       var used = [], rank = [0, 34, 16, 12, 27, 21, 33, 15, 2, 19, 23, 30, 7, 9, 17, 3, 14, 10, 5, 4, 1, 6, 18, 8, 11, 13, 20, 29, 22, 28, 24, 32, 31, 25, 26]; if (station >= 0) rank.unshift(station);
-      rank.forEach(function (i) { var q = px(R.s[i][1], R.s[i][2]), w = R.s[i][0].length * u * 0.62, b = [q[0] + u * 0.8, q[1] - u * 1.9, w, u * 1.3]; if (q[0] < 0 || q[1] < 0 || q[0] > W || q[1] > H) return; if (b[0] + w > W) b[0] = q[0] - u * 0.8 - w; for (var k = 0; k < used.length; k++) { var c = used[k]; if (b[0] < c[0] + c[2] && c[0] < b[0] + b[2] && b[1] < c[1] + c[3] && c[1] < b[1] + b[3]) return; } used.push(b); label(name(i), b[0], q[1] - u * 0.8, u); });
+      rank.forEach(function (i) { var q = px(R.s[i][1], R.s[i][2]), w = name(i).length * u * (Array.isArray(T.st) ? 1.08 : 0.62), b = [q[0] + u * 0.8, q[1] - u * 1.9, w, u * 1.3]; if (q[0] < 0 || q[1] < 0 || q[0] > W || q[1] > H) return; if (b[0] + w > W) b[0] = q[0] - u * 0.8 - w; for (var k = 0; k < used.length; k++) { var c = used[k]; if (b[0] < c[0] + c[2] && c[0] < b[0] + b[2] && b[1] < c[1] + c[3] && c[1] < b[1] + b[3]) return; } used.push(b); label(name(i), b[0], q[1] - u * 0.8, u); });
     }
     var base = [0, 0];
     // the panel is described as a list; existing elements stay and only get the texts that changed
@@ -142,26 +147,31 @@
       while (rows.length > spec.length) body.removeChild(rows.pop().e); if (top !== null) body.scrollTop = top;
     }
     function row(p, color, big, small, right, rs, f) { spec.push({ k: 'row', t: [big, small, right, rs || ''], c: color, f: f || null }); }
-    function where(t) { return t[9] >= 0 ? T.at + name(t[9]) : t[6] + ' km/h' + (t[10] >= 0 ? ', ' + name(t[10]) + ' ' + wait(t[11]) : '') + (t[8] ? ', ' + T.tun : ''); }
-    function trainRow(t) { var d = km(latest.cam, [t[3], t[4]]); row(body, t[1] === DY ? C.tcol[DY] : C.col[t[0]], TYPE[t[1]] + ' ' + T.to + name(t[12]), where(t), (d < 10 ? d.toFixed(1) : Math.round(d)) + ' km', t[7] ? T.shown : '', function () { pickTrain(t, true); }); }
+    function where(t) { return t[9] >= 0 ? fill(T.at, name(t[9])) : t[6] + ' km/h' + (t[10] >= 0 ? ', ' + name(t[10]) + ' ' + wait(t[11]) : '') + (t[8] ? ', ' + T.tun : ''); }
+    function choice(big, on, f) { row(body, on ? C.grn : 'transparent', big, '', '', on ? T.sel : '', f); }
+    function trainRow(t) { var d = km(latest.cam, [t[3], t[4]]); row(body, t[1] === DY ? C.tcol[DY] : C.col[t[0]], trip(t[1], t[12]), where(t), (d < 10 ? d.toFixed(1) : Math.round(d)) + ' km', t[7] ? T.shown : '', function () { pickTrain(t, true); }); }
     function panel(force) {
-      var s = view + station + sel + lang + dark; banner(); spec = []; build(); show(force && s !== sig ? 0 : null); sig = s;
+      var s = view + station + sel; banner(); spec = []; build(); show(force && s !== sig ? 0 : null); sig = s;
     }
     function build() {
+      if (view === 'settings') {
+        text('tkd-h2', T.langs); Object.keys(TX).forEach(function (l) { choice(TX[l].name, l === lang, function () { setLang(l); }); });
+        text('tkd-h2', T.dark); ['auto', 'night', 'day'].forEach(function (m) { choice(T[m], m === mode, function () { setMode(m); }); }); return;
+      }
       if (view === 'stations') { R.s.forEach(function (s, i) { row(body, C.ink, name(i), T.board, latest ? Math.round(km(latest.cam, [s[1], s[2]])) + ' km' : '', '', function () { pickStation(i, true); }); }); return; }
       if (view === 'station') {
         text('tkd-h1', name(station)); text('tkd-sub', T.board + (clock(0) ? ' \u00b7 ' + T.local + ' ' + clock(0) : '')); if (!latest || latest.s !== station) return;
         [0, 1].forEach(function (d) { var L = latest.b.filter(function (x) { return x[0] === d && !x[5] && !x[6]; }), E = latest.b.filter(function (x) { return x[0] === d && !x[5] && x[6]; }), P = latest.b.filter(function (x) { return x[0] === d && x[5] && x[1] !== DY; }), Y = latest.b.filter(function (x) { return x[0] === d && x[5] && x[1] === DY; }); if (!L.length && !E.length) return; text('tkd-h2', d ? T.toT : T.toO, C.col[d]);
-          L.concat(E).slice(0, 5).forEach(function (x) { var at = x[3] <= 0; row(body, C.tcol[x[1]], TYPE[x[1]] + ' ' + T.to + name(x[2]), x[6] ? T.term : at ? T.stand : T.arr + ' ' + clock(x[3]), x[6] ? wait(x[3]) : at ? T.dep + ' ' + wait(x[4]) : wait(x[3]), x[6] ? '' : T.dep + ' ' + clock(x[4])); });
-          if (P.length) text('tkd-pass', TYPE[P[0][1]] + ' ' + T.pass + ', ' + wait(Math.max(0, P[0][3]))); if (Y.length) row(body, C.tcol[DY], TYPE[DY] + ' ' + T.to + name(Y[0][2]), T.pass, wait(Math.max(0, Y[0][3])), clock(Y[0][3])); });
+          L.concat(E).slice(0, 5).forEach(function (x) { var at = x[3] <= 0; row(body, C.tcol[x[1]], trip(x[1], x[2]), x[6] ? T.term : at ? T.stand : T.arr + ' ' + clock(x[3]), x[6] ? wait(x[3]) : at ? T.dep + ' ' + wait(x[4]) : wait(x[3]), x[6] ? '' : T.dep + ' ' + clock(x[4])); });
+          if (P.length) text('tkd-pass', kind(P[0][1]) + ' ' + T.pass + ', ' + wait(Math.max(0, P[0][3]))); if (Y.length) row(body, C.tcol[DY], trip(DY, Y[0][2]), T.pass, wait(Math.max(0, Y[0][3])), clock(Y[0][3])); });
         return;
       }
       if (!latest) { text('tkd-empty', T.pick); return; }
-      if (view === 'train') { var t = train(); if (t) { text('tkd-h1', TYPE[t[1]] + ' ' + T.to + name(t[12]), t[1] === DY ? '' : C.col[t[0]]); text('tkd-sub', where(t) + (t[7] ? ' \u00b7 ' + T.shown : '')); if (t[1] === DY) { text('tkd-pic', ''); text('tkd-luck', T.dyLuck); text('tkd-num', seenN ? T.dyNum + seenN : T.dyNone); } } else { sel = null; follow = false; view = 'trains'; upd(); } }
+      if (view === 'train') { var t = train(); if (t) { text('tkd-h1', trip(t[1], t[12]), t[1] === DY ? '' : C.col[t[0]]); text('tkd-sub', where(t) + (t[7] ? ' \u00b7 ' + T.shown : '')); if (t[1] === DY) { text('tkd-pic', ''); text('tkd-luck', T.dyLuck); text('tkd-num', seenN ? fill(T.dyNum, seenN) : T.dyNone); } } else { sel = null; follow = false; view = 'trains'; upd(); } }
       if (view === 'trains') { var Q = sorted().filter(function (t) { return t[1] === DY; }); if (Q.length) { text('tkd-h2', T.dyRun); Q.forEach(trainRow); } }
       text('tkd-h2', T.near); sorted().filter(function (t) { return t[1] !== DY || view !== 'trains'; }).slice(0, 14).forEach(trainRow);
     }
-    function upd() { ttl.textContent = T.app; bF.textContent = T.fol; bC.textContent = T.cam; bA.textContent = T.all; bT.textContent = T.trains; bS.textContent = T.stations; bL.textContent = T.lang; bN.textContent = T[mode]; att.textContent = T.attr.replace(' \u00b7', (dark ? T.edit : '') + ' \u00b7'); live = true; bF.classList.toggle('on', follow); bT.classList.toggle('on', view === 'trains' || view === 'train'); bS.classList.toggle('on', view === 'stations' || view === 'station'); }
+    function upd() { ttl.textContent = T.app; bF.textContent = T.fol; bC.textContent = T.cam; bA.textContent = T.all; bT.textContent = T.trains; bS.textContent = T.stations; bE.textContent = T.set; bE.classList.toggle('on', view === 'settings'); att.textContent = T.attr.replace(' \u00b7', (dark ? T.edit : '') + ' \u00b7'); live = true; bF.classList.toggle('on', follow); bT.classList.toggle('on', view === 'trains' || view === 'train'); bS.classList.toggle('on', view === 'stations' || view === 'station'); }
     function size() { var w = root.clientWidth, h = root.clientHeight; if (!w || !h) return; root.classList.toggle('tkd-wide', w > h * 1.1); root.style.fontSize = Math.max(11, Math.min(w, h) / (w > h * 1.1 ? 52 : 46)).toFixed(1) + 'px'; var a = map.clientWidth, b = map.clientHeight; if (a !== W || b !== H) { W = a; H = b; cb.width = cv.width = a; cb.height = cv.height = b; U = Math.max(11, Math.min(w, h) / 48); dirty = true; if (!fitted) { fitted = true; fit(); } } }
     function pos(e) { var r = map.getBoundingClientRect(); return [(e.clientX - r.left) * (r.width ? W / r.width : 1), (e.clientY - r.top) * (r.height ? H / r.height : 1)]; }
     function tap(p) { var b = null, m = U * 1.7, i, q, d; if (latest) for (i = 0; i < latest.t.length; i++) { q = px(latest.t[i][3], latest.t[i][4]); d = Math.sqrt(Math.pow(q[0] - p[0], 2) + Math.pow(q[1] - p[1], 2)); if (d < m) { m = d; b = latest.t[i]; } } var c = -1, mc = U * 2; for (i = 0; i < R.s.length; i++) { q = px(R.s[i][1], R.s[i][2]); d = Math.sqrt(Math.pow(q[0] - p[0], 2) + Math.pow(q[1] - p[1], 2)); if (d < mc) { mc = d; c = i; } } if (c >= 0 && (!b || mc <= m + U * 0.6)) pickStation(c, false); else if (b) pickTrain(b, false); upd(); }
@@ -182,7 +192,7 @@
       if (live && !late) { live = false; paintLive(); }
     }; var shifted = false, late = false;
     this.close = function () { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); station = -1; };
-    theme(true); upd(); panel(true); self.pickStation = pickStation; self.pickTrain = pickTrain;
+    font(); theme(true); upd(); panel(true); self.pickStation = pickStation; self.pickTrain = pickTrain;
   }
   if (typeof window !== 'undefined') window.__tkdKarte = undefined;
   if (typeof window === 'undefined' || !window.EFB_API || typeof msfssdk === 'undefined') return;
