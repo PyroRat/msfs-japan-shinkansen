@@ -23,6 +23,9 @@ t,left=nrm(p); p=p+left*HALF; s=arc(p); q=np.arange(0,s[-1],STEP); fl=fl[np.clip
 if J:                                                                                              # start on the last nodes of the older section and swing onto the mapped track
     o=loc(J['g'][-OV:]); k=int(np.argmin(np.hypot(*(p-o[-1]).T))); p,fl=p[k:],fl[k:]; u=(p[1]-p[0])/np.hypot(*(p[1]-p[0])); x=(p[0]-o[-1])@u; r=arc(p)+x; d=o[-1]-(p[0]-u*x); w=np.clip(r/400,0,1); w=w*w*(3-2*w); print('seam: side step',np.hypot(*d).round(2),'m')
     p=np.vstack([o,(p+d*(1-w)[:,None])[r>5]]); fl=np.r_[np.full(OV,2),fl[r>5]]; s=arc(p); q=np.arange(0,s[-1],STEP); fl=fl[np.clip(np.searchsorted(s,q),0,len(fl)-1)]; p=np.c_[np.interp(q,s,p[:,0]),np.interp(q,s,p[:,1])]
+    m=60; i0=OV; T0=p[i0:i0+m].copy(); D=np.zeros((m+3,i0+m+3)); r_=np.arange(m+3)                    # no kink at the seam: the first 600 m are the smoothest curve that leaves in the direction of the older section and ends on the mapped track
+    for c,k in((-1,0),(3,1),(-3,2),(1,3)): D[r_,i0-3+r_+k]=c
+    lam=1e-5*(np.arange(m)/m)**2; X=np.linalg.solve(D[:,i0:i0+m].T@D[:,i0:i0+m]+np.diag(lam+1e-9),(lam+1e-9)[:,None]*T0-D[:,i0:i0+m].T@(D[:,:i0]@p[:i0]+D[:,i0+m:]@p[i0+m:i0+m+3])); print('seam: moved by up to',np.hypot(*(X-T0).T).max().round(2),'m'); p[i0:i0+m]=X
     e=np.flatnonzero(geo(p)[:,0]<sec.C['b'][1]); k=e[0] if len(e) else len(q); q,p,fl=q[:k],p[:k],fl[:k]
     t,left=nrm(p)                                                                                  # the mapped main track is not in the middle between the platforms: move the centre line there, metres to the left
     for c,o in((32190,1.),(54438,4.5),(160425,14.5)): w=np.clip((abs(q-c)-230)/600,0,1) if c<160000 else np.clip((c-230-q)/600,0,1); p=p+left*(o*(1-w*w*(3-2*w)))[:,None]

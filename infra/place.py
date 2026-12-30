@@ -7,9 +7,11 @@ at=lambda s:np.array([np.interp(s,q,p[:,0]),np.interp(s,q,p[:,1])]); H=lambda s:
 SEAM=2.5; obj=[]; spans=[]                                                                    # model,x,y,z,heading ; (s0,s1,kind)
 def put(n,xy,h,d): obj.append((n,float(xy[0]),float(xy[1]),float(h),float(np.degrees(np.arctan2(d[0],d[1]))%360)))
 U=pickle.load(open(sec.f('urban.pkl'),'rb')); city=lambda s:bool(U['city'][int(np.clip(s//100,0,len(U['s'])-1))])
-def chord(n,s0,s1,rev=False,h=None):
+def chord(n,s0,s1,rev=False,h=None,tuck=0):
     if n.startswith('TKD_Embankment_') and city((s0+s1)/2): n=n.replace('Embankment','EmbankmentC')
     a,b=at(s0),at(s1); m=at((s0+s1)/2); c=(a+b)/2; put(n,(c+m)/2 if s1-s0<=60 else c,(H(s0)+H(s1))/2 if h is None else h,(a-b) if rev else (b-a))
+    if tuck:                                                                           # last piece of a run, partly inside its neighbour: a little smaller and lower, else the equal faces flicker
+        o=obj[-1]; u=(b-a)/np.linalg.norm(b-a)*.19; obj[-1]=(o[0],o[1]+u[0],o[2]+u[1],o[3]-.015,o[4],.985)
 def runs(m): e=np.flatnonzero(np.diff(np.r_[0,m.astype(int),0])); return [(q[a],q[min(b,len(q)-1)]) for a,b in zip(e[::2],e[1::2])]
 intun=lambda s:bool(tun[int(np.clip(round(s/10),0,len(q)-1))])
 # --- stations
@@ -20,7 +22,6 @@ for st in L['stn']:
         chord(f'TKD_Station_{k}',a+25*i,a+25*i+25)
         if i%2==(n//2)%2: chord(f"TKD_Sign_{st['name'].replace('-','')}",a+25*i,a+25*i+25)
     lo,hi=a,a+n*25; lo0,hi0=lo,hi
-    if sec.NAME!='tokaido': chord(f"TKD_Building_{st['name'].replace('-','')}",c-12.5,c+12.5)                # station building, see buildings.py
     for sg in(1,-1):
         for j in range(0 if k=='Side' else 3):
             s0=(hi0 if sg>0 else lo0)+sg*50*j; s1=s0+sg*50; u,v=min(s0,s1),max(s0,s1)
@@ -35,8 +36,9 @@ for k,t in enumerate(L['tr']):                                                  
         e=st['c'] if k==0 else END-st['c']; s0=round(float(np.interp(e+187.5,t['c'],t['s']))/10)*10.; side=0 if st['near'] else 4.6                      # 4.6 m: side track, left of the main track
         for i in range(16):
             x=s0-25*i; d=A(x+8.75)-A(x-8.75); put('TKD_Gate_Fixed_'+('Head' if i==0 else 'Tail' if i==15 else 'Mid'),(A(x+8.75)+A(x-8.75))/2+lft(d)*side,np.interp(x,s,t['z']),d)
-        if st['mod']==17:
-            for x in(s0+18.75,s0-393.75): d=A(x+5)-A(x-5); put('TKD_Gate_End',A(x)+lft(d)*side,np.interp(x,s,t['z']),d)
+        for sg in(1,-1):                                                                # the rest up to the end of the platform, never beyond it
+            m0=s0-187.5; d=A(m0+sg*195.5+5)-A(m0+sg*195.5-5); d/=np.linalg.norm(d); hs=st['mod']*12.5; w=A(m0+sg*195.5); c1=at(st['c']+hs*sg*(1 if k==0 else -1)); left=int(np.floor((c1-w)@d*sg+.02)); y=195.5
+            while left>0: g=left if left<=12 else 10; x=m0+sg*(y+g/2); d=A(x+5)-A(x-5); put(f'TKD_Gate_End_{g:02d}',A(x)+lft(d)*side,np.interp(x,s,t['z']),d); y+=g; left-=g
 # --- tunnels
 T=[]
 for a,b in runs(tun):
@@ -79,27 +81,28 @@ for a,b in gaps:
     v=np.array(v)
     for i0 in range(len(v)):                                                            # no isolated 25 m pieces
         if 0<i0<len(v)-1 and v[i0-1]==v[i0+1]!=v[i0]: v[i0]=v[i0-1]
+    deep=np.array([(z-zg)[int(x/10):int(x/10)+3].max()>9 for x in s])&~v.astype(bool); v=v|(np.convolve(deep,np.ones(5),'same')[:len(v)]>0 if len(v)>=5 else deep)                   # a bank across a valley would show a bare wall of more than 5 m: bridge it
     e=np.flatnonzero(np.diff(np.r_[0,(~v.astype(bool)).astype(int),0]))
     for i0,i1 in zip(e[::2],e[1::2]):                                                   # banks shorter than 200 m between viaducts look like loose wedges
         if (i1-i0)*25<200 and (i0>0 or i1<len(v)): v[i0:i1]=True
     opn=lambda x:any(abs(x-t)<16 for t in ends)                                          # next to a tunnel the bank runs into the earth cover
     i=0
     while i<n:
-        x=s[i]; k='Viaduct' if v[i] else 'Embankment'; ln=25
+        x=s[i]; tk=i>0 and i==n-1 and s[i]-s[i-1]<24.7; k='Viaduct' if v[i] else 'Embankment'; ln=25
         if not v[i] and x+25<=END and ((i+1<n and v[i+1]) or (i+1==n and not opn(b)) or (i>0 and v[i-1]) or (i==0 and not opn(a))):
-            fw=(i+1<n and v[i+1]) or (i+1==n and not opn(b)); g=(H(x+25)-H(max(x,0)))/25*1000*(1 if fw else -1); gq=int(np.clip(round(g/3)*3,-18,18)); chord(f'TKD_Embankment_End_{"N" if gq<0 else "P"}{abs(gq):02d}',max(x,0),x+25,rev=not fw); spans.append((x,x+25,k)); ne+=25; i+=1; continue
+            fw=(i+1<n and v[i+1]) or (i+1==n and not opn(b)); g=(H(x+25)-H(max(x,0)))/25*1000*(1 if fw else -1); gq=int(np.clip(round(g/3)*3,-18,18)); chord(f'TKD_Embankment_End_{"N" if gq<0 else "P"}{abs(gq):02d}',max(x,0),x+25,rev=not fw,tuck=tk); spans.append((x,x+25,k)); ne+=25; i+=1; continue
         nxe=i+1<n and not v[i+1] and ((i+2<n and v[i+2]) or (i+2>=n and not opn(b)))
         if i+1<n and v[i+1]==v[i] and not(nxe and not v[i]) and s[i+1]-x==25:
             m=at(x+25); c=(at(x)+at(x+50))/2
             if np.hypot(*(m-c))<.11: ln=50
-        x1=min(x+ln,END); g=(H(x1)-H(max(x,0)))/ln*1000; gq=int(min(18,round(abs(g)/3)*3)); chord(f'TKD_{k}_{ln}_G{gq:02d}',max(x,0),x1,rev=g<0); spans.append((x,x1,k)); nv+=k=='Viaduct' and ln; ne+=k!='Viaduct' and ln; i+=ln//25
+        x1=min(x+ln,END); g=(H(x1)-H(max(x,0)))/ln*1000; gq=int(min(18,round(abs(g)/3)*3)); chord(f'TKD_{k}_{ln}_G{gq:02d}',max(x,0),x1,rev=g<0,tuck=tk); spans.append((x,x1,k)); nv+=k=='Viaduct' and ln; ne+=k!='Viaduct' and ln; i+=ln//25
 pickle.dump(dict(obj=obj,spans=spans,tunnels=fused),open(sec.f('place.pkl'),'wb'))
 print('objects',len(obj),'viaduct km',nv/1e3,'embankment km',ne/1e3,'tunnels',len(fused),'km',sum(b-a for a,b in fused)/1e3)
 # --- XML
 import imodels_ids as ids
 geo=lambda x,y:(y/M+sec.LA,x/C0/M+sec.LO); NS=uuid.NAMESPACE_URL
 def so(k,o):
-    la,lo=geo(o[1],o[2]); return f'    <SceneryObject instanceId="{{{uuid.uuid5(NS,sec.uid("obj/"+str(k)))}}}" lat="{la:.9f}" lon="{lo:.9f}" alt="{o[3]:.3f}" pitch="0" bank="0" heading="{o[4]:.4f}" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">\n        <LibraryObject name="{ids.gid(o[0])}" scale="1.0"/>\n    </SceneryObject>\n'
+    la,lo=geo(o[1],o[2]); return f'    <SceneryObject instanceId="{{{uuid.uuid5(NS,sec.uid("obj/"+str(k)))}}}" lat="{la:.9f}" lon="{lo:.9f}" alt="{o[3]:.3f}" pitch="0" bank="0" heading="{o[4]:.4f}" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">\n        <LibraryObject name="{ids.gid(o[0])}" scale="{o[5] if len(o)>5 else 1.0}"/>\n    </SceneryObject>\n'
 At=lambda n,g,t,v:f'        <Attribute name="{n}" guid="{{{g}}}" type="{t}" value="{v}"/>\n'
 EX=''.join(At(n,g,'UINT8',1) for n,g in(('ExcludeDetectedBuildings','5C1A2387-1F07-47DF-A569-962CF6258E55'),('ExcludeOSMBuildings','F3C2635D-9F2F-458F-8663-90B3837BED09'),('ExcludeMSBuildings','F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5'),('ExcludeTIN','18B58CBF-AE02-4A19-8AA9-3809E8E73400')))+At('FlattenMode','065E9D4D-6984-4D2A-91FD-3C33C4F53B22','UINT8',0)+At('VegetationScale','6A043F59-E6F2-4117-A2E4-D510E7317C29','UINT32',0)+At('VegetationDensity','41EFF715-C392-4B31-A457-50A504353A90','UINT32',0)
 W={'station':19.9,'throat':19.8,'portal':16.,'Viaduct':9.,'Embankment':13.}
@@ -113,11 +116,13 @@ def taper(a,b):                                                                 
     st=[s for s in spans if s[2]=='station']; right=any(abs(s[1]-a)<2 for s in st); f=lambda x:(lambda t:t*t*(3-2*t))(float(np.clip(((x-a) if right else (b-x))/150,0,1)))
     return lambda x:max(9.,4.5+13.6*(1-f(x))+1.8)
 polys=[poly(a-1,b+1,taper(a,b) if k=='throat' else W[k]) for a,b,k in merged]
-if sec.NAME!='tokaido':                                                               # room for the station buildings
-    import buildings as bu
-    for st in L['stn']:
-        c=at(st['c']); t=at(st['c']+12.5)-at(st['c']-12.5); t/=np.linalg.norm(t); l=np.array([-t[1],t[0]])
-        for x0,x1,y0,y1 in bu.FOOT[st['name']]: polys.append(np.array([c+t*x+l*y for x,y in((x0,y1),(x1,y1),(x1,y0),(x0,y0))]))
+hill=0; kobe=[st for st in L['stn'] if st.get('kind')=='Side']                          # the real station is wider than ours and photogrammetry: its walls would remain as warped rests beside the platforms
+for st in kobe:
+    c=st['c']; ss=np.arange(c-202,c+223,12.); Q=np.array([at(x) for x in ss]); t=np.gradient(Q,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; wl=np.interp(ss,[c-90,c-40,c+190,c+205],[22.5,28.,28.,22.])[:,None]     # left: the forecourt, right: the hill with its trees
+    hit=lambda P:min(np.hypot(*(P-at(c)).T))<260; polys=[P for (a,b,k),P in zip(merged,polys) if not(k=='station' and a<c<b)]+[np.vstack([Q+l*wl,(Q-l*24.)[::-1]])]
+    for a,b in fused:
+        for w,sg in((a,1),(b,-1)):
+            if abs(w-c)<300: hill=14; u,v=sorted((w-1*sg,w+hill*sg)); polys.append(poly(u,v,13.))     # behind the black wall
 pickle.dump(polys,open(sec.f('polys.pkl'),'wb'))
 # --- cuttings: the terrain mesh of the simulator is too coarse for them, so it is lowered to just below the track. FlattenMode 1 = on (the SDK documentation has it the wrong way round), altitude in m MSL
 src=open('line.py',encoding='utf-8').read(); nt=dict(); exec("import os,io,urllib.request,urllib.error,concurrent.futures as cf,numpy as np\nfrom PIL import Image\nSRC='gsi'\n"+src[src.index('# ---- terrain'):src.index('z0=ground(g)')],nt)
@@ -127,14 +132,15 @@ kind=np.full(len(cs),'',object)
 for a,b,k in spans: kind[(cs>=a)&(cs<b)]=k
 flats=[]
 def flat(s0,s1,w): flats.append((poly(s0,s1,w),min(H(s0),H(s1),H((s0+s1)/2))-.8))
-for a,b in fused: flat(a-22-12,a-3,8.6); flat(b+3,b+22+12,8.6)                             # portal: from the approach walls to the black wall in the tunnel
-need=over&np.isin(kind,['Embankment','station','throat']); need=need|(np.r_[False,need[:-1]]|np.r_[need[1:],False])&(kind=='Embankment'); i=0
+deep=lambda w:12 if any(abs(w-st['c'])<300 for st in kobe) else -3                       # Shin-Kobe: the ground behind the wall is steep and would reach into the bore, the earth cover hides the pit
+for a,b in fused: flat(a-22-12,a+deep(a),8.6); flat(b-deep(b),b+22+12,8.6)                             # portal: from the approach walls to the black wall in the tunnel
+need=over&np.isin(kind,['Embankment','Viaduct','station','throat']); need=need|(np.r_[False,need[:-1]]|np.r_[need[1:],False])&(kind=='Embankment'); i=0
 while i<len(cs):
     if not need[i]: i+=1; continue
     j=i
     while j+1<len(cs) and need[j+1] and kind[j+1]==kind[i] and j-i<29 and np.ptp(ch[i:j+2])<.45: j+=1
-    flat(cs[i]-5.5,cs[j]+5.5,{'Embankment':7.5,'station':18.,'throat':7.5}[kind[i]]); i=j+1
-print('flattened',len(flats),'pieces,',round(need.sum()/100,1),'km', {k:int((need&(kind==k)).sum()*10) for k in('Embankment','station','throat')}); pickle.dump(flats,open(sec.f('flats.pkl'),'wb'))
+    flat(cs[i]-5.5,cs[j]+5.5,{'Embankment':7.5,'Viaduct':7.5,'station':18.,'throat':7.5}[kind[i]]); i=j+1
+print('flattened',len(flats),'pieces,',round(need.sum()/100,1),'km', {k:int((need&(kind==k)).sum()*10) for k in('Embankment','Viaduct','station','throat')}); pickle.dump(flats,open(sec.f('flats.pkl'),'wb'))
 NF=sec.C['files']; X0,X1=min(o[1] for o in obj),max(o[1] for o in obj)+1; f=[[] for _ in range(NF)]; key=lambda x:NF-1-int((x-X0)/(X1-X0)*NF)
 for k,o in enumerate(obj): f[key(o[1])].append(so(k,o))
 for k,P in enumerate(polys): f[key(P[:,0].mean())].append(f'    <Polygon altitude="0">\n'+At('UniqueGUID','359C73E8-06BE-4FB2-ABCB-EC942F7761D0','GUID','{'+str(uuid.uuid5(NS,sec.uid('poly/'+str(k))))+'}')+EX+''.join('        <Vertex lat="%.9f" lon="%.9f"/>\n'%geo(*v) for v in P)+'    </Polygon>\n')

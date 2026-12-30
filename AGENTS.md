@@ -11,6 +11,7 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 - `infra/place.py` writes all scenery XML. Do not edit the XML by hand.
 - The line is made in sections (`infra/section.py`, environment variable `SECTION`). `line.py`, `urban.py`, `place.py` and `huegel.py` work on one section, `route3.py` joins them. Run `route3.py` after every change. The top speed is `vmax` in `section.py`.
 - The nodes of the Tokaido section must not move, the platform gates stand at them. A new section continues its 10 m grid.
+- The door positions of the train stand in three places: `train/src/layout.py`, `DOOR` in `infra/imodels.py` (platform gates) and the gate leaves in `train/pack.py`. Change them together.
 - `infra/ipaint_add.py` paints only the later tiles into the texture atlas. `ipaint.py` repaints everything, and other fonts then change the old signs.
 
 ## Scenery
@@ -20,12 +21,18 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 - In a polygon, `Attribute` elements must come before `Vertex`. Check XML files against `Tools/bin/bglcomp.xsd` before a build.
 - `ModelInfo` needs `version="1.1"`, otherwise ModelLib models are refused.
 
+- Far away, one pixel of a structure covers the whole texture atlas, lit signs included. Structures without lamps therefore have no emissive texture at all (`lit` in `infra/imodels.py`).
+- The atlas repeats. Nothing may shine at its lower edge, or it shows at the upper edge of track and concrete.
+- Real stations can be wider than ours. Where the simulator has photogrammetry, cut out the whole real building (`kobe` in `infra/place.py`), or warped rests remain beside the platforms.
+
 ## SimObjects
 
 - Our models were invisible when they came from the SDK project, and visible as a ready-made package in the Community folder. Cause unknown. Moving models therefore live in `community/`.
 - Keep one mesh primitive per glTF file. Files with several primitives came out scrambled.
 - New objects first fall to the ground. Set their position again about once a second.
 - `emissiveFactor` is in cd/m2. A value of 1 is black, we use values around 1200 for lamps.
+
+- Trains have one title per service: no ending for Nozomi, `_H` for Hikari, `_K` for Kodama. Module and `sim.cfg` must match.
 
 ## WASM module
 
@@ -45,10 +52,6 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 ## Sound (open problem)
 
 We tried WAV files through `soundai.xml` on GroundVehicle and StaticObject models, JetWhine, SimVar and animation triggers, and a Wwise sound bank. All of them stayed silent on spawned objects. The next step would be the Wwise profiler connected to the simulator.
-
-Until then `drive/engine.cpp`, built as a Windows program and started with `nur_ton=1`, plays the sound outside the simulator. Once a second the module writes its clock, the train interval and the stopping time into the client data area `N700S_CLOCK`; the program runs the same timetable from it. Tested only against `drive/mock.cpp` (`U_UHR` makes the mock send the clock), not in the simulator. The module therefore has four new imports: `SimConnect_MapClientDataNameToID`, `CreateClientData`, `AddToClientDataDefinition` and `SetClientData`. Compare them with modules that work before a release.
-
-All sounds in `klang/Klang` come from `klang/klang.py`. Do not replace them with recordings or with the melodies of a railway company.
 
 ## Rules for contributions
 

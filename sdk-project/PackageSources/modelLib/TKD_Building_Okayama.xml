@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ModelInfo version="1.1" guid="{4449ebab-791d-5087-bd65-e4012d847409}">
-    <LODS>
-        <LOD minSize="45" ModelFile="TKD_Building_Okayama_LOD00.gltf"/>
-        <LOD minSize="18" ModelFile="TKD_Building_Okayama_LOD01.gltf"/>
-        <LOD minSize="10.5" ModelFile="TKD_Building_Okayama_LOD02.gltf"/>
-        <LOD minSize="0.5" ModelFile="TKD_Building_Okayama_LOD03.gltf"/>
-    </LODS>
-</ModelInfo>

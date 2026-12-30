@@ -5,6 +5,7 @@
 .tkd-wide { flex-direction: row-reverse; }
 .tkd-wide .tkd-side { flex: 0 0 36%; border-top: 0; border-right: 0.15em solid #d9e0e5; }
 .tkd-wide .tkd-map { flex: 1 1 64%; }
+.tkd-lay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .tkd-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .tkd-ctl { position: absolute; right: 0.6em; top: 0.6em; display: flex; }
 .tkd-btn { margin-left: 0.45em; padding: 0.45em 0.8em; border: 0.08em solid #b9c4cc; border-radius: 0.4em; background: #ffffff; color: #17242e; white-space: nowrap; text-align: center; }
@@ -18,6 +19,7 @@
 .tkd-stat.bad { color: #b42318; }
 .tkd-tabs { flex: 0 0 auto; display: flex; padding: 0.4em 1em 0.6em 0.55em; border-bottom: 0.08em solid #d9e0e5; }
 .tkd-tab { flex: 1 1 0; }
+.tkd-mode { flex: 0 0 7em; padding-left: 0.3em; padding-right: 0.3em; }
 .tkd-lang { flex: 0 0 3em; padding-left: 0.3em; padding-right: 0.3em; }
 .tkd-body { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; }
 .tkd-h1 { padding: 0.6em 0.75em 0 0.75em; font-size: 1.35em; font-weight: bold; }
@@ -30,3 +32,14 @@
 .tkd-small { color: #5c6b76; font-size: 0.86em; }
 .tkd-pass { padding: 0.5em 1em 0.5em 2.5em; color: #5c6b76; font-size: 0.86em; }
 .tkd-empty { padding: 1em; color: #5c6b76; }
+.tkd-night, .tkd-night .tkd-side { background: #121b23; color: #e6edf2; }
+.tkd-night .tkd-side, .tkd-night.tkd-wide .tkd-side { border-color: #2a3945; }
+.tkd-night .tkd-map { background: #0e161d; }
+.tkd-night .tkd-btn { background: #1b2832; border-color: #3a4b58; color: #e6edf2; }
+.tkd-night .tkd-btn:hover, .tkd-night .tkd-tap:hover { background: #263641; }
+.tkd-night .tkd-btn.on { background: #cfdbe4; border-color: #cfdbe4; color: #121b23; }
+.tkd-night .tkd-att { background: rgba(14, 22, 29, 0.85); color: #94a5b2; }
+.tkd-night .tkd-stat, .tkd-night .tkd-sub, .tkd-night .tkd-small, .tkd-night .tkd-pass, .tkd-night .tkd-empty { color: #94a5b2; }
+.tkd-night .tkd-stat.bad { color: #ff8d80; }
+.tkd-night .tkd-tabs { border-color: #2a3945; }
+.tkd-night .tkd-row { border-color: #202d37; }
