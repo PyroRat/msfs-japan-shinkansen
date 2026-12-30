@@ -2,7 +2,8 @@
 import sys,os,re,json,uuid,numpy as np
 sys.path.insert(0,'../src'); OUT=sys.argv[1]
 import build as B, iatlas as at
-B.at=at; M=B.M; from line_names import NAMES
+B.at=at; M=B.M; from line_names import NAMES,SECOND
+from ipaint_b import atlas_b
 HALF=2.15; EDGE=1.80; PH=1.25; GR=[0,3,6,9,12,15,18]
 def rib(m,A,Bp,tile,hint,vr=(0,1),ur=(0,1)):
     """surface between two poly-lines; every segment gets the whole tile width"""
@@ -141,6 +142,20 @@ def portal(d):
 def shell(d):
     """50 m of earth cover where the ground does not hide the tunnel"""
     m=M(); xs=np.linspace(-25.1,25.1,{3:7,2:5,1:3,0:2}[d]); mound(m,xs,np.full(len(xs),TOP),d); cover(m,xs,d); moundend(m,-25.1,-1); moundend(m,25.1,1); return m
+def box(d):
+    """50 m of concrete tube on piers, where a tunnel crosses a valley: the ground is lower than the track there"""
+    m=M(); a,b=-25.1,25.1; O=arch(6.4,2.9,6.3,{3:16,2:10,1:6,0:4}[d],-2.5); xs=np.linspace(a,b,{3:5,2:3,1:2,0:2}[d]); c=np.array([0,2.])
+    for k in range(len(O)-1): v=(O[k]+O[k+1])/2-c; strip(m,xs,O[k][0],O[k][1],O[k+1][0],O[k+1][1],'conc',(0,v[0],v[1]),(k/len(O),(k+1)/len(O)))
+    strip(m,xs,-6.4,-2.5,6.4,-2.5,'conc',(0,0,-1))
+    if d>=2:
+        for x in np.arange(-18.75,25,12.5):                                             # ribs, one per casting length
+            R=arch(6.55,2.9,6.45,{3:16,2:10}[d],-2.5)
+            for k in range(len(R)-1): v=(R[k]+R[k+1])/2-c; rib(m,[(x-.25,*R[k]),(x+.25,*R[k])],[(x-.25,*R[k+1]),(x+.25,*R[k+1])],'white' if 0 else 'conc',(0,v[0],v[1]))
+            for e in(-1,1):
+                for k in range(len(R)-1): rib(m,[(x+e*.25,*R[k]),(x+e*.25,*R[k+1])],[(x+e*.25,*O[k]),(x+e*.25,*O[k+1])],'conc',(e,0,0))
+    for x,e in((a,-1),(b,1)): m.add(np.vstack([[(x,0,2.)],np.c_[np.full(len(O),x),O]]),[(e,0,0)]*(len(O)+1),[at.tile_uv('conc',.5,.5)]+[at.tile_uv('conc',(y+7)/14,(9.5-z)/13) for y,z in O],[[0,k,k+1] for k in range(1,len(O))]+[[0,len(O),1]])
+    for x in np.arange(-18.75,25,12.5): m.box((x-.6,-4.6,-28),(x+.6,4.6,-2.5),'conc',skip='+z-z')
+    return m
 # ---------------------------------------------------------------- stations
 DOOR={'head':(5.68,-11.68),'mid':(9.665,-11.69),'tail':(-5.68,9.665)}; OPEN=1.12          # door centres of the cars, half width of a gate opening
 GT=1.30                                                                               # gate height above the platform
@@ -229,14 +244,14 @@ def sign(k,kind,d):
             m.box((3.4,s*yc-1.2,PH),(11.4,s*yc+1.2,PH+2.6),'kiosk',skip='-z+z'); m.box((3.2,s*yc-1.4,PH+2.6),(11.6,s*yc+1.4,PH+2.75),'white',skip='-z' if d<2 else '')
     return m
 # ---------------------------------------------------------------- export
-REP=[]
+REP=[]; ATLAS='INFRA'
 def write(path,name,mesh,far):
     B.gltf(path,name,mesh,far); g=json.load(open(path+'.gltf')); 
-    for i in g['images']: i['uri']=i['uri'].replace('N700S_','INFRA_')
+    for i in g['images']: i['uri']=i['uri'].replace('N700S_',ATLAS+'_')
     lit=not re.search('Viaduct|Embankment|Tunnel|Throat|Gate_End|Gate_Closed',name) and not(('Gate_Fixed' in name and name[-1]!='0') or ('Station' in name and name[-1]>='2'))
     g['materials'][0]['emissiveFactor']=[400,400,400] if lit else [0,0,0]             # far away a pixel of the line covers the whole atlas, signs and lamps included: then everything would glow
     if not lit: g['materials'][0].pop('emissiveTexture',None)
-    g['materials'][0]['name']=g['materials'][0]['name'].replace('N700S_Body','INFRA'); g['asset']['generator']='N700S line builder'; json.dump(g,open(path+'.gltf','w'),separators=(',',':'))
+    g['materials'][0]['name']=g['materials'][0]['name'].replace('N700S_Body',ATLAS); g['asset']['generator']='N700S line builder'; json.dump(g,open(path+'.gltf','w'),separators=(',',':'))
 def gid(n): return '{'+str(uuid.uuid5(uuid.NAMESPACE_URL,'n700s-msfs2024/line/'+n))+'}'
 def export(name,fn,want,grade=0,out=None,nl=4):
     out=out or OUT; os.makedirs(out,exist_ok=True); L=[]
@@ -247,6 +262,8 @@ def export(name,fn,want,grade=0,out=None,nl=4):
         if L[a-1][1]<=L[a][1]: L[a-1]=(L[a-1][0],L[a][1]+1)
     open(f'{out}/{name}.xml','w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<ModelInfo version="1.1" guid="{gid(name)}">\n    <LODS>\n'+''.join(f'        <LOD minSize="{b:g}" ModelFile="{name}_LOD{k:02d}.gltf"/>\n' for k,b in L)+'    </LODS>\n</ModelInfo>\n')
 if __name__=='__main__':
+    ONLY=os.environ.get('ONLY')                                                         # regular expression: export only these models
+    if ONLY: _all=export; export=lambda name,*a,**k:_all(name,*a,**k) if re.search(ONLY,name) else None
     W=[34,12,3.5,.5]
     for g in GR:
         for L in(50,25): export(f'TKD_Viaduct_{L}_G{g:02d}',lambda d,L=L:viaduct(L,d),W,g/1000); export(f'TKD_Embankment_{L}_G{g:02d}',lambda d,L=L:embank(L,d),W,g/1000)
@@ -258,6 +275,7 @@ if __name__=='__main__':
     at.tile_uv=uv0
     for g in range(-18,19,6): export(f'TKD_Tunnel_Portal_{"N" if g<0 else "P"}{abs(g):02d}',portal,W,g/1000)
     for g in range(-18,19,6): export(f'TKD_Tunnel_Shell_{"N" if g<0 else "P"}{abs(g):02d}',shell,W,g/1000)
+    for g in range(-18,19,6): export(f'TKD_Tunnel_Box_{"N" if g<0 else "P"}{abs(g):02d}',box,W,g/1000)
     for k in('near','far'):
         export(f'TKD_Station_{k.title()}',lambda d:station(k,d),[40,15,5,.5])
         for j in range(3): export(f'TKD_Throat_{k.title()}_{j}',lambda d:throat(k,j,d),W)
@@ -268,6 +286,10 @@ if __name__=='__main__':
     for k,(en,jp) in enumerate(NAMES[:17]): export(f'TKD_Sign_{en.replace("-","")}',lambda d:sign(k,'near' if near[en] else 'far',d),[30,10,4,.8])
     export('TKD_Station_Side',lambda d:station('side',d),[40,15,5,.5])                       # Shin-Kobe: two tracks between two tunnels
     for k,kd in((17,'side'),(18,'far'),(19,'far'),(20,'far'),(21,'near')): export(f'TKD_Sign_{NAMES[k][0].replace("-","")}',lambda d:sign(k,kd,d),[30,10,4,.8])     # Sanyo section
+    first=at; at=B.at=atlas_b(); ATLAS='INFRB'                                          # Okayama - Hakata: signs in a second atlas
+    kinds={x['name']:'near' if x['near'] else 'far' for x in json.load(open('data/hakata_stations.json',encoding='utf-8'))}
+    for k in range(SECOND,len(NAMES)): export(f'TKD_Sign_{NAMES[k][0].replace("-","")}',lambda d:sign(k,kinds[NAMES[k][0]],d),[30,10,4,.8])
+    at=B.at=first; ATLAS='INFRA'
     json.dump(REP,open('rep.json','w')); seen=set()
     for r in REP:
         q=r[0].rstrip('0123456789')

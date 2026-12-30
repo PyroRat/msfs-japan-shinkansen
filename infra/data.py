@@ -1,8 +1,8 @@
 """Line data as compressed JSON instead of pickle, which must not be loaded from strangers.
-data.py unpack   data/*.json.gz -> line.pkl, urban.pkl, ../drive/route1.pkl and the same for the Sanyo section (run this once after cloning)
+data.py unpack   data/*.json.gz -> line.pkl, urban.pkl, ../drive/route1.pkl and the same for the two Sanyo sections (run this once after cloning)
 data.py pack     the other way round, after the line was changed"""
 import sys,os,json,gzip,base64,pickle,numpy as np
-os.chdir(os.path.dirname(os.path.abspath(__file__))); F={'line':'line.pkl','urban':'urban.pkl','route1':'../drive/route1.pkl','sanyo_line':'sanyo_line.pkl','sanyo_urban':'sanyo_urban.pkl','sanyo_route1':'../drive/route1_sanyo.pkl'}
+os.chdir(os.path.dirname(os.path.abspath(__file__))); F={'line':'line.pkl','urban':'urban.pkl','route1':'../drive/route1.pkl','sanyo_line':'sanyo_line.pkl','sanyo_urban':'sanyo_urban.pkl','sanyo_route1':'../drive/route1_sanyo.pkl','hakata_line':'hakata_line.pkl','hakata_urban':'hakata_urban.pkl','hakata_route1':'../drive/route1_hakata.pkl'}
 def enc(o):
     if isinstance(o,np.ndarray): return {'nd':o.dtype.str,'shape':o.shape,'b64':base64.b64encode(np.ascontiguousarray(o).tobytes()).decode()}
     if isinstance(o,np.generic): return o.item()

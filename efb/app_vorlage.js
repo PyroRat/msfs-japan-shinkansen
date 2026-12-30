@@ -2,7 +2,7 @@
    Track data (c) OpenStreetMap contributors (ODbL). Map tiles: Geospatial Information Authority of Japan (GSI). */
 (function () {
   'use strict';
-  var ID = 'ShinkansenMap', ROOT = 'coui://html_ui/efb_ui/efb_apps/' + ID + '/', VERSION = '1.1.0';
+  var ID = 'ShinkansenMap', ROOT = 'coui://html_ui/efb_ui/efb_apps/' + ID + '/', VERSION = '1.2.0';
   var R = /*STRECKE*/;
   var TYPE = ['Nozomi', 'Hikari', 'Hikari', 'Hikari', 'Kodama'], TCOL = ['#b8860b', '#c0392b', '#c0392b', '#c0392b', '#1f6fb2'], COL = ['#0b5cad', '#c2410c'], INK = '#17242e', GRN = '#0f7b4f';
   var DAY = { bg: '#e9eef1', rim: '#ffffff', line: '#33434f', ink: '#17242e', halo: '#ffffff', st: '#ffffff', stR: '#17242e', grn: '#0f7b4f', area: 'rgba(15,123,79,0.08)', col: COL, tcol: TCOL };
@@ -113,7 +113,7 @@
       for (i = 0; i < latest.t.length; i++) { t = latest.t[i]; q = px(t[3], t[4]); if (q[0] < -30 || q[1] < -30 || q[0] > W + 30 || q[1] > H + 30) continue; var o2 = key(t) === sel, rr = u * (o2 ? 0.75 : 0.5); g.save(); g.translate(q[0], q[1]); g.rotate(t[5] * Math.PI / 180); g.beginPath(); g.moveTo(0, -rr * 2); g.lineTo(rr * 0.75, -rr * 0.6); g.lineTo(-rr * 0.75, -rr * 0.6); g.fillStyle = C.col[t[0]]; g.fill(); g.restore(); dot(q[0], q[1], rr, C.col[t[0]], t[7] ? C.ink : C.halo, u * (t[7] ? 0.24 : 0.14)); }
     }
     function names(u) {
-      var used = [], rank = [0, 16, 12, 21, 15, 2, 19, 7, 9, 17, 3, 14, 10, 5, 4, 1, 6, 18, 8, 11, 13, 20]; if (station >= 0) rank.unshift(station);
+      var used = [], rank = [0, 34, 16, 12, 27, 21, 33, 15, 2, 19, 23, 30, 7, 9, 17, 3, 14, 10, 5, 4, 1, 6, 18, 8, 11, 13, 20, 29, 22, 28, 24, 32, 31, 25, 26]; if (station >= 0) rank.unshift(station);
       rank.forEach(function (i) { var q = px(R.s[i][1], R.s[i][2]), w = R.s[i][0].length * u * 0.62, b = [q[0] + u * 0.8, q[1] - u * 1.9, w, u * 1.3]; if (q[0] < 0 || q[1] < 0 || q[0] > W || q[1] > H) return; if (b[0] + w > W) b[0] = q[0] - u * 0.8 - w; for (var k = 0; k < used.length; k++) { var c = used[k]; if (b[0] < c[0] + c[2] && c[0] < b[0] + b[2] && b[1] < c[1] + c[3] && c[1] < b[1] + b[3]) return; } used.push(b); label(name(i), b[0], q[1] - u * 0.8, u); });
     }
     var base = [0, 0];

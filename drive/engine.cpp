@@ -1,4 +1,4 @@
-// N700S traffic: moves complete 16-car trains along the real Tokaido and Sanyo Shinkansen (Tokyo - Okayama) in MSFS 2024 via SimConnect.
+// N700S traffic: moves complete 16-car trains along the real Tokaido and Sanyo Shinkansen (Tokyo - Hakata) in MSFS 2024 via SimConnect.
 #ifdef N700S_WASM
 #include "plattform_wasm.h"
 #else
@@ -58,7 +58,7 @@ static map<string,double> cfg={{"takt_minuten",6},{"radius_km",15},{"max_zuege",
 static void loadCfg(){ auto f=openData("n700s.ini"); string l; while(getline(f,l)){ size_t c=l.find(';'); if(c!=string::npos)l.resize(c); size_t e=l.find('='); if(e==string::npos)continue; string k=l.substr(0,e); k.erase(remove_if(k.begin(),k.end(),[](unsigned char x){return isspace(x);}),k.end()); if(cfg.count(k)) cfg[k]=atof(l.c_str()+e+1);} 
     cfg["takt_minuten"]=max(3.0,cfg["takt_minuten"]); cfg["radius_km"]=min(40.0,max(2.0,cfg["radius_km"])); cfg["max_zuege"]=min(8.0,max(1.0,cfg["max_zuege"])); cfg["tueren_km"]=min(10.0,max(0.0,cfg["tueren_km"])); cfg["halt_sekunden"]=max(30.0,cfg["halt_sekunden"]); }
 // ---------------------------------------------------------------- route
-struct Stop{char name[16];int node,flags;float lo,hi;};      // flags: see fahrplan.h; lo, hi: platform range along the track
+struct Stop{char name[24];int node,flags;float lo,hi;};      // flags: see fahrplan.h; lo, hi: platform range along the track
 struct Track{ int n;float step;vector<Stop> st;vector<int> la,lo;vector<float> z,v;vector<unsigned char> tun;
     int first,last;
     double lat(double s)const{return ip(la,s)*1e-7;} double lon(double s)const{return ip(lo,s)*1e-7;} double alt(double s)const{return ip(z,s);}
@@ -66,8 +66,8 @@ struct Track{ int n;float step;vector<Stop> st;vector<int> la,lo;vector<float> z
     double len()const{return (n-1)*step;}
 };
 static vector<Track> trk;
-static bool loadRoute(){ auto f=openData("n700s_route.bin"); char m[4]; int k; if(!f.read(m,4)||memcmp(m,"N7R3",4))return false; f.read((char*)&k,4); trk.resize(k);
-    for(auto&q:trk){ int ns; f.read((char*)&q.n,4);f.read((char*)&q.step,4);f.read((char*)&ns,4); q.st.resize(ns); for(auto&s:q.st){f.read(s.name,16);f.read((char*)&s.node,16);} q.first=q.st.front().node;q.last=q.st.back().node; 
+static bool loadRoute(){ auto f=openData("n700s_route.bin"); char m[4]; int k; if(!f.read(m,4)||memcmp(m,"N7R4",4))return false; f.read((char*)&k,4); trk.resize(k);
+    for(auto&q:trk){ int ns; f.read((char*)&q.n,4);f.read((char*)&q.step,4);f.read((char*)&ns,4); q.st.resize(ns); for(auto&s:q.st){f.read(s.name,24);f.read((char*)&s.node,16);} q.first=q.st.front().node;q.last=q.st.back().node; 
         auto rd=[&](auto&v){v.resize(q.n);f.read((char*)v.data(),q.n*sizeof(v[0]));}; rd(q.la);rd(q.lo);rd(q.z);rd(q.v);rd(q.tun); }
     return (bool)f; }
 static double dist(double a,double b,double c,double d){ double x=remainder(d-b,360.)*cos((a+c)/2*RAD),y=c-a; return hypot(x,y)*RAD*EARTH; }
@@ -103,11 +103,11 @@ static void manage(){                                       // once per second: 
     struct Cand{double d;int dir;long long k;}; vector<Cand> c;
     for(int d=0;d<(int)trk.size();d++){ auto&q=trk[d]; long long k1=(long long)floor((clockNow-(d?H/2:0))/H)+2; for(long long k=k1;dep(d,k)>clockNow-longest-dw;k--){ auto&pl=planOf(d,k); if(!pl.runs())continue; double tau=clockNow-dep(d,k); if(tau<pl.c[0].arr||tau>pl.total()+dw)continue; double s=pl.sAt(tau),m=1e12; for(double o:{0.,-200.,-375.})m=min(m,dist(user[0],user[1],q.lat(s+o),q.lon(s+o))); c.push_back({m,d,k}); } }
     sort(c.begin(),c.end(),[](const Cand&a,const Cand&b){return a.d<b.d;}); size_t mx=(size_t)cfg["max_zuege"];
-    for(auto*t:trains){ double m=1e12;size_t r=0; for(size_t i=0;i<c.size();i++)if(c[i].dir==t->dir&&c[i].k==t->k){m=c[i].d;r=i;} if(m>R*1.2||r>=mx+1){kill(t);printf("Zug %s entfernt\n",t->dir?"nach Tokio":"nach Okayama");} }
+    for(auto*t:trains){ double m=1e12;size_t r=0; for(size_t i=0;i<c.size();i++)if(c[i].dir==t->dir&&c[i].k==t->k){m=c[i].d;r=i;} if(m>R*1.2||r>=mx+1){kill(t);printf("Zug %s entfernt\n",t->dir?"nach Tokio":"nach Hakata");} }
     trains.erase(remove_if(trains.begin(),trains.end(),[](Train*t){return !t->alive;}),trains.end());   // objects keep living in 'pending' until answered
-    if(wall()>blockUntil) for(size_t i=0;i<c.size()&&i<mx;i++){ if(c[i].d>R||trains.size()>=mx)break; bool ex=false; for(auto*t:trains)ex|=t->dir==c[i].dir&&t->k==c[i].k; if(!ex){auto*t=new Train;t->dir=c[i].dir;t->k=c[i].k;t->pl=&planOf(t->dir,t->k);t->s=t->pl->sAt(clockNow-dep(t->dir,t->k));trains.push_back(t);printf("%s %s erscheint in %.1f km Entfernung\n",TYPE_NAME[t->pl->type],t->dir?"nach Tokio":"nach Okayama",c[i].d/1000);} }
+    if(wall()>blockUntil) for(size_t i=0;i<c.size()&&i<mx;i++){ if(c[i].d>R||trains.size()>=mx)break; bool ex=false; for(auto*t:trains)ex|=t->dir==c[i].dir&&t->k==c[i].k; if(!ex){auto*t=new Train;t->dir=c[i].dir;t->k=c[i].k;t->pl=&planOf(t->dir,t->k);t->s=t->pl->sAt(clockNow-dep(t->dir,t->k));trains.push_back(t);printf("%s %s erscheint in %.1f km Entfernung\n",TYPE_NAME[t->pl->type],t->dir?"nach Tokio":"nach Hakata",c[i].d/1000);} }
     if(wall()-lastMsg>30){ lastMsg=wall(); if(d0>R)printf("Du bist %.0f km von der Strecke entfernt. Guter Ort: Fuji-Ebene, 35.142 N 138.663 E\n",d0/1000);
-        else for(int d=0;d<(int)trk.size();d++){ double x,s=max(nearest(trk[d],user[0],user[1],x),trk[d].first*(double)trk[d].step),w=1e12; int ty=0; for(int k=0;k<SLOTS;k++){ auto&pl=planOf(d,k); if(!pl.runs())continue; double P=SLOTS*H,y=clockNow-dep(d,k)-pl.tauAt(s); y=ceil(y/P)*P-y; if(y<w){w=y;ty=pl.type;} } printf("Naechste Durchfahrt %s: %s in %d:%02d min\n",d?"nach Tokio":"nach Okayama",TYPE_NAME[ty],int(w)/60,int(w)%60);} }
+        else for(int d=0;d<(int)trk.size();d++){ double x,s=max(nearest(trk[d],user[0],user[1],x),trk[d].first*(double)trk[d].step),w=1e12; int ty=0; for(int k=0;k<SLOTS;k++){ auto&pl=planOf(d,k); if(!pl.runs())continue; double P=SLOTS*H,y=clockNow-dep(d,k)-pl.tauAt(s); y=ceil(y/P)*P-y; if(y<w){w=y;ty=pl.type;} } printf("Naechste Durchfahrt %s: %s in %d:%02d min\n",d?"nach Tokio":"nach Hakata",TYPE_NAME[ty],int(w)/60,int(w)%60);} }
     static double lastChk=0; if(wall()-lastChk>10){ lastChk=wall(); note("Beobachter %.5f %.5f, Flugzeug %.5f %.5f, Strecke %.2f km, Zuege %d\n",user[0],user[1],plane[0],plane[1],d0/1000,(int)trains.size());
         for(auto*t:trains)if(t->car[0].obj){ auto&q=trk[t->dir]; Pose p=pose(q,t->s,false,t->pl); note("Kopfwagen Soll: %.6f %.6f %.1f m%s\n",p.lat,p.lon,p.alt,q.tun[min(q.n-1,max(0,(int)(t->s/q.step)))]?" (Tunnel)":""); RequestDataOnSimObject(hs,(chkOpen=true,REQ_CHECK),DEF_USER,t->car[0].obj,1,0,0,0,0); break; } }
     fflush(stdout);
@@ -185,7 +185,7 @@ static void onMessage(SC_RECV*r){ switch(r->id){
           case ID_EXC:{auto*e=(SC_EXC*)r; note("Ausnahme %lu, Paket %lu, Index %lu\n",e->exc,e->sendId,e->index); if(e->exc==EXC_CAMERA){camBlock=wall()+5;} else if(e->exc==22){ if(!createFail++)printf("FEHLER: Der Simulator findet die Zugmodelle nicht. Liegt die neueste Fassung von n700s-simobjects im Community-Ordner, und wurde der Simulator danach neu gestartet?\n"); blockUntil=wall()+30; for(auto*t:trains)kill(t); for(auto&g:gates)dropGate(g); dropLights(); } else {static int m=0;if(m++<8)printf("SimConnect-Hinweis %lu\n",e->exc);} break;}
           case ID_ASSIGNED:{auto*a=(SC_ASSIGNED*)r; auto lt=lpending.find(a->req); if(lt!=lpending.end()){ auto&p=parts[lt->second]; lpending.erase(lt); if(p.on&&!p.obj){p.obj=a->obj;freeze(a->obj);SetDataOnSimObject(hs,DEF_POSE,a->obj,0,0,sizeof p.p,&p.p);} else AIRemoveObject(hs,a->obj,REQ_REMOVE); break; } auto gt=gpending.find(a->req);
               if(gt!=gpending.end()){ auto&g=gates[gt->second.first]; if(g.on&&!g.obj[gt->second.second]){g.obj[gt->second.second]=a->obj;freeze(a->obj);g.shown=-1;} else AIRemoveObject(hs,a->obj,REQ_REMOVE); gpending.erase(gt); }
-              else {auto it=pending.find(a->req); if(it!=pending.end()){Train*t=it->second.first; int i=it->second.second; if(t->alive&&i>=NCAR){ if(t->dAsk&&!t->door[i-NCAR]){t->door[i-NCAR]=a->obj;freeze(a->obj);Pose p=doorPose(t,i-NCAR,0);p.alt-=HIDE;SetDataOnSimObject(hs,DEF_POSE,a->obj,0,0,sizeof p,&p);if(++t->dGot==NDOOR)note("Zug %s: Wagen mit offenen Tueren bereit\n",t->dir?"nach Tokio":"nach Okayama");} else AIRemoveObject(hs,a->obj,REQ_REMOVE); } else if(t->alive){t->car[it->second.second].obj=a->obj;freeze(a->obj);if(++t->got==NCAR)note("Zug %s: alle 16 Wagen angelegt\n",t->dir?"nach Tokio":"nach Okayama");} else AIRemoveObject(hs,a->obj,REQ_REMOVE); pending.erase(it);}} break;}
+              else {auto it=pending.find(a->req); if(it!=pending.end()){Train*t=it->second.first; int i=it->second.second; if(t->alive&&i>=NCAR){ if(t->dAsk&&!t->door[i-NCAR]){t->door[i-NCAR]=a->obj;freeze(a->obj);Pose p=doorPose(t,i-NCAR,0);p.alt-=HIDE;SetDataOnSimObject(hs,DEF_POSE,a->obj,0,0,sizeof p,&p);if(++t->dGot==NDOOR)note("Zug %s: Wagen mit offenen Tueren bereit\n",t->dir?"nach Tokio":"nach Hakata");} else AIRemoveObject(hs,a->obj,REQ_REMOVE); } else if(t->alive){t->car[it->second.second].obj=a->obj;freeze(a->obj);if(++t->got==NCAR)note("Zug %s: alle 16 Wagen angelegt\n",t->dir?"nach Tokio":"nach Hakata");} else AIRemoveObject(hs,a->obj,REQ_REMOVE); pending.erase(it);}} break;}
           case ID_DATA:{auto*d=(SC_DATA*)r; if(d->req==REQ_USER){memcpy(plane,d->d,24);if(observer()){haveUser=true;tick();}} else if(d->req==REQ_CHECK&&chkOpen){ chkOpen=false; double z=d->d[2]; note("Kopfwagen im Simulator: %.6f %.6f %.1f m, Abstand %.2f km\n",d->d[0],d->d[1],z,dist(user[0],user[1],d->d[0],d->d[1])/1000); } break;} } }
 static void endSession(){
     if(!quitSim){dropLights();for(auto*t:trains)kill(t);for(auto&g:gates)dropGate(g);Sleep(200);} trains.clear();pending.clear();gpending.clear();lpending.clear();for(auto&p:parts){p.obj=0;p.on=p.ask=false;}for(auto&g:gates){for(auto&o:g.obj)o=0;dropGate(g);} haveUser=false;
@@ -200,7 +200,7 @@ static void session(){ setupSession();
 int main(){
     CreateMutexA(0,TRUE,"N700S_Verkehr"); if(GetLastError()==ERROR_ALREADY_EXISTS){printf("Das Fahrprogramm laeuft schon in einem anderen Fenster.\n");getchar();return 1;}   // a second copy would double every train
     char b[MAX_PATH];GetModuleFileNameA(0,b,MAX_PATH);exeDir=b;exeDir.resize(exeDir.find_last_of("\\/")+1); QueryPerformanceFrequency(&qf);QueryPerformanceCounter(&q0); timeBeginPeriod(1); logFile=fopen((exeDir+"N700S_Verkehr.log").c_str(),"w");
-    printf("N700S Shinkansen, automatischer Verkehr Tokio - Okayama\nStreckendaten: (c) OpenStreetMap-Mitwirkende (ODbL)\nBeenden mit Strg+C\n\n"); loadCfg();
+    printf("N700S Shinkansen, automatischer Verkehr Tokio - Hakata\nStreckendaten: (c) OpenStreetMap-Mitwirkende (ODbL)\nBeenden mit Strg+C\n\n"); loadCfg();
     if(!loadRoute()){printf("n700s_route.bin fehlt oder ist beschaedigt.\n");getchar();return 1;}
     buildPlans(); initGates(); if(!loadStations())printf("n700s_bahnhof.txt fehlt, Bahnhoefe bleiben dunkel und still\n");
     startMap(); startSound();

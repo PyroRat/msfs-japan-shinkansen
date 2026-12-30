@@ -21,9 +21,9 @@ for f in sorted(glob.glob(P+'scene/*.xml')):
         else: ids[[a.get('value') for a in o.iter('Attribute') if a.get('name')=='UniqueGUID'][0]]+=1
 check(max(ids.values())==1,'id used twice',[k for k,v in ids.items() if v>1][:3])
 # --- track: node spacing, height steps, stations
-b=open('drive/run/n700s_route.bin','rb').read(); assert b[:4]==b'N7R3'; p=8; names=[]
+b=open('drive/run/n700s_route.bin','rb').read(); assert b[:4]==b'N7R4'; p=8; names=[]
 for d in range(struct.unpack_from('<i',b,4)[0]):
-    k,step,ns=struct.unpack_from('<ifi',b,p); p+=12; st=[struct.unpack_from('<16siiff',b,p+32*i) for i in range(ns)]; p+=32*ns
+    k,step,ns=struct.unpack_from('<ifi',b,p); p+=12; st=[struct.unpack_from('<24siiff',b,p+40*i) for i in range(ns)]; p+=40*ns
     la,lo=[np.frombuffer(b,'<i4',k,p+4*k*i)/1e7 for i in(0,1)]; z,v=[np.frombuffer(b,'<f4',k,p+4*k*i) for i in(2,3)]; p+=17*k
     w=np.hypot(np.diff(la),np.diff(lo)*np.cos(np.radians(la[:-1])))*111195; check(.97*step<w.min() and w.max()<1.03*step,'node spacing',d,w.min(),w.max()); check(abs(np.diff(z)).max()<.35,'height step',d,abs(np.diff(z)).max())
     check(all(0<=s[1]<k for s in st) and [s[1] for s in st]==sorted(s[1] for s in st),'station nodes',d); names=[s[0].strip(b'\0').decode() for s in st]; print('track',d,k,'nodes',ns,'stations, top speed',round(float(v.max())*3.6),'km/h')
