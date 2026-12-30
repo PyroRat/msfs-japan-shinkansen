@@ -77,11 +77,14 @@ static double dist(double a,double b,double c,double d){ double x=remainder(d-b,
 #include "fahrplan.h"
 // ---------------------------------------------------------------- trains
 struct Car{DWORD obj=0;};
-static const int NDOOR=3*NCAR+1;
-struct Train{int dir;long long k;const Plan*pl=0;bool alive=true,dy=false;int n=NCAR;Car car[NCAR];int asked=0,got=0;double s=0; DWORD door[NDOOR]={};int dAsk=0,dGot=0;bool open=false;double swapAt=-99,leaf=-1,leafAt=-99;double sentS=-1,sentAt=-99;bool sentC=true;};   // door: 16 cars with open door ways, 16 sets of sliding leaves, 16 lit entrance rooms, rear leaf of car 1 (its two doors open in opposite directions: the front one away from the driver's door, the rear one away from the end of the car)
-static const char* CAR[5]={"Head","Tail","Standard","Pantograph","Green"};
+static const int NDOOR=3*NCAR;
+// sliding way in m of the front and rear leaf of every car on the platform side, + = towards the front of the car, 0 = the car has no such door. Every car has its doors where the real one has them, the leaves slide to the side without a window.
+static const float SL[16][2]={{-.84f,-.84f},{-.84f,.84f},{.84f,-.84f},{-.84f,.84f},{-.84f,-.84f},{-.84f,.84f},{-.84f,-.84f},{0,.84f},{0,-.84f},{-.84f,0},{.84f,1.12f},{-.84f,.84f},{-.84f,-.84f},{-.84f,.84f},{.84f,-.84f},{-.84f,.84f}};
+static float slideOf(int i){ return i<NCAR?0:SL[i%NCAR][i/NCAR-1]; }
+static int nDoor(){ static int n=0; if(!n){n=NDOOR;for(auto&c:SL)for(float v:c)n-=v==0;} return n; }
+struct Train{int dir;long long k;const Plan*pl=0;bool alive=true,dy=false;int n=NCAR;Car car[NCAR];int asked=0,got=0;double s=0; DWORD door[NDOOR]={};int dAsk=0,dGot=0;bool open=false;double swapAt=-99,leaf=-1,leafAt=-99;double sentS=-1,sentAt=-99;bool sentC=true;};   // door: 16 cars with open door ways, 16 front and 16 rear leaves
 static const char* title(const string&part){ static map<string,string> m; auto&t=m[part]; if(t.empty())t="N700S_A_"+part; return t.c_str(); }
-static const char* partOf(int i){ int w=i+1; return CAR[w==1?0:w==16?1:(w==5||w==12)?3:(w>=8&&w<=10)?4:2]; }
+static string partOf(int i){ char b[8]; snprintf(b,8,"C%02d",i+1); return b; }        // 16 different cars
 static string service(const Plan*p){ return p->type==0?"":p->type==4?"_K":"_H"; }     // destination display on the cars: Nozomi, Hikari, Kodama
 // Doctor Yellow (class 923, 7 cars): the inspection train is a rare sight: one round trip Tokyo - Hakata in two days. The real one runs about every ten days (doctor_yellow = 10).
 // It takes the place of a Nozomi and runs through without a stop (planDY in fahrplan.h).
@@ -131,7 +134,6 @@ static void manage(){                                       // once per second: 
 }
 // ---------------------------------------------------------------- platform gates: 16 cars x 2 sliding leaf sets per platform
 struct Gate{int tr,st;const Plan*pl;double la,lo;bool on=false;DWORD obj[2*NCAR]={};int asked=0;double shown=-1,at=0;}; static vector<Gate> gates; static map<DWORD,pair<int,int>> gpending;
-static const char* LEAF[3][2]={{"Gate_Head_F","Gate_Head_B"},{"Gate_Mid_F","Gate_Mid_B"},{"Gate_Tail_F","Gate_Tail_B"}};
 static const double SLIDE=1.10;
 static void initGates(){ gates.clear(); for(int d=0;d<(int)trk.size();d++)for(int k=0;k<(int)trk[d].st.size();k++){ Gate g; g.tr=d;g.st=k;g.pl=0; for(auto&p:plans[d])if(p.runs()&&p.stay[k]>=0)g.pl=&p; if(!g.pl)continue; double s=trk[d].st[k].node*trk[d].step-187.5; g.la=trk[d].lat(s);g.lo=trk[d].lon(s); gates.push_back(g); } }
 static double smooth(double x){x=min(1.0,max(0.0,x));return x*x*(3-2*x);}
@@ -141,14 +143,14 @@ static double gateOpen(const Gate&g){ auto&q=trk[g.tr]; double o=0; (void)q;  //
 static void dropGate(Gate&g){ for(auto&o:g.obj){ if(o)AIRemoveObject(hs,o,REQ_REMOVE); o=0; } g.on=false;g.asked=0;g.shown=-1; }
 static void manageGates(){ double R=cfg["tueren_km"]*1000; for(auto&g:gates){ double d=dist(user[0],user[1],g.la,g.lo); if(!g.on&&d<R&&wall()>blockUntil){g.on=true;g.asked=0;g.shown=-1;} else if(g.on&&d>R*1.25+200)dropGate(g); } }
 // ---------------------------------------------------------------- train doors: while a train stands near the camera its cars are exchanged for the same cars with open door ways, the leaves are separate objects
-static const double DOORW=.84,HIDE=80;
+static const double HIDE=80;
 static double stopTime(const Train*t,double&stay){ double tau=clockNow-dep(t->dir,t->k); for(auto&c:t->pl->c){ double x=tau-c.arr; stay=c.dep-c.arr; if(x>-15&&x<stay+4)return x; } return -99; }   // seconds since the arrival at the platform
-static Pose doorPose(const Train*t,int i,double o){ int c=i%NCAR; Pose p=pose(trk[t->dir],t->s-c*CARLEN,c==NCAR-1,t->pl); if(((i>=NCAR&&i<2*NCAR)||i==3*NCAR)&&o>0){ double in=.055*min(1.,o/.12),sl=DOORW*max(0.,(o-.1)/.9)*(partOf(c)[0]=='T'||i==NCAR?-1:1),h=p.hdg*RAD,r=c==NCAR-1?-1:1; double n=sl*cos(h)-in*r*sin(h),e=sl*sin(h)+in*r*cos(h); p.lat+=n/EARTH/RAD;p.lon+=e/EARTH/RAD/cos(p.lat*RAD); } return p; }
+static Pose doorPose(const Train*t,int i,double o){ int c=i%NCAR; Pose p=pose(trk[t->dir],t->s-c*CARLEN,c==NCAR-1,t->pl); if(i>=NCAR&&o>0){ double in=.055*min(1.,o/.12),sl=slideOf(i)*max(0.,(o-.1)/.9),h=p.hdg*RAD,r=c==NCAR-1?-1:1; double n=sl*cos(h)-in*r*sin(h),e=sl*sin(h)+in*r*cos(h); p.lat+=n/EARTH/RAD;p.lon+=e/EARTH/RAD/cos(p.lat*RAD); } return p; }
 static void moveDoors(Train*t){ if(t->dy)return; double dw=0,x=stopTime(t,dw); auto&q=trk[t->dir]; bool want=x>-15&&x<dw&&t->got==NCAR&&dist(user[0],user[1],q.lat(t->s-190),q.lon(t->s-190))<cfg["zugtueren_km"]*1000*(t->dAsk?1.2:1)+200;
     if(want&&!t->dAsk){t->dAsk=1;t->dGot=0;t->open=false;t->leaf=-1;} if(!t->dAsk)return;
-    bool show=want&&t->dGot==NDOOR&&x>.8&&x<dw-1.5; if(show!=t->open){t->open=show;t->swapAt=wall();t->leaf=-1;} bool both=wall()-t->swapAt<.25;
+    bool show=want&&t->dGot==nDoor()&&x>.8&&x<dw-1.5; if(show!=t->open){t->open=show;t->swapAt=wall();t->leaf=-1;} bool both=wall()-t->swapAt<.25;
     if(!want&&!both){ for(auto&o:t->door){if(o)AIRemoveObject(hs,o,REQ_REMOVE);o=0;} t->dAsk=0; return; }
-    double o=show?min(smooth((x-1.8)/2),1-smooth((x-(dw-9))/2)):0; if(!both&&o==t->leaf&&wall()-t->leafAt<1)return; t->leafAt=wall(); t->leaf=both?-1:o; for(int i=0;i<NDOOR;i++)if(t->door[i]){ if((i<NCAR||(i>=2*NCAR&&i<3*NCAR))&&!both&&t->open&&o>0&&o<1)continue; Pose p=doorPose(t,i,o); if(!show&&!both)p.alt-=HIDE; SetDataOnSimObject(hs,DEF_POSE,t->door[i],0,0,sizeof p,&p); } }
+    double o=show?min(smooth((x-1.8)/2),1-smooth((x-(dw-9))/2)):0; if(!both&&o==t->leaf&&wall()-t->leafAt<1)return; t->leafAt=wall(); t->leaf=both?-1:o; for(int i=0;i<NDOOR;i++)if(t->door[i]){ if(i<NCAR&&!both&&t->open&&o>0&&o<1)continue; Pose p=doorPose(t,i,o); if(!show&&!both)p.alt-=HIDE; SetDataOnSimObject(hs,DEF_POSE,t->door[i],0,0,sizeof p,&p); } }
 static bool closedCar(const Train*t){ return !t->open||wall()-t->swapAt<.25; }
 #include "stations.h"
 #ifdef N700S_WASM
@@ -163,9 +165,9 @@ static void dropLights(){ for(auto&p:parts){if(p.obj)AIRemoveObject(hs,p.obj,REQ
 static map<DWORD,int> lpending;
 static void moveGates(){ for(auto&g:gates){ if(!g.on)continue; double o=gateOpen(g); if(fabs(o-g.shown)<1e-3&&!(o!=g.shown&&(o==0||o==1))&&wall()-g.at<1)continue; g.at=wall(); if(g.asked==2*NCAR)g.shown=o;   /* again once per second: a new object first drops to the ground */  for(int i=0;i<2*NCAR;i++)if(g.obj[i]){Pose p=leafPose(g,i,o);SetDataOnSimObject(hs,DEF_POSE,g.obj[i],0,0,sizeof p,&p);} } }
 static void spawnSome(){ int n=0; for(auto*t:trains)while(t->alive&&t->asked<t->n&&n<4){ int i=t->asked++; double s=t->s-i*CARLEN; auto&q=trk[t->dir]; pending[nextReq]={t,i}; create(t->dy?dyPart(t->dir,i).c_str():title(partOf(i)+service(t->pl)),pose(q,s,turned(t,i),t->pl),nextReq++); n++; }
-    for(auto*t:trains)while(t->alive&&t->dAsk>0&&t->dAsk<=NDOOR&&n<4){ int i=t->dAsk++-1; Pose p=doorPose(t,i,0); p.alt-=HIDE; string c=partOf(i%NCAR); pending[nextReq]={t,NCAR+i}; create(title(i==3*NCAR?string("Leaf_Head_R"):i<NCAR?"Door_"+c+service(t->pl):(i<2*NCAR?"Leaf_":"Room_")+(c=="Pantograph"?"Standard":c)),p,nextReq++); n++; }
+    for(auto*t:trains)while(t->alive&&t->dAsk>0&&t->dAsk<=NDOOR&&n<4){ int i=t->dAsk++-1; if(i>=NCAR&&slideOf(i)==0)continue; Pose p=doorPose(t,i,0); p.alt-=HIDE; string c=partOf(i%NCAR); pending[nextReq]={t,NCAR+i}; create(title(i<NCAR?"Door_"+c+service(t->pl):"Leaf_"+c+(i<2*NCAR?"_F":"_B")),p,nextReq++); n++; }
     for(int k=0;k<(int)parts.size()&&n<4;k++){ auto&p=parts[k]; if(p.on&&!p.ask){p.ask=true;lpending[nextReq]=k;create(title(p.nah?"Light_Near":"Light_Far"),p.p,nextReq++);n++;} }
-    for(int k=0;k<(int)gates.size();k++){ auto&g=gates[k]; while(g.on&&g.asked<2*NCAR&&n<4){ int i=g.asked++,c=i/2; gpending[nextReq]={k,i}; create(title(LEAF[c==0?0:c==NCAR-1?2:1][i%2]),leafPose(g,i,gateOpen(g)),nextReq++); n++; } } }
+    for(int k=0;k<(int)gates.size();k++){ auto&g=gates[k]; while(g.on&&g.asked<2*NCAR&&n<4){ int i=g.asked++,c=i/2; gpending[nextReq]={k,i}; create(title("Gate_"+partOf(c)+(i%2?"_B":"_F")),leafPose(g,i,gateOpen(g)),nextReq++); n++; } } }
 static void frame(double dt){ static int fc=0; fc++;
     for(auto*t:trains){ auto&q=trk[t->dir]; t->s=t->pl->sAt(clockNow-dep(t->dir,t->k)); 
         double ud=dist(user[0],user[1],q.lat(t->s-190),q.lon(t->s-190)); int nth=ud<6000?1:ud<12000?2:4; if(fc%nth)continue;
@@ -202,7 +204,7 @@ static void onMessage(SC_RECV*r){ switch(r->id){
           case ID_EXC:{auto*e=(SC_EXC*)r; note("Ausnahme %lu, Paket %lu, Index %lu\n",e->exc,e->sendId,e->index); if(e->exc==EXC_CAMERA){camBlock=wall()+5;} else if(e->exc==22&&any_of(trains.begin(),trains.end(),[](Train*t){return t->dy&&t->got<t->n;})){ dyOff=true; for(auto*t:trains)if(t->dy)kill(t); note("Doctor Yellow fehlt im Paket, an seiner Stelle faehrt wieder der Nozomi\n"); } else if(e->exc==22){ if(!createFail++)printf("FEHLER: Der Simulator findet die Zugmodelle nicht. Liegt die neueste Fassung von n700s-simobjects im Community-Ordner, und wurde der Simulator danach neu gestartet?\n"); blockUntil=wall()+30; for(auto*t:trains)kill(t); for(auto&g:gates)dropGate(g); dropLights(); } else {static int m=0;if(m++<8)printf("SimConnect-Hinweis %lu\n",e->exc);} break;}
           case ID_ASSIGNED:{auto*a=(SC_ASSIGNED*)r; auto lt=lpending.find(a->req); if(lt!=lpending.end()){ auto&p=parts[lt->second]; lpending.erase(lt); if(p.on&&!p.obj){p.obj=a->obj;freeze(a->obj);SetDataOnSimObject(hs,DEF_POSE,a->obj,0,0,sizeof p.p,&p.p);} else AIRemoveObject(hs,a->obj,REQ_REMOVE); break; } auto gt=gpending.find(a->req);
               if(gt!=gpending.end()){ auto&g=gates[gt->second.first]; if(g.on&&!g.obj[gt->second.second]){g.obj[gt->second.second]=a->obj;freeze(a->obj);g.shown=-1;} else AIRemoveObject(hs,a->obj,REQ_REMOVE); gpending.erase(gt); }
-              else {auto it=pending.find(a->req); if(it!=pending.end()){Train*t=it->second.first; int i=it->second.second; if(t->alive&&i>=NCAR){ if(t->dAsk&&!t->door[i-NCAR]){t->door[i-NCAR]=a->obj;freeze(a->obj);Pose p=doorPose(t,i-NCAR,0);p.alt-=HIDE;SetDataOnSimObject(hs,DEF_POSE,a->obj,0,0,sizeof p,&p);if(++t->dGot==NDOOR)note("Zug %s: Wagen mit offenen Tueren bereit\n",t->dir?"nach Tokio":"nach Hakata");} else AIRemoveObject(hs,a->obj,REQ_REMOVE); } else if(t->alive){t->car[it->second.second].obj=a->obj;freeze(a->obj);if(++t->got==t->n)note("Zug %s: alle %d Wagen angelegt\n",t->dir?"nach Tokio":"nach Hakata",t->n);} else AIRemoveObject(hs,a->obj,REQ_REMOVE); pending.erase(it);}} break;}
+              else {auto it=pending.find(a->req); if(it!=pending.end()){Train*t=it->second.first; int i=it->second.second; if(t->alive&&i>=NCAR){ if(t->dAsk&&!t->door[i-NCAR]){t->door[i-NCAR]=a->obj;freeze(a->obj);Pose p=doorPose(t,i-NCAR,0);p.alt-=HIDE;SetDataOnSimObject(hs,DEF_POSE,a->obj,0,0,sizeof p,&p);if(++t->dGot==nDoor())note("Zug %s: Wagen mit offenen Tueren bereit\n",t->dir?"nach Tokio":"nach Hakata");} else AIRemoveObject(hs,a->obj,REQ_REMOVE); } else if(t->alive){t->car[it->second.second].obj=a->obj;freeze(a->obj);if(++t->got==t->n)note("Zug %s: alle %d Wagen angelegt\n",t->dir?"nach Tokio":"nach Hakata",t->n);} else AIRemoveObject(hs,a->obj,REQ_REMOVE); pending.erase(it);}} break;}
           case ID_DATA:{auto*d=(SC_DATA*)r; if(d->req==REQ_USER){memcpy(plane,d->d,24);if(observer()){haveUser=true;tick();}} else if(d->req==REQ_CHECK&&chkOpen){ chkOpen=false; double z=d->d[2]; note("Kopfwagen im Simulator: %.6f %.6f %.1f m, Abstand %.2f km\n",d->d[0],d->d[1],z,dist(user[0],user[1],d->d[0],d->d[1])/1000); } break;} } }
 static void endSession(){
     if(!quitSim){dropLights();for(auto*t:trains)kill(t);for(auto&g:gates)dropGate(g);Sleep(200);} trains.clear();pending.clear();gpending.clear();lpending.clear();for(auto&p:parts){p.obj=0;p.on=p.ask=false;}for(auto&g:gates){for(auto&o:g.obj)o=0;dropGate(g);} haveUser=false;
