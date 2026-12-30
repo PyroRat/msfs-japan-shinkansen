@@ -1,0 +1,7 @@
+extern "C"{
+HRESULT SimConnect_Open(HANDLE*,LPCSTR,HWND,DWORD,HANDLE,DWORD){return 0;} HRESULT SimConnect_Close(HANDLE){return 0;} HRESULT SimConnect_CallDispatch(HANDLE,DispatchProc,void*){return 0;} HRESULT SimConnect_AddToDataDefinition(HANDLE,DWORD,const char*,const char*,DWORD,float,DWORD){return 0;}
+HRESULT SimConnect_RequestDataOnSimObject(HANDLE,DWORD,DWORD,DWORD,DWORD,DWORD,DWORD,DWORD,DWORD){return 0;}
+HRESULT SimConnect_SetDataOnSimObject(HANDLE,DWORD,DWORD o,DWORD,DWORD,DWORD n,void*p){auto i=ob.find(o);if(i!=ob.end())memcpy(i->second.p,p,48);return 0;}
+HRESULT SimConnect_AICreateSimulatedObject(HANDLE,const char*t,SIMCONNECT_DATA_INITPOSITION i,DWORD r){created[t]++; if(missing&&t[0]=='D'){excq=1;return 0;} DWORD o=++no; Ob b;b.t=t;memcpy(b.p,i.a,48);ob[o]=b;asg.push_back({r,o});return 0;}
+HRESULT SimConnect_AIRemoveObject(HANDLE,DWORD o,DWORD){ob.erase(o);return 0;} HRESULT SimConnect_MapClientEventToSimEvent(HANDLE,DWORD,const char*){return 0;} HRESULT SimConnect_TransmitClientEvent(HANDLE,DWORD,DWORD,DWORD,DWORD,DWORD){return 0;} HRESULT SimConnect_SubscribeToSystemEvent(HANDLE,DWORD,const char*){return 0;}
+bool fsCameraGet(int,FsCameraData*d){d->position={CA,CO,50};return true;} bool fsCommBusRegister(const char*,FsCommBusWasmCallback,void*){return true;} bool fsCommBusUnregister(const char*,FsCommBusWasmCallback){return true;} bool fsCommBusCall(const char*,const char*,unsigned int,FsCommBusBroadcastFlags){return true;} }
