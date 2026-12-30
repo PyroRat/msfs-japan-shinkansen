@@ -5,3 +5,7 @@ The glTF models (`.gltf`, `.bin`), textures (`.png`, `.KTX2`) and pictures in th
 Credit: "N700S Project contributors".
 
 The maps in `docs/images/efb_map.png` and `docs/images/efb_station.png` show GSI Tiles of the Geospatial Information Authority of Japan and track data © OpenStreetMap contributors.
+
+The train model of version 1.1.0 (`train/`, `community/n700s-simobjects/`) is based on a model by a colleague of the project author, who agreed to its use.
+
+Names and lettering on the train, such as "N700 Supreme" and the service names, belong to their owners and are not covered by this licence.

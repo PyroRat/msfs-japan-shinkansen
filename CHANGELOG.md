@@ -1,0 +1,33 @@
+# Version 1.1.0 – Okayama Extension & New N700S Model
+
+## New
+- **Line extended to Okayama:** about 160 km of the Sanyo Shinkansen west of Shin-Osaka, with five new stations: Shin-Kobe, Nishi-Akashi, Himeji, Aioi and Okayama. Trains now run through between Tokyo and Okayama, at up to 300 km/h on the new section.
+- **New N700S model:** rebuilt exterior with a more accurate nose, detailed sides, car numbers and new textures.
+- **Service displays:** Nozomi (yellow), Hikari (red) and Kodama (blue) can now be told apart by the displays on the side of the cars.
+- **EFB map, night mode:** dark map and dark interface. It follows the time of day in the simulator, or can be switched on or off by hand.
+- **EFB map, new section:** the line to Okayama and its stations are included in the live map and the departure boards.
+
+## Improved
+- Doors, entrance areas and lights adapted to the new train. The platform gates line up with the new door positions.
+- The EFB map runs smoother and needs less processing time.
+- High embankments across valleys replaced by viaducts.
+
+## Fixed
+- Overhead line masts no longer glow at night.
+- The line no longer glows when seen from far away at night.
+- Light streaks inside tunnels and on platform gates removed.
+- Gaps between the tracks closed at stations with side tracks.
+- Platform gates no longer stick out beyond the end of the platform.
+- Platform buildings no longer hang over the end of the platform.
+- Gaps in the platform roofs of curved stations closed.
+- Terrain no longer covers the track in several places.
+- Flickering surfaces where track sections overlap removed.
+
+## Updating from 1.0
+1. Close the simulator.
+2. Delete the old folders `n700s-tokaido-shinkansen` and `n700s-efb-map` from your Community folder.
+3. Copy the new folders into your Community folder.
+
+## Notes
+- Stations are simplified. Sound is not included.
+- Track data © OpenStreetMap contributors (ODbL). Elevation and map tiles: Geospatial Information Authority of Japan (GSI).
