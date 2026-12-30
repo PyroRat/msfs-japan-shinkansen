@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo>
+	<LODS>
+		<LOD minSize="45" ModelFile="N700S_Door_Standard_LOD00.gltf"/>
+		<LOD minSize="23" ModelFile="N700S_Door_Standard_LOD01.gltf"/>
+		<LOD minSize="9" ModelFile="N700S_Door_Standard_LOD02.gltf"/>
+		<LOD minSize="2.5" ModelFile="N700S_MidCar_Standard_LOD03.gltf"/>
+		<LOD minSize="0" ModelFile="N700S_MidCar_Standard_LOD04.gltf"/>
+	</LODS>
+</ModelInfo>

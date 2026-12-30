@@ -4,7 +4,7 @@
   "title": "N700S Shinkansen Vehicles",
   "manufacturer": "",
   "creator": "N700S Project",
-  "package_version": "0.4.3",
+  "package_version": "1.1.0",
   "minimum_game_version": "1.9.37",
   "minimum_compatibility_version": "9.35.0.265",
   "export_type": "Community",
@@ -16,5 +16,5 @@
       "OlderHistory": ""
     }
   },
-  "total_package_size": "42438520"
+  "total_package_size": "63258736"
 }
