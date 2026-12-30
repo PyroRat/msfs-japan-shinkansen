@@ -8,7 +8,7 @@ static const char* shown(const char*n){ return strcmp(n,"Tokyo")?n:"Tokio"; }
 static void buildRoute(){ auto&q=trk[0]; string o="{\"p\":["; for(int i=q.first;i<=q.last;i+=15)app(o,"[%.5f,%.5f],",q.la[i]*1e-7,q.lo[i]*1e-7); app(o,"[%.5f,%.5f]],\"s\":[",q.la[q.last]*1e-7,q.lo[q.last]*1e-7); for(size_t i=0;i<q.st.size();i++)app(o,"%s[\"%s\",%.5f,%.5f]",i?",":"",shown(q.st[i].name),q.la[q.st[i].node]*1e-7,q.lo[q.st[i].node]*1e-7); mapRoute=o+"]}"; }
 static void buildState(){                                   // once per second from the sim thread: every train of the timetable, visible or not
     double H=cfg["takt_minuten"]*60; string o="\"trains\":["; bool first=true;
-    for(int d=0;d<(int)trk.size();d++){ auto&q=trk[d]; for(long long k=(long long)floor((clockNow-(d?H/2:0))/H)+1;;k--){ auto&pl=planOf(d,k); if(!pl.runs())continue; double tau=clockNow-dep(d,k); if(tau>longest)break; if(tau<pl.c[0].dep||tau>pl.total())continue;
+    for(int d=0;d<(int)trk.size();d++){ auto&q=trk[d]; for(long long k=(long long)floor((clockNow-(d?H/2:0))/H)+1;;k--){ auto&pl=planFor(d,k); if(!pl.runs())continue; double tau=clockNow-dep(d,k); if(tau>longest)break; if(tau<pl.c[0].dep||tau>pl.total())continue;
         double s=pl.sAt(tau),v=pl.vAt(tau)*3.6; Pose p=pose(q,max(0.0,s-187.5),false,&pl); int node=(int)(s/q.step); const char*nx="",*at=""; double eta=0;
         for(auto&c:pl.c){ auto&x=q.st[c.st]; double sx=x.node*(double)q.step; if(fabs(s-sx)<5&&v<1)at=x.name; else if(sx>s+5){nx=x.name;eta=c.arr-tau;break;} }
         int got=0; for(auto*t:trains)if(t->alive&&t->dir==d&&t->k==k)for(auto&c:t->car)got+=c.obj!=0;
