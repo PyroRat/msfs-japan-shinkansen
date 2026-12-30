@@ -2,8 +2,9 @@
 static const double ACC=.65,BRK=.6,VLOOP=20,THROAT=150,SIDEWAY=4.6;     // SIDEWAY: distance of the side track from the main track
 enum{EVERY=1,LOOP=2}; static const int SLOTS=20,TYPES=5;
 static const char* TYPE_NAME[TYPES]={"Nozomi","Hikari","Hikari","Hikari","Kodama"};
-static const char* CALLS[TYPES]={"","Odawara Gifu-Hashima Maibara Himeji","Toyohashi Gifu-Hashima Maibara Nishi-Akashi Himeji","Shizuoka Hamamatsu Himeji Aioi","*"};      // besides the stations where every train stops
-static char FOLGE[2][SLOTS+1]={"014.3004.0024.3004.0",".3104.0004.3204.0004"};
+static const char* CALLS[TYPES]={"","Odawara Gifu-Hashima Maibara Himeji Fukuyama Shin-Yamaguchi","Toyohashi Gifu-Hashima Maibara Nishi-Akashi Himeji Shin-Kurashiki Fukuyama Shin-Iwakuni Tokuyama Shin-Shimonoseki","Shizuoka Hamamatsu Himeji Aioi Fukuyama Mihara Tokuyama Shin-Yamaguchi","*"};      // besides the stations where every train stops
+static char FOLGE[2][SLOTS+1]={"034.0004.132044..000","003040..14324.4000.0"};
+static const int RUECK=5;                                                    // so many repetitions of the pattern are looked at: the slowest train is under way for more than six hours, one pattern lasts two
 static double LEAD[2]={-120,-120};                                             // a Kodama leaves this many seconds before its regular departure, close behind the train in front
 struct Lauf{vector<double> t;vector<float> v;};
 struct Call{int st;double arr,dep;};
@@ -38,7 +39,7 @@ static void buildPlans(){ double H=cfg["takt_minuten"]*60,D=cfg["halt_sekunden"]
             for(int s=0;s<(int)q.st.size();s++)if(callsAt(ty,q.st[s]))p.c.push_back({s,0,0}); p.c[0].dep=ty==4?LEAD[d]:0;p.c[0].arr=p.c[0].dep-D; int n=(int)p.c.size();
             auto chain=[&](int i,int j){for(int a=i;a<j;a++){p.c[a+1].arr=p.c[a].dep+p.run(a,p.nodeS(a+1));p.c[a+1].dep=p.c[a+1].arr+D;}};
             for(int i=0;i<n-1;){ int j=i+1; while(j<n-1&&!(q.st[p.c[j].st].flags&LOOP))j++; bool wait=q.st[p.c[i].st].flags&LOOP; double first=p.c[i].dep; bool ok=false;
-                if(round&&wait)for(double gap:{60.,45.}){ for(double w=0;w<=1500&&!ok;w+=5){ p.c[i].dep=first+w; chain(i,j); ok=true; for(int o:done){ double e=(o-k)*H; for(int r=-3;r<=3&&ok;r++)ok=freeRun(p,i,j,plans[d][o],e+r*SLOTS*H,gap); if(!ok)break; } } if(ok){if(gap<60)tight++;break;} }
+                if(round&&wait)for(double gap:{60.,45.}){ for(double w=0;w<=1500&&!ok;w+=5){ p.c[i].dep=first+w; chain(i,j); ok=true; for(int o:done){ double e=(o-k)*H; for(int r=-RUECK;r<=RUECK&&ok;r++)ok=freeRun(p,i,j,plans[d][o],e+r*SLOTS*H,gap); if(!ok)break; } } if(ok){if(gap<60)tight++;break;} }
                 if(!ok){ p.c[i].dep=first; chain(i,j); if(round&&wait){tight+=100;note("Fahrplan: %s %d ab %s ohne freie Strecke\n",TYPE_NAME[ty],k,q.st[p.c[i].st].name);} } i=j; }
             finish(p); for(auto&x:p.c)most=max(most,x.dep-x.arr); longest=max(longest,p.total()); done.push_back(k); } }
     note("Fahrplan: Nozomi %.0f, Hikari %.0f, Kodama %.0f min, laengster Aufenthalt %.0f min, knappe Abstaende %d\n",plans[0][0].total()/60,longestOf(1),longestOf(4),most/60,tight); planWorst=most; planTight=tight; }

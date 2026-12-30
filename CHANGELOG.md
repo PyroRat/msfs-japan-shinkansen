@@ -1,3 +1,9 @@
+# Unreleased – Hakata Extension
+
+- **Line extended to Hakata:** 392 km more of the Sanyo Shinkansen with 13 new stations, 103 tunnels and the trains running through between Tokyo and Hakata.
+- **Concrete tubes** where a tunnel crosses a valley.
+- New timetable, EFB map to Hakata. Not yet tested in the simulator.
+
 # Version 1.1.0 – Okayama Extension & New N700S Model
 
 ## New

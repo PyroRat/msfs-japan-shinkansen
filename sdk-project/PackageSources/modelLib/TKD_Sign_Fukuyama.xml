@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{5fa453e2-13cc-5a07-bc29-d6a02435777a}">
+    <LODS>
+        <LOD minSize="30" ModelFile="TKD_Sign_Fukuyama_LOD00.gltf"/>
+        <LOD minSize="10" ModelFile="TKD_Sign_Fukuyama_LOD01.gltf"/>
+        <LOD minSize="4" ModelFile="TKD_Sign_Fukuyama_LOD02.gltf"/>
+        <LOD minSize="0.8" ModelFile="TKD_Sign_Fukuyama_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

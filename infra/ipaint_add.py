@@ -13,7 +13,7 @@ def tiles():
     R={}; arr=lambda i:np.asarray(i,np.float32)
     f1,f2=font(62),font(25)
     for k,(en,jp) in enumerate(ln.NAMES):
-        if k<FIRST: continue
+        if k<FIRST or k>=ln.SECOND: continue
         im=Image.new('RGB',(512,128),(246,247,248)); d=ImageDraw.Draw(im); d.rectangle((0,106,512,128),fill=(16,62,150)); d.text((256,38),' '.join(jp) if len(jp)<4 else jp,font=f1,fill=(20,22,26),anchor='mm'); d.text((256,88),en,font=f2,fill=(20,22,26),anchor='mm'); im=im.resize(at.TILES[f'sign{k}'][2:],Image.LANCZOS); R[f'sign{k}']=(arr(im),110,0,arr(im)*.8,None)
     return R
 def finish(I):

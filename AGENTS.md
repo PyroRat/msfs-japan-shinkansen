@@ -11,6 +11,10 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 - `infra/place.py` writes all scenery XML. Do not edit the XML by hand.
 - The line is made in sections (`infra/section.py`, environment variable `SECTION`). `line.py`, `urban.py`, `place.py` and `huegel.py` work on one section, `route3.py` joins them. Run `route3.py` after every change. The top speed is `vmax` in `section.py`.
 - The nodes of the Tokaido section must not move, the platform gates stand at them. A new section continues its 10 m grid.
+- Section `hakata` (Okayama - Hakata) uses a transverse Mercator grid (`loc`, `geo`, `turn` in `infra/section.py`), because one scale for all latitudes left gaps of up to 20 cm between the pieces. Its stations come from `infra/data/hakata_stations.json`.
+- Station signs from number 22 on are in a second atlas, `INFRB_*` (`infra/ipaint_b.py`).
+- `drive/run/n700s_route.bin` is format N7R4 (24 characters per station name). Module and file must match.
+- After a change of line, stops or `FOLGE` in `drive/fahrplan.h`, check that the log says 0 tight gaps.
 - The door positions of the train stand in three places: `train/src/layout.py`, `DOOR` in `infra/imodels.py` (platform gates) and the gate leaves in `train/pack.py`. Change them together.
 - `infra/ipaint_add.py` paints only the later tiles into the texture atlas. `ipaint.py` repaints everything, and other fonts then change the old signs.
 

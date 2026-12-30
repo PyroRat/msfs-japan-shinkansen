@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{3b2390de-ed15-5b3f-a2e8-c2eebb96bf28}">
+    <LODS>
+        <LOD minSize="30" ModelFile="TKD_Sign_Kokura_LOD00.gltf"/>
+        <LOD minSize="10" ModelFile="TKD_Sign_Kokura_LOD01.gltf"/>
+        <LOD minSize="4" ModelFile="TKD_Sign_Kokura_LOD02.gltf"/>
+        <LOD minSize="0.8" ModelFile="TKD_Sign_Kokura_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>
