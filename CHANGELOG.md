@@ -3,6 +3,7 @@
 - **Line extended to Hakata:** 392 km more of the Sanyo Shinkansen with 13 new stations, 103 tunnels and the trains running through between Tokyo and Hakata.
 - **Concrete tubes** where a tunnel crosses a valley.
 - New timetable, EFB map to Hakata. Not yet tested in the simulator.
+- **Hakata approach corrected:** the rails lay up to 5 m too low at Yoshizuka, and the simulator terrain covered the viaduct up to Hakata station.
 
 # Version 1.1.0 – Okayama Extension & New N700S Model
 
