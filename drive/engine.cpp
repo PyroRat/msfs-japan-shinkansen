@@ -81,16 +81,17 @@ static const char* title(const string&part){ static map<string,string> m; auto&t
 static const char* partOf(int i){ int w=i+1; return CAR[w==1?0:w==16?1:(w==5||w==12)?3:(w>=8&&w<=10)?4:2]; }
 static string service(const Plan*p){ return p->type==0?"":p->type==4?"_K":"_H"; }     // destination display on the cars: Nozomi, Hikari, Kodama
 // Doctor Yellow (class 923, 7 cars): the inspection train is a rare sight: one round trip Tokyo - Hakata in two days. The real one runs about every ten days (doctor_yellow = 10).
-// Three trips in four take the place of a Nozomi, the fourth that of a Kodama. It calls where that train calls, but no door opens.
+// It takes the place of a Nozomi and runs through without a stop (planDY in fahrplan.h).
 // doctor_yellow = days from trip to trip, 0 = never. The choice follows the calendar, so it does not repeat every week and a train that leaves the range and comes back is still the same one.
 static double clockNow=0;
 static const int NDY=7; static bool dyOff=false; static double epoch0=0;      // epoch0 + clock = seconds since 1970; the clock itself starts anew every week
 static void startClock(double unix_){ const double W=86400.*7; clockNow=fmod(unix_,W)+W; epoch0=unix_-clockNow; }
-static bool isDY(int dir,long long k,const Plan&p){ double P=cfg["doctor_yellow"]*86400; if(dyOff||P<=0)return false; double H=cfg["takt_minuten"]*60,T=epoch0+dep(dir,k),back=min(86400.,P*.1);
-    long long c=(long long)floor(T/P); int type=c%4==3?4:0; if(p.type!=type)return false;
+static bool isDY(int dir,long long k,const Plan&p){ double P=cfg["doctor_yellow"]*86400; if(dyOff||P<=0||p.type!=0||!p.runs())return false; double H=cfg["takt_minuten"]*60,T=epoch0+dep(dir,k),back=min(86400.,P*.1);
+    long long c=(long long)floor(T/P);
     unsigned long long x=(unsigned long long)c+0x9E3779B97F4A7C15ull; x=(x^(x>>30))*0xBF58476D1CE4E5B9ull; x=(x^(x>>27))*0x94D049BB133111EBull; x^=x>>31;
     double at=c*P+(x%100000)/1e5*(P-2*back)*.5+(dir?back:0); if(T<at)return false;                                              // the first train of its kind after this moment
-    for(int j=1;j<=SLOTS;j++){ auto&q=planOf(dir,k-j); if(q.runs()&&q.type==type)return T-j*H<at; } return true; }
+    for(int j=1;j<=SLOTS;j++){ auto&q=planOf(dir,k-j); if(q.runs()&&q.type==0)return T-j*H<at; } return true; }
+static const Plan& planFor(int d,long long k){ auto&p=planOf(d,k); return isDY(d,k,p)&&dyPlan[d].runs()?dyPlan[d]:p; }      // what really runs in this slot
 static string dyPart(int dir,int i){ int c=dir?NDY-i:i+1; return "DY_Car0"+to_string(c)+(i==NDY-1?"_Tail":""); }       // car 1 is at the Hakata end, car 7 at the Tokyo end
 static bool turned(const Train*t,int i){ return t->dy?(t->dir?i>0:i==NDY-1):i==NCAR-1; }                              // cars 1 to 6 are built with their front to Hakata, car 7 with its nose to the front
 struct Pose{double lat,lon,alt,pitch,bank,hdg;};        // same order as data definition 1
@@ -114,11 +115,11 @@ static void manage(){                                       // once per second: 
     static double begun=wall(); if(wall()-begun>5)shifted=true;    // the clock is only set at program start, so the map stays true when you move there
     if(!shifted&&cfg["erster_zug_sofort"]>0&&d0<10000){ double best=1e12; for(int k=0;k<SLOTS;k++){ if(!planOf(0,k).runs())continue; double x=clockNow+35-planOf(0,k).tauAt(max(s0,trk[0].first*(double)trk[0].step+1))-k*H,P=SLOTS*H; x-=P*floor(x/P+.5); if(fabs(x)<fabs(best))best=x; } offset-=best; clockNow-=best; shifted=true; }
     struct Cand{double d;int dir;long long k;}; vector<Cand> c;
-    for(int d=0;d<(int)trk.size();d++){ auto&q=trk[d]; long long k1=(long long)floor((clockNow-(d?H/2:0))/H)+2; for(long long k=k1;dep(d,k)>clockNow-longest-dw;k--){ auto&pl=planOf(d,k); if(!pl.runs())continue; double tau=clockNow-dep(d,k); if(tau<pl.c[0].arr||tau>pl.total()+dw)continue; double s=pl.sAt(tau),m=1e12; for(double o:{0.,-200.,-375.})m=min(m,dist(user[0],user[1],q.lat(s+o),q.lon(s+o))); c.push_back({m,d,k}); } }
+    for(int d=0;d<(int)trk.size();d++){ auto&q=trk[d]; long long k1=(long long)floor((clockNow-(d?H/2:0))/H)+2; for(long long k=k1;dep(d,k)>clockNow-longest-dw;k--){ auto&pl=planFor(d,k); if(!pl.runs())continue; double tau=clockNow-dep(d,k); if(tau<pl.c[0].arr||tau>pl.total()+dw)continue; double s=pl.sAt(tau),m=1e12; for(double o:{0.,-200.,-375.})m=min(m,dist(user[0],user[1],q.lat(s+o),q.lon(s+o))); if(pl.type==DYTYPE&&m<R)m*=.001; c.push_back({m,d,k}); } }
     sort(c.begin(),c.end(),[](const Cand&a,const Cand&b){return a.d<b.d;}); size_t mx=(size_t)cfg["max_zuege"];
     for(auto*t:trains){ double m=1e12;size_t r=0; for(size_t i=0;i<c.size();i++)if(c[i].dir==t->dir&&c[i].k==t->k){m=c[i].d;r=i;} if(m>R*1.2||r>=mx+1){kill(t);printf("Zug %s entfernt\n",t->dir?"nach Tokio":"nach Hakata");} }
     trains.erase(remove_if(trains.begin(),trains.end(),[](Train*t){return !t->alive;}),trains.end());   // objects keep living in 'pending' until answered
-    if(wall()>blockUntil) for(size_t i=0;i<c.size()&&i<mx;i++){ if(c[i].d>R||trains.size()>=mx)break; bool ex=false; for(auto*t:trains)ex|=t->dir==c[i].dir&&t->k==c[i].k; if(!ex){auto*t=new Train;t->dir=c[i].dir;t->k=c[i].k;t->pl=&planOf(t->dir,t->k);t->dy=isDY(t->dir,t->k,*t->pl);t->n=t->dy?NDY:NCAR;t->s=t->pl->sAt(clockNow-dep(t->dir,t->k));trains.push_back(t);printf("%s %s erscheint in %.1f km Entfernung\n",TYPE_NAME[t->pl->type],t->dir?"nach Tokio":"nach Hakata",c[i].d/1000);} }
+    if(wall()>blockUntil) for(size_t i=0;i<c.size()&&i<mx;i++){ if(c[i].d>R||trains.size()>=mx)break; bool ex=false; for(auto*t:trains)ex|=t->dir==c[i].dir&&t->k==c[i].k; if(!ex){auto*t=new Train;t->dir=c[i].dir;t->k=c[i].k;t->pl=&planFor(t->dir,t->k);t->dy=t->pl->type==DYTYPE;t->n=t->dy?NDY:NCAR;t->s=t->pl->sAt(clockNow-dep(t->dir,t->k));trains.push_back(t);printf("%s %s erscheint in %.1f km Entfernung\n",TYPE_NAME[t->pl->type],t->dir?"nach Tokio":"nach Hakata",c[i].d/1000);} }
     if(wall()-lastMsg>30){ lastMsg=wall(); if(d0>R)printf("Du bist %.0f km von der Strecke entfernt. Guter Ort: Fuji-Ebene, 35.142 N 138.663 E\n",d0/1000);
         else for(int d=0;d<(int)trk.size();d++){ double x,s=max(nearest(trk[d],user[0],user[1],x),trk[d].first*(double)trk[d].step),w=1e12; int ty=0; for(int k=0;k<SLOTS;k++){ auto&pl=planOf(d,k); if(!pl.runs())continue; double P=SLOTS*H,y=clockNow-dep(d,k)-pl.tauAt(s); y=ceil(y/P)*P-y; if(y<w){w=y;ty=pl.type;} } printf("Naechste Durchfahrt %s: %s in %d:%02d min\n",d?"nach Tokio":"nach Hakata",TYPE_NAME[ty],int(w)/60,int(w)%60);} }
     static double lastChk=0; if(wall()-lastChk>10){ lastChk=wall(); note("Beobachter %.5f %.5f, Flugzeug %.5f %.5f, Strecke %.2f km, Zuege %d\n",user[0],user[1],plane[0],plane[1],d0/1000,(int)trains.size());
