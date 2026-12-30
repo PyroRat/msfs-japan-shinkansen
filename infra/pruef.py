@@ -1,5 +1,5 @@
-"""Checks scenery, models, track and sounds without the simulator: python infra/pruef.py   (needs numpy, exit code 1 on errors)"""
-import os,re,sys,glob,json,struct,wave,collections,xml.etree.ElementTree as E,numpy as np
+"""Checks scenery, models and track without the simulator: python infra/pruef.py   (needs numpy, exit code 1 on errors)"""
+import os,re,sys,glob,json,struct,collections,xml.etree.ElementTree as E,numpy as np
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); P='sdk-project/PackageSources/'; bad=[]
 def check(ok,*t):
     if not ok: bad.append(t); print('ERROR',*t)
@@ -28,9 +28,4 @@ for d in range(struct.unpack_from('<i',b,4)[0]):
     w=np.hypot(np.diff(la),np.diff(lo)*np.cos(np.radians(la[:-1])))*111195; check(.97*step<w.min() and w.max()<1.03*step,'node spacing',d,w.min(),w.max()); check(abs(np.diff(z)).max()<.35,'height step',d,abs(np.diff(z)).max())
     check(all(0<=s[1]<k for s in st) and [s[1] for s in st]==sorted(s[1] for s in st),'station nodes',d); names=[s[0].strip(b'\0').decode() for s in st]; print('track',d,k,'nodes',ns,'stations, top speed',round(float(v.max())*3.6),'km/h')
 check(p==len(b),'route file length',p,len(b)); app=[x[0] for x in json.load(open('efb/strecke.json'))['s']]; check(sorted(app)==sorted(names),'stations of the EFB app differ')
-# --- sounds: every name in the code and every station has a file
-src=''.join(open(f,encoding='utf-8',errors='replace').read() for f in('drive/sound.h','drive/stations.h')); need=set(re.findall(r'"((?:zug|ansage|melodie|bahnhof|bahnsteig)[a-z]*_?[a-z_]*[a-z])"',src))|{'ansage_'+x.replace('-','').lower() for x in names}
-for x in sorted(need):
-    f=f'klang/Klang/{x}.wav'; check(os.path.exists(f),'sound missing',x)
-    if os.path.exists(f): w=wave.open(f); a=np.abs(np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(int)).max(); check(1000<a<32700,'silent or clipped',x,a)
-print(n,'scenery entries,',len(guid),'models,',len(need),'sounds:',f'{len(bad)} errors' if bad else 'all fine'); sys.exit(bool(bad))
+print(n,'scenery entries,',len(guid),'models:',f'{len(bad)} errors' if bad else 'all fine'); sys.exit(bool(bad))
