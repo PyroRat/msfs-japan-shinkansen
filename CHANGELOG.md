@@ -1,3 +1,7 @@
+# Unreleased
+
+- **Shinagawa station rebuilt:** the trains now run into the station building, with walls, ceiling and lights. The JR and Keikyu platforms, tracks and concourses are included as simplified models, and photogrammetry is removed in the whole station area. Not yet tested in the simulator.
+
 # Version 1.1.0 – Okayama Extension & New N700S Model
 
 ## New

@@ -25,6 +25,9 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 - The atlas repeats. Nothing may shine at its lower edge, or it shows at the upper edge of track and concrete.
 - Real stations can be wider than ours. Where the simulator has photogrammetry, cut out the whole real building (`kobe` in `infra/place.py`), or warped rests remain beside the platforms.
 
+- Shinagawa (`infra/shinagawa*.py`) has its own station, throat and sign models. Its cross-section is not symmetric: our two main tracks stand where track 21 of the real station is, tracks 22 to 24 lie east of them. One polygon removes the photogrammetry of the whole station, `place.py` leaves out the usual strips there.
+- Heights of the Shinagawa buildings and of the Keikyu ramp are estimated from pictures.
+
 ## SimObjects
 
 - Our models were invisible when they came from the SDK project, and visible as a ready-made package in the Community folder. Cause unknown. Moving models therefore live in `community/`.

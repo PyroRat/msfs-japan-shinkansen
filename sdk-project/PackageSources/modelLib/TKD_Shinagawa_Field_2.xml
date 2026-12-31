@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{f88b86d0-1f56-5702-b78b-1778f4ba827c}">
+    <LODS>
+        <LOD minSize="24" ModelFile="TKD_Shinagawa_Field_2_LOD00.gltf"/>
+        <LOD minSize="8" ModelFile="TKD_Shinagawa_Field_2_LOD01.gltf"/>
+        <LOD minSize="3" ModelFile="TKD_Shinagawa_Field_2_LOD02.gltf"/>
+        <LOD minSize="0.3" ModelFile="TKD_Shinagawa_Field_2_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>
