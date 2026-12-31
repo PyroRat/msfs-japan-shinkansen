@@ -21,6 +21,7 @@ def tiles():
         im=Image.new('RGB',(512,128),(246,247,248)); d=ImageDraw.Draw(im); d.rectangle((0,106,512,128),fill=(16,62,150)); d.text((256,38),' '.join(jp) if len(jp)<4 else jp,font=f1,fill=(20,22,26),anchor='mm'); d.text((256,88),en,font=f2,fill=(20,22,26),anchor='mm'); im=im.resize(at.TILES[f'sign{k}'][2:],Image.LANCZOS); R[f'sign{k}']=(arr(im),110,0,arr(im)*.8,None)
     im=Image.new('RGB',(512,192),(246,247,248)); d=ImageDraw.Draw(im); d.rectangle((0,158,512,192),fill=(0,128,60)); d.text((256,58),'東 京',font=font(80),fill=(20,22,26),anchor='mm'); d.text((256,128),'Tokyo',font=font(36),fill=(20,22,26),anchor='mm'); R['signe']=(arr(im.resize((256,96),Image.LANCZOS)),110,0,arr(im.resize((256,96),Image.LANCZOS))*.8,None)
     x=np.arange(128); rng=np.random.default_rng(5); g=np.repeat((np.where(x%8<2,-14,0)+4*np.sin(x*.7))[None],128,0)+rng.normal(0,3,(128,128)); R['roofe']=(np.array([134,176,170],np.float32)+g[...,None],150,0,np.zeros((128,128,3),np.float32),np.repeat(np.where(x%8<2,2.,0)[None],128,0)); R['red']=(np.full((32,64,3),(178,32,28),np.float32),130,0,np.zeros((32,64,3),np.float32),None)
+    rng=np.random.default_rng(8); g=rng.normal(0,1,(64,128)); g=(g+np.roll(g,1,0)*.5+np.roll(g,1,1)*.5)*13; R['ballast']=(np.array([119,111,103],np.float32)+g[...,None],235,0,np.zeros((64,128,3),np.float32),g/9)      # colour of the ballast in the tile track
     return R
 def finish(I):
     """I: dict of the four maps. Lower edge of the atlas = continuation of track and conc above it; no lit window at the two ends of the facade"""

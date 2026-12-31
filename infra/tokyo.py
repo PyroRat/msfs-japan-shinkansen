@@ -14,8 +14,9 @@ def _meet(a,b,d=.35):                                                           
     i=np.flatnonzero((F>300)&(abs(O[a]-O[b])<d)); return F[i[0]] if len(i) else _ends(a)[1]
 def _meetn(a,b,d=.35):
     i=np.flatnonzero((F<0)&(abs(O[a]-O[b])<d)); return F[i[-1]] if len(i) else _ends(a)[0]
+NOSE=44.5                                                                           # the office block north of platforms 16 to 19 starts here
 STUB=float(min(_ends(k)[1] for k in(20,21,22,23)))-4                                  # southern ends of the Tohoku tracks
-RANGE={20:(_meetn(20,22),STUB),21:(_meetn(21,22),STUB),22:(NORTH,STUB),23:(NORTH,STUB),14:(32.,_meet(14,16)),15:(32.,_meet(15,14)),16:(34.,_meet(16,17,.2)),17:(34.,END),18:(34.,END),19:(34.,_meet(19,18))}
+RANGE={20:(_meetn(20,22),STUB),21:(_meetn(21,22),STUB),22:(NORTH,STUB),23:(NORTH,STUB),14:(max(_ends(14)[0],_ends(15)[0]),_meet(14,16)),15:(max(_ends(14)[0],_ends(15)[0]),_meet(15,14)),16:(NOSE+1,_meet(16,17,.2)),17:(NOSE+1,END),18:(NOSE+1,END),19:(NOSE+1,_meet(19,18))}      # 14 and 15 run on beyond their platform, 16 to 19 end at the office block
 ZOFF={17:0,18:0,16:.012,19:.012,14:.024,15:.036,22:0,23:0,21:.012,20:.024}              # where tracks run into each other one lies slightly higher, else they flicker
 def off(k,f):
     i=np.flatnonzero(np.isfinite(O[k])); return np.interp(f,F[i],O[k][i])
@@ -33,47 +34,41 @@ def east(ks,f): return np.max([off(k,f) for k in ks],axis=0)
 half=lambda f:(off(15,f)+off(16,f))/2
 # decks: name, from, to, western edge, eastern edge, solid building below (station), parapet east
 def live(f): return [k for k in O if RANGE[k][0]-12<=f<=RANGE[k][1]+4]
-DECK=[('N',NORTH,26.,lambda f:np.min([np.where(f>=RANGE[k][0],off(k,f),off(22,f)) for k in(20,21,22)],axis=0)-2.6,lambda f:off(23,f)+2.9,False,True),
+DECK=[('N',NORTH,26.,lambda f:np.min([np.where(f>=RANGE[k][0],off(k,f),off(22,f)) for k in(20,21,22)],axis=0)-2.6,lambda f:np.where(f>=RANGE[14][0]-1.5,off(15,f)+2.6,off(23,f)+2.9),False,True),
  ('W',26.,480.,lambda f:off(20,f)-WM,lambda f:np.where(off(16,f)-off(15,f)<9,half(f),off(15,f)+2.6),True,False),
- ('E',26.,480.,lambda f:np.where(off(16,f)-off(15,f)<9,half(f),off(16,f)-2.6),lambda f:off(19,f)+EM,True,True),
+ ('E',NOSE,480.,lambda f:np.where(off(16,f)-off(15,f)<9,half(f),off(16,f)-2.6),lambda f:off(19,f)+EM,True,True),
  ('S',480.,STUB+4,lambda f:off(20,f)-WM,lambda f:np.maximum(off(19,f)+EM,5.72),False,True),
  ('T',STUB+4,END,lambda f:np.minimum(np.where(f<RANGE[14][1],off(14,f),-2.15),-2.15)-3.57*np.clip((f-600)/90,0,1)-WM*(1-np.clip((f-600)/90,0,1)),lambda f:np.maximum(np.where(f<RANGE[19][1],off(19,f),2.15)+EM+1.22*np.clip((f-600)/90,0,1),5.72),False,True)]
 def cuts():
-    e=[NORTH,-390,-340,-290,-240,-190,-140,-90,-40,26,75,125,175,225,275,325,375,425,480,STUB+4]; e+=list(np.linspace(STUB+4,END,4)[1:]); return e
+    e=[NORTH,-390,-340,-290,-240,-190,-140,-90,RANGE[14][0]-1.5,26,75,125,175,225,275,325,375,425,480,STUB+4]; e+=list(np.linspace(STUB+4,END,4)[1:]); return e
 def chunks():
     """(name, deck names, f0, f1); west and east half of the station are separate models"""
     R=[]; e=cuts()
     for i,(a,b) in enumerate(zip(e[:-1],e[1:])):
         for d in DECK:
-            if d[1]<=a+.1 and d[2]>=b-.1: R.append((f'TKD_Tokyo_{d[0]}{i:02d}',d,a,b))
+            u,v=max(a,d[1]),min(b,d[2])
+            if v-u>1: R.append((f'TKD_Tokyo_{d[0]}{i:02d}',d,u,v))
     return R
 def frame(a,b): m=(a+b)/2; c=mid(m); l=lft(m); return c,np.array([l[1],-l[0]]),l          # origin, x (south), y (east)
 def outline(d,a,b,grow=.3,n=10):
-    f=np.arange(a,b+.01,8.) if b-a>8 else np.array([a,b]); f=np.r_[f[f<b-2],b]; return np.vstack([pts(f,d[3](f)-grow),pts(f,d[4](f)+grow)[::-1]])
-def outlines(grow):
-    """cut-outs as lon/lat, one per deck, long ones in parts"""
-    R=[]
-    for d in DECK:
-        n=max(1,int(np.ceil((d[2]-d[1])/240))); e=np.linspace(d[1],d[2],n+1)
-        for a,b in zip(e[:-1],e[1:]): R.append(geo(outline(d,a-(.3 if a==d[1] else 0),b+(.3 if b==d[2] else 0),grow)))
-    return R
+    f=np.arange(a,b+.01,8.) if b-a>8 else np.array([a,b]); f=np.r_[f[f<b-2],b]; x=RANGE[14][0]-1.5; f=np.sort(np.r_[f,x-.02,x+.02]) if a<x-1 and b>x+1 else f; return np.vstack([pts(f,d[3](f)-grow),pts(f,d[4](f)+grow)[::-1]])
 def placements():
     """(model, lon, lat, height, heading)"""
     R=[]
     for n,d,a,b in chunks(): c,x,_=frame(a,b); g=geo(c); R.append((n,float(g[0]),float(g[1]),ZT,float(np.degrees(np.arctan2(x[0],x[1]))%360)))
-    return R
+    import tokyo_west; return R+tokyo_west.placements()
 def build(d,f0,f1,lv,im):
     """one chunk; im = module imodels (its helpers), lv 3 = finest"""
+    import tokyo_west as tw,shapely
     m=im.M(); rib=im.rib; at=im.at; C,X,Y=frame(f0,f1)
     def L(P,z): P=np.asarray(P)-C; return np.c_[P@X,P@Y,np.broadcast_to(np.asarray(z,float),len(P))]
     def v3(w): return (w@X,w@Y,0.)
     def grid(a,b,step): n=max(1,int(round((b-a)/step))); return np.linspace(a-.02*(a==f0),b+.02*(b==f1),n+1)      # chunks overlap by 4 cm, no light shines through the seams
     ST={3:6.25,2:6.25,1:12.5,0:25.}[lv]; clip=lambda a,b:(max(a,f0),min(b,f1))
-    name,D0,D1,WE,EE,solid,par=d; group={'N':(20,21,22,23),'W':(20,21,22,23,14,15),'E':(16,17,18,19)}.get(name,tuple(O))
+    name,D0,D1,WE_,EE_,solid,par=d; WE,EE=[lambda f,g=g:g(np.clip(f,f0+.02,f1-.02)) for g in(WE_,EE_)]      # steps of the edge lie exactly between two chunks
+    group={'N':(20,21,22,23),'W':(20,21,22,23,14,15),'E':(16,17,18,19)}.get(name,tuple(O))
     # deck
-    f=grid(f0,f1,ST); w,e=pts(f,WE(f)),pts(f,EE(f)); ok=1
-    q=[w+(e-w)*t for t in np.linspace(0,1,4 if lv>=2 else 2)]
-    for a,b in zip(q[:-1],q[1:]): rib(m,L(a,-.26),L(b,-.26),'conc',(0,0,1))
+    f=grid(f0,f1,ST); w,e=pts(f,WE(f)),pts(f,EE(f)); tw.fill(m,at,shapely.Polygon(np.vstack([w,e[::-1]])).buffer(0),-.26,'ballast',C,X,Y,{3:(8.,4.),2:(8.,4.),1:(16.,8.),0:(48.,24.)}[lv])
     Yw,Ye=(0,-1,0),(0,1,0)
     if solid:
         rib(m,L(w,-.26),L(w,-13),'conc',Yw)
@@ -97,6 +92,8 @@ def build(d,f0,f1,lv,im):
     for x,s in((f0,-1),(f1,1)):                                                        # open ends of the decks
         if (abs(x-D0)<.1 or abs(x-D1)<.1) and not abs(x-END)<.1:
             a,b=pts([x],WE(np.array([x])))[0],pts([x],EE(np.array([x])))[0]; r=np.linspace(0,1,5)[:,None]; r=a+(b-a)*r; rib(m,L(r,-.26),L(r,-13 if solid else -2.4),'conc',(s,0,0))
+    if name=='N' and abs(f0-RANGE[14][0]+1.5)<.1:                                         # northern end of the siding tracks 14 and 15
+        o=np.array([float(off(23,f0-.1))+2.7,float(EE(np.array([f0]))[0])]); r=pts([f0,f0],o); rib(m,L(r,1.0),L(r,-1.2),'wall',(-1,0,0)); rib(m,L(pts([f0+.22]*2,o),1.0),L(pts([f0+.22]*2,o),-.26),'wall',(1,0,0)); rib(m,L(r,1.0),L(pts([f0+.22]*2,o),1.0),'conc',(0,0,1),(0,.05)); rib(m,L(r,-1.2),L(r,-2.4),'conc',(-1,0,0))
     # tracks
     for k in group:
         a,b=clip(*RANGE[k])
@@ -160,6 +157,7 @@ def lamps():
     return R
 def models(im):
     for n,d,a,b in chunks(): im.export(n,lambda lv,d=d,a=a,b=b:build(d,a,b,lv,im),[70,26,9,.5])
+    import tokyo_west; tokyo_west.models(im)
 if __name__=='__main__':
     import imodels as im
     models(im)

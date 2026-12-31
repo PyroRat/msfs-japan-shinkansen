@@ -143,7 +143,7 @@ for st in L['stn']:                                                             
     if st['name']=='Hakata': ss=np.linspace(st['c']-st['mod']*12.5,st['c']+st['mod']*12.5,12); Q=np.array([at(x) for x in ss]); t=np.gradient(Q,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; polys.append(np.vstack([Q-l*19.,(Q-l*34.)[::-1]]))
 own=[P for P in polys[len(merged)-len([m for m in merged if kobe and m[2]=='station' and any(m[0]<st['c']<m[1] for st in kobe)]):]]      # hand-made ones (Shin-Kobe, Hakata) keep their full cut
 tin,over_=photo.cuts(spans,at,lambda a,b:(lambda f:lambda x:max(6.2,f(x)-1.2))(taper(a,b)),END,[(st['c']-202,st['c']+212) for st in kobe]); bridge=lambda s,m=0:any(a-m<s<b+m for a,b in over_)
-if sec.NAME=='tokaido': tin+=[sec.loc(P) for P in tokyo.outlines(.3)]; polys+=[sec.loc(P) for P in tokyo.outlines(1.5)]
+if sec.NAME=='tokaido': import tokyo_west; _c,_w=tokyo_west.cutouts(.3); tin+=[sec.loc(P) for P in _c]; polys+=[sec.loc(P) for P in _w]
 pickle.dump(polys,open(sec.f('polys.pkl'),'wb'))
 # --- cuttings: the terrain mesh of the simulator is too coarse for them, so it is lowered to just below the track. FlattenMode 1 = on (the SDK documentation has it the wrong way round), altitude in m MSL
 src=open('line.py',encoding='utf-8').read(); nt=dict(); exec("import os,io,urllib.request,urllib.error,concurrent.futures as cf,numpy as np\nfrom PIL import Image\nSRC='gsi'\n"+src[src.index('# ---- terrain'):src.index('z0=ground(g)')],nt)

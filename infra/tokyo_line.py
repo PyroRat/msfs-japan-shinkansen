@@ -7,7 +7,7 @@ import section as sec
 LA,LO=35.681,139.7675; E2=.00669438; _s=np.sin(np.radians(LA))**2; KY=np.radians(1)*6378137.*(1-E2)/(1-E2*_s)**1.5; KX=np.radians(1)*6378137./np.sqrt(1-E2*_s)*np.cos(np.radians(LA))
 def loc(g): g=np.asarray(g,float); return np.stack([(g[...,0]-LO)*KX,(g[...,1]-LA)*KY],-1)      # true metres around the station; the grid of the section is 0.7 % off here
 def geo(p): p=np.asarray(p,float); return np.stack([p[...,0]/KX+LO,p[...,1]/KY+LA],-1)
-JOIN=78; ZT=9.5                                                                       # ZT: rail height. Not surveyed: the streets below (2.7 m) need 4.6 m of clearance plus the bridge
+JOIN=78; ZT=10.8                                                                      # ZT: rail height, measured on a screenshot: from the width of the gauge the tracks of the photogrammetry beside ours lie at 11 m (+-1)
 NORTH=-440.; SOUTH=760.; STEP=5.
 def arc(p): return np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]
 def frame(p): t=np.gradient(p,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; return t,np.c_[-t[:,1],t[:,0]]
@@ -28,7 +28,7 @@ def main():
     p=L['p'].copy(); p[:JOIN]=back(M,JOIN,old2[JOIN]); p[JOIN:160]=old2[JOIN:]
     ang=np.degrees(np.unwrap(np.arctan2(*np.diff(p[:140],axis=0).T))); print('largest change of direction per 10 m, new',abs(np.diff(ang)).max().round(2),'at',int(abs(np.diff(ang)).argmax()),'moved',[(i*10,np.hypot(*(p[i]-old2[i])).round(1)) for i in range(0,JOIN+4,8)])
     q=L['q']; t,left=frame(p); L.update(p=p,t=t,left=left,g=sec.geo(p))
-    z=L['z'].copy(); L.setdefault('z_old',z[:200].copy()); z[:200]=L['z_old']; w=np.clip((np.arange(200)-105)/20,0,1); w=w*w*(3-2*w); z[:200]=ZT*(1-w)+z[:200]*w; L['z']=z; L['br']=L['br'].copy(); L['br'][:125]=True; print('height',z[90:140:5].round(2),'steepest',abs(np.diff(z[:200])).max().round(3))
+    z=L['z'].copy(); L.setdefault('z_old',z[:200].copy()); z[:200]=L['z_old']; w=np.clip((np.arange(200)-72)/53,0,1); w=w*w*(3-2*w); zo=z[:200].copy(); zo[:125]=np.maximum(zo[:125],zo[125]); z[:200]=ZT*(1-w)+zo*w; L['z']=z; L['br']=L['br'].copy(); L['br'][:125]=True; print('height',z[90:140:5].round(2),'steepest',abs(np.diff(z[:200])).max().round(3))
     # --- the two running tracks
     for d,k in enumerate(L['tr']):
         n=len(k['s']); F=p[:170]+left[:170]*2.15*(1 if d==0 else -1); s=arc(F); u=np.arange(0,s[-1],1.); F=np.c_[np.interp(u,s,F[:,0]),np.interp(u,s,F[:,1])]; P0=k['p'].copy(); j=90
