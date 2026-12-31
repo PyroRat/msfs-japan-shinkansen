@@ -5,6 +5,8 @@
 - New timetable, EFB map to Hakata. Not yet tested in the simulator.
 - **Hakata approach corrected:** the rails lay up to 5 m too low at Yoshizuka, and the simulator terrain covered the viaduct up to Hakata station.
 - **Photogrammetry cities:** road, footpath and railway bridges above the line stay whole and the trains run through below them. The cut-outs are only as wide as our own track, and follow the outlines of the houses, so that fewer half houses and stretched walls remain. The terrain beside the track is no longer lowered in Tokyo, Yokohama, Kyoto, Osaka and Hiroshima. The track no longer runs into the tower behind Tokyo station. Not yet tested in the simulator.
+- **Shinagawa:** no more curtain of stretched facade beside the platforms. The tunnel south of the station has low portals at street level instead of a high earth bank, the streets above it stay whole.
+- **Tunnel mouths:** the closed end of the earth cover stood inside the bore and filled it with grass on the whole line. In cities no earth cover where the tunnel is deep enough.
 - **Known issue:** not compatible with SamScene3D RJFF Fukuoka. One of its city buildings stands on the platforms of Hakata station.
 
 # Version 1.1.0 – Okayama Extension & New N700S Model

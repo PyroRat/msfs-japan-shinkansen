@@ -5,15 +5,19 @@ The simulator pulls everything inside a cut-out down to the ground. A house or b
 - a building that reaches only a little beyond the cut is taken out completely (buildings.pkl), so that no half of it remains."""
 import os,pickle,numpy as np,shapely
 import section as sec
-CORE={'station':18.4,'throat':0.,'portal':16.,'Viaduct':6.2,'Embankment':6.6}         # half widths; throat: follows the narrowing structure
-ROOM={'station':16.,'throat':10.,'portal':0.,'Viaduct':8.,'Embankment':8.}              # so far a building may reach beyond the cut and still be taken out completely
+CORE={'station':18.4,'throat':0.,'portal':16.,'lowportal':6.6,'Viaduct':6.2,'Embankment':6.6}         # half widths; throat: follows the narrowing structure
+ROOM={'station':16.,'throat':10.,'portal':0.,'lowportal':0.,'Viaduct':8.,'Embankment':8.}              # so far a building may reach beyond the cut and still be taken out completely
 # areas with photogrammetry in MSFS 2024 (World Update 20 and older): here also the terrain is shaped only below our own structure. lon0,lon1,lat0,lat1
 CITY=dict(tokyo=(139.55,139.80,35.47,35.70),kyoto=(135.70,135.80,34.95,35.02),osaka=(135.44,135.62,34.68,34.80),hiroshima=(132.38,132.53,34.35,34.45))
 BIG=('motorway','trunk','primary','secondary','tertiary','monorail','standard_gauge'); STEP=5.
+AIR,IN=6.,4.                                                                            # the photogrammetry of a wall stands up to some metres beside its outline on the map: go that far into the free space behind the house (Shinagawa: with 1 m the whole facade stayed as a curtain). IN: walls that end this little inside our own edge count too
+QUIET=dict(tokaido=1000.)                                                               # Tokyo station: cut by hand, no extra space
+# measured on the aerial photo, where the map lacks a building: section -> [(side 0 left / 1 right, [(s, half width)])]
+HAND=dict(tokaido=[(0,[(6515,0),(6530,15),(6550,17),(6565,20),(6575,26),(6600,29),(6605,0)])])  # Shinagawa: annex and curved ramp north of the station
 def incity(g): g=np.atleast_2d(g); return np.any([(g[:,0]>a)&(g[:,0]<b)&(g[:,1]>c)&(g[:,1]<d) for a,b,c,d in CITY.values()],axis=0)
 def bridges(spans,END):
     """places along the line where nothing is cut: [(s0,s1)]"""
-    R=[]; bad=[(a-10,b+10) for a,b,k in spans if k=='portal']; plat=[(a,b) for a,b,k in spans if k=='station']
+    R=[]; bad=[(a-10,b+10) for a,b,k in spans if k in('portal','lowportal')]; plat=[(a,b) for a,b,k in spans if k=='station']
     for a,b,c,lv,hw in pickle.load(open(sec.f('over.pkl'),'rb')):
         if any(a<y and b>x for x,y in bad) or b>END or a<0: continue
         if any(a<y and b>x for x,y in plat) and c not in BIG: continue                    # footbridges inside a station belong to the real station, which ours replaces
@@ -34,12 +38,18 @@ def cuts(spans,at,taper,END,skip=()):
         off=W[:,0]==0; e_=np.flatnonzero(off&np.convolve(~off,np.ones(25),'same').astype(bool)); ray=shapely.linestrings(np.stack([P[e_]-l[e_]*36,P[e_]+l[e_]*36],1)) if len(e_) else []
         beyond=set(T.query(ray,predicate='intersects')[1].tolist()) if len(e_) else set()      # houses that go on behind the end of the cut cannot be taken out completely
         for e,sg in((0,1),(1,-1)):
-            j=np.flatnonzero((W[:,0]>0)&(lim>0)); A=P[j]+l[j]*sg*(W0[j,e]-1)[:,None]; Z=P[j]+l[j]*sg*(W0[j,e]+lim[j]+1)[:,None]; ray=shapely.linestrings(np.stack([A,Z],1)); r,bi=T.query(ray,predicate='intersects')
+            j=np.flatnonzero((W[:,0]>0)&(lim>0)); A=P[j]+l[j]*sg*(W0[j,e]-IN)[:,None]; Z=P[j]+l[j]*sg*(W0[j,e]+lim[j]+2*AIR+1)[:,None]; ray=shapely.linestrings(np.stack([A,Z],1)); r,bi=T.query(ray,predicate='intersects')
             for k in np.unique(r):
                 w=W0[j[k],e]; b=sorted((lambda c:(np.hypot(*(c-A[k]).T).min(),np.hypot(*(c-A[k]).T).max()))(shapely.get_coordinates(shapely.intersection(ray[k],B[x]))) for x in bi[r==k] if x not in beyond); r1=0.
+                quiet=s[j[k]]<QUIET.get(sec.NAME,0); nxt=1e9
                 for u,v in b:
-                    if u<=max(1.,r1+.3): r1=max(r1,v)                                       # houses wall to wall count as one
-                if r1>1.05 and r1<lim[j[k]]+1.9: W[j[k],e]=w-1+r1+1.; out+=1
+                    if u<=max(IN,r1+.3): r1=max(r1,v)             # houses wall to wall count as one
+                    else: nxt=u; break
+                r0=r1-IN                                                                  # end of the house, seen from our own edge
+                if quiet: ok=r0>.05 and r0<lim[j[k]]+.9; air=1.
+                else: ok=r1>0 and -IN+.5<r0<lim[j[k]]+.9; air=float(np.clip((nxt-r1)/2,1.,AIR))
+                if ok and r0+air>0: W[j[k],e]=w+r0+air; out+=1
+        for e,H in HAND.get(sec.NAME,[]): h=np.interp(s,*zip(*H)); W[:,e]=np.where(W[:,e]>0,np.maximum(W[:,e],h),0)
         for e in(0,1): X=W[:,e].copy(); m=(np.r_[kind[1:],['']]==kind); X[:-1]=np.where(m[:-1]&(W[1:,e]>W0[1:,e]),np.maximum(X[:-1],W[1:,e]),X[:-1]); m=(np.r_[[''],kind[:-1]]==kind); X[1:]=np.where(m[1:]&(W[:-1,e]>W0[:-1,e]),np.maximum(X[1:],W[:-1,e]),X[1:]); W[:,e]=X   # the gables too
     on=W[:,0]>0; res=[]
     free=[]                                                                             # stretches with a cut: spans without bridges
