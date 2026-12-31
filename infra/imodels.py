@@ -2,7 +2,8 @@
 import sys,os,re,json,uuid,numpy as np
 sys.path.insert(0,'../src'); OUT=sys.argv[1]
 import build as B, iatlas as at
-B.at=at; M=B.M; from line_names import NAMES
+B.at=at; M=B.M; from line_names import NAMES,SECOND
+from ipaint_b import atlas_b
 HALF=2.15; EDGE=1.80; PH=1.25; GR=[0,3,6,9,12,15,18]
 def rib(m,A,Bp,tile,hint,vr=(0,1),ur=(0,1)):
     """surface between two poly-lines; every segment gets the whole tile width"""
@@ -45,6 +46,37 @@ def viaduct(L,d):
             for y in(2.7,-2.7): m.box((x-.5,y-.5,-15),(x+.5,y+.5,-2.5),'conc',skip='+z-z'); m.box((x-.5,y-.5,-28),(x+.5,y+.5,-15),'conc',skip='+z-z')
             if d>=3: m.box((x-.35,-2.2,-8.6),(x+.35,2.2,-7.6),'conc',skip='+y-y')
         else: m.box((x-.45,-3.1,-28),(x+.45,3.1,-1.0),'conc',skip='+z-z')
+    wires(m,a,b,(HALF,-HALF),d); gantry(m,0,d); return m
+def noise(L,d,y0,z0,z1):
+    """noise barrier on both sides: straight panels between steel posts, as the measuring reports of the city of Tokyo describe them (1.2 to 2.5 m). It stands on the parapet of the viaduct or beside the bank"""
+    m=M(); a,b=-L/2-.03,L/2+.03; xs=np.linspace(a,b,nx(L,d,12.5)+1)
+    for s in(1,-1):
+        strip(m,xs,s*y0,z1,s*y0,z0,'conc',(0,-s,0),(.1,.3)); strip(m,xs,s*(y0+.1),z1,s*(y0+.1),z0,'conc',(0,s,0),(.1,.3)); strip(m,xs,s*y0,z1,s*(y0+.1),z1,'metal',(0,0,1))
+        if d>=2:
+            for x in np.arange(-L/2+1.25,L/2,2.5 if d>=3 else 5.): m.box((x-.05,min(s*(y0-.09),s*(y0+.17)),z0),(x+.05,max(s*(y0-.09),s*(y0+.17)),z1+.04),'metal',skip='-z')
+    return m
+def bridge(L,d):
+    """river bridge: the deck of the viaduct on two deep steel girders, one wall-like pier per 50 m"""
+    m=M(); a,b=-L/2-.06,L/2+.06; xs=np.linspace(a,b,nx(L,d,12.5)+1); zb=-4.3
+    for y in(HALF,-HALF): track(m,a,b,y,d)
+    for s in(1,-1):
+        o=(0,s,0); i=(0,-s,0); u=(0,0,1)
+        strip(m,xs,s*4.3,-.2,s*5.5,-.2,'conc',u); strip(m,xs,s*5.5,1.0,s*5.5,-.2,'wall',i,(0,.5)); strip(m,xs,s*5.5,1.0,s*5.72,1.0,'conc',u,(0,.05)); strip(m,xs,s*5.72,1.0,s*5.72,-1.0,'wall',o)
+        strip(m,xs,s*5.72,-1.0,s*3.6,-1.2,'conc',(0,0,-1),(.4,.6)); strip(m,xs,s*3.6,-1.2,s*3.6,zb,'metal',o)
+        if d>=2:
+            strip(m,xs,s*3.6,zb+.05,s*3.9,zb+.05,'metal',u); strip(m,xs,s*3.9,zb+.05,s*3.9,zb,'metal',o)                      # lower flange
+            for x in np.arange(-L/2+1.25,L/2,2.5): m.box((x-.03,min(s*3.6,s*3.82),zb+.05),(x+.03,max(s*3.6,s*3.82),-1.2),'metal',skip='+z-z')
+    e=3.9 if d>=2 else 3.6; strip(m,xs,-e,zb,e,zb,'metal',(0,0,-1))
+    if L>=50:
+        n={3:8,2:5,1:3,0:1}[d]; t=np.linspace(0,np.pi/2,n+1); P=[(1.3*np.cos(x),2.9+1.3*np.sin(x)) for x in t[::-1]] if d else [(1.3,4.2)]
+        ring=[(x,y) for x,y in P]; ring=ring+[(x,-y) for x,y in P[::-1]]; ring=ring+[(-x,-y) for x,y in P]+[(-x,y) for x,y in P[::-1]] if d else [(1.3,4.2),(1.3,-4.2),(-1.3,-4.2),(-1.3,4.2)]
+        R=[ring[0]]
+        for q in ring[1:]+ring[:1]:
+            if np.hypot(q[0]-R[-1][0],q[1]-R[-1][1])>1e-6: R.append(q)
+        for (x0,y0),(x1,y1) in zip(R[:-1],R[1:]):
+            h=np.array([x0+x1,(y0+y1)*.3,0.]); nn=np.array([y1-y0,-(x1-x0),0.]); nn=nn/np.linalg.norm(nn); nn=nn if nn@h>0 else -nn
+            for z0,z1 in((zb-.6,-13.),(-13.,-26.)): m.add([(x0,y0,z0),(x1,y1,z0),(x1,y1,z1),(x0,y0,z1)],[tuple(nn)]*4,[at.tile_uv('conc',p,v) for p,v in((0,.2),(.2,.2),(.2,.8),(0,.8))],[[0,1,2],[0,2,3]])
+        m.box((-1.6,-4.5,zb-.6),(1.6,4.5,zb),'conc',skip='+z')
     wires(m,a,b,(HALF,-HALF),d); gantry(m,0,d); return m
 FOOT,WALLZ=11.3,-4.0                                                                  # the slope ends on a retaining wall, as on the real line; low ground covers the wall
 def side(m,xs,s,foot,top,d):
@@ -138,11 +170,47 @@ def portal(d):
     xm=np.array({3:[-24,-20,-16,-12,-8,-4,0,1.4,8,15,BORE+3],2:[-24,-18,-12,-6,0,1.4,12,BORE+3],1:[-24,-12,0,1.4,BORE+3],0:[-24,-12,1.4,BORE+3]}[d],float); zc=np.interp(xm,[-24,-12,0,1.4,BORE+3],[-9,1.25,8.55,TOP,TOP+.7]); mound(m,xm,zc,d); cover(m,[1.4,8.4,15,BORE+3] if d>=2 else [1.4,8.4,BORE+3] if d==1 else [1.4,BORE+3],d,front=d>=1,rise=.7); moundend(m,BORE+3,1,rise=.7)
     for s in(1,-1): rib(m,[(-24,s*9.7,-9),(-12,s*9.7,1.25)],[(-24,s*9.7,-14),(-12,s*9.7,-14)],'conc',(0,-s,0))
     return m
+def portal_low(d):
+    """shallow tunnel below a street: box opening, 8 m to the black wall, flat roof at street level that covers the cut in the photogrammetry"""
+    m=M(); Y,Hh,W,T,X,E=4.85,5.55,6.2,6.05,8.,13.
+    for y in(HALF,-HALF): track(m,-12.1,5,y,min(d,3))
+    rib(m,[(5,-Y,-.19),(X,-Y,-.19)],[(5,Y,-.19),(X,Y,-.19)],'bore',(0,0,1),ur=(.5,1))
+    m.add([(X-.05,-Y,-.25),(X-.05,Y,-.25),(X-.05,Y,Hh),(X-.05,-Y,Hh)],[(-1,0,0)]*4,[at.tile_uv('black',.5,.5)]*4,[[0,1,2],[0,2,3]])
+    rib(m,[(0,-Y,Hh),(X,-Y,Hh)],[(0,Y,Hh),(X,Y,Hh)],'bore',(0,0,-1)); rib(m,[(0,-W,T),(0,W,T)],[(0,-W,Hh),(0,W,Hh)],'conc',(-1,0,0),(0,.1))
+    strip(m,[0,E],-W,T,W,T,'conc',(0,0,1)); rib(m,[(E,-W,T),(E,W,T)],[(E,-W,-3),(E,W,-3)],'conc',(1,0,0))
+    for s in(1,-1):
+        rib(m,[(0,s*Y,Hh),(X,s*Y,Hh)],[(0,s*Y,-.25),(X,s*Y,-.25)],'bore',(0,-s,0)); rib(m,[(0,s*W,Hh),(0,s*Y,Hh)],[(0,s*W,-14),(0,s*Y,-14)],'conc',(-1,0,0),ur=(0,.1))
+        rib(m,[(0,s*W,T),(E,s*W,T)],[(0,s*W,-14),(E,s*W,-14)],'conc',(0,s,0))
+        zt=[1.2,T]                                                                        # retaining walls of the approach
+        for y,h in((W-.35,-s),(W,s)): rib(m,[(-12,s*y,zt[0]),(0,s*y,zt[1])],[(-12,s*y,-14),(0,s*y,-14)],'conc',(0,h,0))
+        rib(m,[(-12,s*(W-.35),zt[0]),(0,s*(W-.35),zt[1])],[(-12,s*W,zt[0]),(0,s*W,zt[1])],'conc',(0,0,1),(0,.05)); rib(m,[(-12,s*(W-.35),zt[0]),(-12,s*W,zt[0])],[(-12,s*(W-.35),-14),(-12,s*W,-14)],'conc',(-1,0,0),ur=(0,.05))
+        rib(m,[(-12,s*4.3,-.2),(0,s*4.3,-.2)],[(-12,s*(W-.35),-.25),(0,s*(W-.35),-.25)],'conc',(0,0,1))
+        rib(m,[(0,s*4.28,-.2),(X,s*4.28,-.2)],[(0,s*Y,-.21),(X,s*Y,-.21)],'bore',(0,0,1),ur=(0,1))
+        if d>=3:
+            for sg in(1,-1): strip(m,np.linspace(-12,X,3),s*HALF,5.02,s*HALF,5.05,'black',(0,sg,0))
+    rib(m,[(-12,-W,-.2),(-12,W,-.2)],[(-12,-W,-14),(-12,W,-14)],'conc',(-1,0,0))
+    return m
 def shell(d):
     """50 m of earth cover where the ground does not hide the tunnel"""
     m=M(); xs=np.linspace(-25.1,25.1,{3:7,2:5,1:3,0:2}[d]); mound(m,xs,np.full(len(xs),TOP),d); cover(m,xs,d); moundend(m,-25.1,-1); moundend(m,25.1,1); return m
+def box(d):
+    """50 m of concrete tube on piers, where a tunnel crosses a valley: the ground is lower than the track there"""
+    m=M(); a,b=-25.1,25.1; O=arch(6.4,2.9,6.3,{3:16,2:10,1:6,0:4}[d],-2.5); xs=np.linspace(a,b,{3:5,2:3,1:2,0:2}[d]); c=np.array([0,2.])
+    for k in range(len(O)-1): v=(O[k]+O[k+1])/2-c; strip(m,xs,O[k][0],O[k][1],O[k+1][0],O[k+1][1],'conc',(0,v[0],v[1]),(k/len(O),(k+1)/len(O)))
+    strip(m,xs,-6.4,-2.5,6.4,-2.5,'conc',(0,0,-1))
+    if d>=2:
+        for x in np.arange(-18.75,25,12.5):                                             # ribs, one per casting length
+            R=arch(6.55,2.9,6.45,{3:16,2:10}[d],-2.5)
+            for k in range(len(R)-1): v=(R[k]+R[k+1])/2-c; rib(m,[(x-.25,*R[k]),(x+.25,*R[k])],[(x-.25,*R[k+1]),(x+.25,*R[k+1])],'white' if 0 else 'conc',(0,v[0],v[1]))
+            for e in(-1,1):
+                for k in range(len(R)-1): rib(m,[(x+e*.25,*R[k]),(x+e*.25,*R[k+1])],[(x+e*.25,*O[k]),(x+e*.25,*O[k+1])],'conc',(e,0,0))
+    for x,e in((a,-1),(b,1)): m.add(np.vstack([[(x,0,2.)],np.c_[np.full(len(O),x),O]]),[(e,0,0)]*(len(O)+1),[at.tile_uv('conc',.5,.5)]+[at.tile_uv('conc',(y+7)/14,(9.5-z)/13) for y,z in O],[[0,k,k+1] for k in range(1,len(O))]+[[0,len(O),1]])
+    for x in np.arange(-18.75,25,12.5): m.box((x-.6,-4.6,-28),(x+.6,4.6,-2.5),'conc',skip='+z-z')
+    return m
 # ---------------------------------------------------------------- stations
-DOOR={'head':(5.68,-11.68),'mid':(9.665,-11.69),'tail':(-5.68,9.665)}; OPEN=1.12          # door centres of the cars, half width of a gate opening
+# door centres of the 16 cars in the frame of the running train, taken from the train model, and half width of a gate opening. The doors next to a coupling get a narrower opening with one leaf, so that the gates of two cars fit side by side
+DOOR={'01':(-9.28,5.85),'02':(-11.74,11.72),'03':(-8.835,10.553),'04':(-11.72,11.72),'05':(-8.835,11.72),'06':(-11.72,11.72),'07':(-5.717,11.72),'08':(-11.72,),'09':(-8.835,),'10':(11.72,),'11':(-9.206,8.548),'12':(-11.72,11.72),'13':(-8.835,11.72),'14':(-11.72,11.72),'15':(-8.495,9.853),'16':(-5.835,11.715)}
+OPEN=1.12; OPEN_END=.55; ho=lambda q:OPEN_END if abs(q)>11 else OPEN
 GT=1.30                                                                               # gate height above the platform
 SEC={'near':dict(loop=15.75,p0=HALF+EDGE,p1=15.75-EDGE,edge=18.1),'far':dict(loop=6.75,p0=6.75+EDGE,p1=16.6,edge=16.9),
  'side':dict(loop=None,p0=HALF+EDGE,p1=13.9,edge=14.2)}                                     # side: two tracks only, platforms outside (Shin-Kobe)
@@ -190,9 +258,9 @@ def throat(kind,k,d):
     wires(m,a,b,(HALF,-HALF),d); gantry(m,0,d,w=float(ed(np.array([0.]))[0])-.5); return m
 def gatefix(car,d):
     """fixed part of the platform gates of one car, x forward, track centre at y = 0, platform on the left (+y)"""
-    m=M(); D=sorted(DOOR[car]); y0,y1=EDGE+.15,EDGE+.33; z0,z1=PH,PH+GT; e=-8. if car=='tail' else -12.5; f=8. if car=='head' else 25+DOOR['mid'][1]-OPEN     # the opening at the rear reaches into the next car; from +-8 m on the end pieces go on
+    m=M(); D=sorted(DOOR[car]); y0,y1=EDGE+.15,EDGE+.33; z0,z1=PH,PH+GT; e=-8. if car=='16' else -12.5; f=8. if car=='01' else 12.5     # from +-8 m on the end pieces go on
     seg=[]
-    for q in D: seg.append((e,q-OPEN)); e=q+OPEN
+    for q in D: seg.append((e,q-ho(q))); e=q+ho(q)
     seg=[(a,b) for a,b in seg+[(e,f)] if b-a>.05]
     for a,b in seg:
         n=max(1,round((b-a)/2.5)) if d>=2 else 1; xs=np.linspace(a,b,n+1); strip(m,xs,y0,z1,y0,z0,'gate',(0,-1,0)); strip(m,xs,y1,z1,y1,z0,'gate',(0,1,0))
@@ -200,7 +268,7 @@ def gatefix(car,d):
     if d>=1:
         for q in D:
             for s in(1,-1):
-                x=q+s*(OPEN+.16); m.box((x-.16,y0-.05,z0),(x+.16,y1+.12,z1+.12),'blue',skip='-z')
+                w=.16 if s*q<11 else .10; x=q+s*(ho(q)+w); m.box((x-w,y0-.05,z0),(x+w,y1+.12,z1+.12),'blue',skip='-z')
                 if d>=2: m.box((x-.05,y0+.02,z1+.12),(x+.05,y1-.02,z1+.22),'lamp',skip='-z')
     return m
 def gateend(L,d):
@@ -212,10 +280,11 @@ def leaves(car,sg,d):
     """moving leaves that slide towards +x (sg=1) or -x (sg=-1) when the gate opens"""
     m=M()
     for q in DOOR[car]:
-        a,b=(q,q+OPEN+.05) if sg>0 else (q-OPEN-.05,q); y0,y1=EDGE+.205,EDGE+.275; z0,z1=PH+.05,PH+GT-.06
+        if abs(q)>11 and (q<0)!=(sg>0): continue                                       # one leaf that slides towards the middle of the car
+        a,b=(q-OPEN_END-.02,q+OPEN_END+.02) if abs(q)>11 else (q,q+OPEN+.05) if sg>0 else (q-OPEN-.05,q); y0,y1=EDGE+.205,EDGE+.275; z0,z1=PH+.05,PH+GT-.06
         for y,s in((y0,-1),(y1,1)): rib(m,[(a,y,z1),(b,y,z1)],[(a,y,z0),(b,y,z0)],'gate',(0,s,0),ur=(0,.5))
         rib(m,[(a,y0,z1),(b,y0,z1)],[(a,y1,z1),(b,y1,z1)],'white',(0,0,1))
-        x=q; rib(m,[(x,y0,z1),(x,y1,z1)],[(x,y0,z0),(x,y1,z0)],'black',(-sg,0,0))
+        x=a if sg>0 else b; rib(m,[(x,y0,z1),(x,y1,z1)],[(x,y0,z0),(x,y1,z0)],'black',(-sg,0,0))
     return m
 def sign(k,kind,d):
     m=M(); c=SEC[kind]; t=f'sign{k}'; yc=(c['p0']+c['p1'])/2; z=3.55
@@ -229,14 +298,14 @@ def sign(k,kind,d):
             m.box((3.4,s*yc-1.2,PH),(11.4,s*yc+1.2,PH+2.6),'kiosk',skip='-z+z'); m.box((3.2,s*yc-1.4,PH+2.6),(11.6,s*yc+1.4,PH+2.75),'white',skip='-z' if d<2 else '')
     return m
 # ---------------------------------------------------------------- export
-REP=[]
+REP=[]; ATLAS='INFRA'
 def write(path,name,mesh,far):
     B.gltf(path,name,mesh,far); g=json.load(open(path+'.gltf')); 
-    for i in g['images']: i['uri']=i['uri'].replace('N700S_','INFRA_')
-    lit=not re.search('Viaduct|Embankment|Tunnel|Throat|Gate_End|Gate_Closed',name) and not(('Gate_Fixed' in name and name[-1]!='0') or ('Station' in name and name[-1]>='2'))
+    for i in g['images']: i['uri']=i['uri'].replace('N700S_',ATLAS+'_')
+    lit=not re.search('Viaduct|Embankment|Noise|Bridge|Tunnel|Throat|Gate_End|Gate_Closed',name) and not(('Gate_Fixed' in name and name[-1]!='0') or ('Station' in name and name[-1]>='2'))
     g['materials'][0]['emissiveFactor']=[400,400,400] if lit else [0,0,0]             # far away a pixel of the line covers the whole atlas, signs and lamps included: then everything would glow
     if not lit: g['materials'][0].pop('emissiveTexture',None)
-    g['materials'][0]['name']=g['materials'][0]['name'].replace('N700S_Body','INFRA'); g['asset']['generator']='N700S line builder'; json.dump(g,open(path+'.gltf','w'),separators=(',',':'))
+    g['materials'][0]['name']=g['materials'][0]['name'].replace('N700S_Body',ATLAS); g['asset']['generator']='N700S line builder'; json.dump(g,open(path+'.gltf','w'),separators=(',',':'))
 def gid(n): return '{'+str(uuid.uuid5(uuid.NAMESPACE_URL,'n700s-msfs2024/line/'+n))+'}'
 def export(name,fn,want,grade=0,out=None,nl=4):
     out=out or OUT; os.makedirs(out,exist_ok=True); L=[]
@@ -247,8 +316,11 @@ def export(name,fn,want,grade=0,out=None,nl=4):
         if L[a-1][1]<=L[a][1]: L[a-1]=(L[a-1][0],L[a][1]+1)
     open(f'{out}/{name}.xml','w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<ModelInfo version="1.1" guid="{gid(name)}">\n    <LODS>\n'+''.join(f'        <LOD minSize="{b:g}" ModelFile="{name}_LOD{k:02d}.gltf"/>\n' for k,b in L)+'    </LODS>\n</ModelInfo>\n')
 if __name__=='__main__':
+    ONLY=os.environ.get('ONLY')                                                         # regular expression: export only these models
+    if ONLY: _all=export; export=lambda name,*a,**k:_all(name,*a,**k) if re.search(ONLY,name) else None
     W=[34,12,3.5,.5]
     for g in GR:
+        for L in(50,25): export(f'TKD_Bridge_{L}_G{g:02d}',lambda d,L=L:bridge(L,d),W,g/1000); export(f'TKD_NoiseV_{L}_G{g:02d}',lambda d,L=L:noise(L,d,5.56,.97,2.0),[20,6,2,.8],g/1000); export(f'TKD_NoiseB_{L}_G{g:02d}',lambda d,L=L:noise(L,d,5.75,-.7,2.3),[20,6,2,.8],g/1000)
         for L in(50,25): export(f'TKD_Viaduct_{L}_G{g:02d}',lambda d,L=L:viaduct(L,d),W,g/1000); export(f'TKD_Embankment_{L}_G{g:02d}',lambda d,L=L:embank(L,d),W,g/1000)
     for g in range(-18,19,3): export(f'TKD_Embankment_End_{"N" if g<0 else "P"}{abs(g):02d}',embend,W,g/1000)
     uv0=at.tile_uv; at.tile_uv=lambda n,a,b:uv0('pave' if n=='grass' else n,a,b)      # the same banks with slabs instead of grass, for towns
@@ -257,17 +329,24 @@ if __name__=='__main__':
     for g in range(-18,19,3): export(f'TKD_EmbankmentC_End_{"N" if g<0 else "P"}{abs(g):02d}',embend,W,g/1000)
     at.tile_uv=uv0
     for g in range(-18,19,6): export(f'TKD_Tunnel_Portal_{"N" if g<0 else "P"}{abs(g):02d}',portal,W,g/1000)
+    for g in range(-18,19,6): export(f'TKD_Tunnel_PortalLow_{"N" if g<0 else "P"}{abs(g):02d}',portal_low,W,g/1000)
     for g in range(-18,19,6): export(f'TKD_Tunnel_Shell_{"N" if g<0 else "P"}{abs(g):02d}',shell,W,g/1000)
+    for g in range(-18,19,6): export(f'TKD_Tunnel_Box_{"N" if g<0 else "P"}{abs(g):02d}',box,W,g/1000)
     for k in('near','far'):
         export(f'TKD_Station_{k.title()}',lambda d:station(k,d),[40,15,5,.5])
         for j in range(3): export(f'TKD_Throat_{k.title()}_{j}',lambda d:throat(k,j,d),W)
-    for c in DOOR: export(f'TKD_Gate_Fixed_{c.title()}',lambda d:gatefix(c,d),[25,8,3,1])
+    for c in DOOR: export(f'TKD_Gate_Fixed_{c}',lambda d:gatefix(c,d),[25,8,3,1])
     for g in range(1,13): export(f'TKD_Gate_End_{g:02d}',lambda d:gateend(g,d),[25,8,3,1])
     export('TKD_Gate_Closed',gateclosed,[25,8,3,1])
+    import tokyo; tokyo.models(sys.modules[__name__])                                   # Tokyo: one-off models
     import pickle; near=dict((x['name'],x['near']) for x in pickle.load(open('line.pkl','rb'))['stn'])
-    for k,(en,jp) in enumerate(NAMES[:17]): export(f'TKD_Sign_{en.replace("-","")}',lambda d:sign(k,'near' if near[en] else 'far',d),[30,10,4,.8])
+    for k,(en,jp) in enumerate(NAMES[:17]): en!='Shinagawa' and export(f'TKD_Sign_{en.replace("-","")}',lambda d:sign(k,'near' if near[en] else 'far',d),[30,10,4,.8])
     export('TKD_Station_Side',lambda d:station('side',d),[40,15,5,.5])                       # Shin-Kobe: two tracks between two tunnels
     for k,kd in((17,'side'),(18,'far'),(19,'far'),(20,'far'),(21,'near')): export(f'TKD_Sign_{NAMES[k][0].replace("-","")}',lambda d:sign(k,kd,d),[30,10,4,.8])     # Sanyo section
+    first=at; at=B.at=atlas_b(); ATLAS='INFRB'                                          # Okayama - Hakata: signs in a second atlas
+    kinds={x['name']:'near' if x['near'] else 'far' for x in json.load(open('data/hakata_stations.json',encoding='utf-8'))}
+    for k in range(SECOND,len(NAMES)): export(f'TKD_Sign_{NAMES[k][0].replace("-","")}',lambda d:sign(k,kinds[NAMES[k][0]],d),[30,10,4,.8])
+    at=B.at=first; ATLAS='INFRA'
     json.dump(REP,open('rep.json','w')); seen=set()
     for r in REP:
         q=r[0].rstrip('0123456789')
@@ -281,7 +360,7 @@ if __name__=='__main__':
     def write(path,name,mesh,far):
         W2(path,name,mesh,far); s=open(path+'.gltf').read().replace('INFRA_','GATE_').replace('"INFRA','"GATE'); open(path+'.gltf','w').write(s)
     for c in DOOR:
-        for sg,n in((1,'F'),(-1,'B')): export(f'N700S_Gate_{c.title()}_{n}',lambda d:leaves(c,sg,d),[2,1],out='gate',nl=2)
+        for sg,n in((1,'F'),(-1,'B')): export(f'N700S_Gate_C{c}_{n}',lambda d:leaves(c,sg,d),[2,1],out='gate',nl=2)
     os.makedirs('gate/texture',exist_ok=True)
     for t in('ALBD','COMP','EMIS','NORM'):
         im=Image.open(f'tex/INFRA_{t}.png'); o=Image.new('RGB',(512,512),(128,128,255) if t=='NORM' else (255,200,0) if t=='COMP' else (0,0,0))

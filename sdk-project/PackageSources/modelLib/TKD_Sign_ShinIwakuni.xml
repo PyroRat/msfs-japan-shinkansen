@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{718e77eb-0639-595b-b468-7f74856af610}">
+    <LODS>
+        <LOD minSize="30" ModelFile="TKD_Sign_ShinIwakuni_LOD00.gltf"/>
+        <LOD minSize="10" ModelFile="TKD_Sign_ShinIwakuni_LOD01.gltf"/>
+        <LOD minSize="4" ModelFile="TKD_Sign_ShinIwakuni_LOD02.gltf"/>
+        <LOD minSize="0.8" ModelFile="TKD_Sign_ShinIwakuni_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

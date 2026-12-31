@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{17d8262a-3d42-5d71-bd36-a81297ec428d}">
+    <LODS>
+        <LOD minSize="20" ModelFile="TKD_NoiseV_25_G12_LOD00.gltf"/>
+        <LOD minSize="6" ModelFile="TKD_NoiseV_25_G12_LOD01.gltf"/>
+        <LOD minSize="2" ModelFile="TKD_NoiseV_25_G12_LOD02.gltf"/>
+        <LOD minSize="0.8" ModelFile="TKD_NoiseV_25_G12_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

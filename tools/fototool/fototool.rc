@@ -1,0 +1,22 @@
+#include <windows.h>
+1 ICON "fototool.ico"
+1 24 "fototool.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040704B0"
+  BEGIN
+   VALUE "FileDescription", "Shinkansen Fototool"
+   VALUE "ProductName", "Shinkansen Fototool"
+   VALUE "FileVersion", "1.0.0"
+   VALUE "ProductVersion", "1.0.0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x407, 1200
+ END
+END
