@@ -4,6 +4,7 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 
 ## Conventions
 
+- The add-on is called Japan Shinkansen, its packages `japan-shinkansen*`. `N700S` stays where it means the train itself, and in internal names that must not change: object titles, message names (`N700S_EFB_*`), stored settings, `n700s.log` and the tool files next to it, the seeds of the model GUIDs.
 - Rail top is height 0 of every train and track model. Cars are 25.0 m apart, forward is +Z in glTF, track centres are 4.3 m apart.
 - Gradients are built into the track models, so `pitch` stays 0.
 - Heights in the scenery files are metres above mean sea level.

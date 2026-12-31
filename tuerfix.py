@@ -1,4 +1,4 @@
-"""Writes the door cars and door leaves into an existing n700s-simobjects package again and renews layout and manifest."""
+"""Writes the door cars and door leaves into an existing japan-shinkansen-trains package again and renews layout and manifest."""
 import sys,os,json,nacht_tueren as NT,asobo as A
 P=sys.argv[1]; D=P+'/SimObjects/Misc/N700S_Zug_A'
 for t in('Head','Tail','Standard','Pantograph','Green'):

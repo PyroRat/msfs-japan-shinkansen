@@ -1,4 +1,7 @@
-# Unreleased – Hakata Extension
+# Version 1.5.0 (not released yet) – Japan Shinkansen, Hakata Extension
+
+- **New name:** the add-on is now called Japan Shinkansen, because it covers more than the Tokaido line. The folders are now `japan-shinkansen` and `japan-shinkansen-efb-map`.
+- **Updating from 1.0 or 1.1:** close the simulator and delete the old folders `n700s-tokaido-shinkansen` and `n700s-efb-map` from your Community folder before you copy the new ones. With both versions installed, the line and the trains are there twice.
 
 - Tokyo station: curved platforms as in reality (tracks 14 to 19), new platforms 20 to 23 of the Tohoku Shinkansen with their tracks to the north
 - Tokyo station: the whole upper level with the conventional tracks 1 to 10, the raised Chuo line and all platforms. Tracks 14 and 15 run on beyond their platform. The office blocks at the northern end stay whole. The station stands 1.3 m higher, level with the photogrammetry tracks beside it. Not yet tested in the simulator.
