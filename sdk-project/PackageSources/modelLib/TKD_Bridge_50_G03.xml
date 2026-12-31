@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{f154b6c6-2c62-5050-8de3-cbecaa908d47}">
+    <LODS>
+        <LOD minSize="34" ModelFile="TKD_Bridge_50_G03_LOD00.gltf"/>
+        <LOD minSize="12" ModelFile="TKD_Bridge_50_G03_LOD01.gltf"/>
+        <LOD minSize="3.5" ModelFile="TKD_Bridge_50_G03_LOD02.gltf"/>
+        <LOD minSize="0.5" ModelFile="TKD_Bridge_50_G03_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

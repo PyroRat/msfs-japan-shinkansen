@@ -47,6 +47,37 @@ def viaduct(L,d):
             if d>=3: m.box((x-.35,-2.2,-8.6),(x+.35,2.2,-7.6),'conc',skip='+y-y')
         else: m.box((x-.45,-3.1,-28),(x+.45,3.1,-1.0),'conc',skip='+z-z')
     wires(m,a,b,(HALF,-HALF),d); gantry(m,0,d); return m
+def noise(L,d,y0,z0,z1):
+    """noise barrier on both sides: straight panels between steel posts, as the measuring reports of the city of Tokyo describe them (1.2 to 2.5 m). It stands on the parapet of the viaduct or beside the bank"""
+    m=M(); a,b=-L/2-.03,L/2+.03; xs=np.linspace(a,b,nx(L,d,12.5)+1)
+    for s in(1,-1):
+        strip(m,xs,s*y0,z1,s*y0,z0,'conc',(0,-s,0),(.1,.3)); strip(m,xs,s*(y0+.1),z1,s*(y0+.1),z0,'conc',(0,s,0),(.1,.3)); strip(m,xs,s*y0,z1,s*(y0+.1),z1,'metal',(0,0,1))
+        if d>=2:
+            for x in np.arange(-L/2+1.25,L/2,2.5 if d>=3 else 5.): m.box((x-.05,min(s*(y0-.09),s*(y0+.17)),z0),(x+.05,max(s*(y0-.09),s*(y0+.17)),z1+.04),'metal',skip='-z')
+    return m
+def bridge(L,d):
+    """river bridge: the deck of the viaduct on two deep steel girders, one wall-like pier per 50 m"""
+    m=M(); a,b=-L/2-.06,L/2+.06; xs=np.linspace(a,b,nx(L,d,12.5)+1); zb=-4.3
+    for y in(HALF,-HALF): track(m,a,b,y,d)
+    for s in(1,-1):
+        o=(0,s,0); i=(0,-s,0); u=(0,0,1)
+        strip(m,xs,s*4.3,-.2,s*5.5,-.2,'conc',u); strip(m,xs,s*5.5,1.0,s*5.5,-.2,'wall',i,(0,.5)); strip(m,xs,s*5.5,1.0,s*5.72,1.0,'conc',u,(0,.05)); strip(m,xs,s*5.72,1.0,s*5.72,-1.0,'wall',o)
+        strip(m,xs,s*5.72,-1.0,s*3.6,-1.2,'conc',(0,0,-1),(.4,.6)); strip(m,xs,s*3.6,-1.2,s*3.6,zb,'metal',o)
+        if d>=2:
+            strip(m,xs,s*3.6,zb+.05,s*3.9,zb+.05,'metal',u); strip(m,xs,s*3.9,zb+.05,s*3.9,zb,'metal',o)                      # lower flange
+            for x in np.arange(-L/2+1.25,L/2,2.5): m.box((x-.03,min(s*3.6,s*3.82),zb+.05),(x+.03,max(s*3.6,s*3.82),-1.2),'metal',skip='+z-z')
+    e=3.9 if d>=2 else 3.6; strip(m,xs,-e,zb,e,zb,'metal',(0,0,-1))
+    if L>=50:
+        n={3:8,2:5,1:3,0:1}[d]; t=np.linspace(0,np.pi/2,n+1); P=[(1.3*np.cos(x),2.9+1.3*np.sin(x)) for x in t[::-1]] if d else [(1.3,4.2)]
+        ring=[(x,y) for x,y in P]; ring=ring+[(x,-y) for x,y in P[::-1]]; ring=ring+[(-x,-y) for x,y in P]+[(-x,y) for x,y in P[::-1]] if d else [(1.3,4.2),(1.3,-4.2),(-1.3,-4.2),(-1.3,4.2)]
+        R=[ring[0]]
+        for q in ring[1:]+ring[:1]:
+            if np.hypot(q[0]-R[-1][0],q[1]-R[-1][1])>1e-6: R.append(q)
+        for (x0,y0),(x1,y1) in zip(R[:-1],R[1:]):
+            h=np.array([x0+x1,(y0+y1)*.3,0.]); nn=np.array([y1-y0,-(x1-x0),0.]); nn=nn/np.linalg.norm(nn); nn=nn if nn@h>0 else -nn
+            for z0,z1 in((zb-.6,-13.),(-13.,-26.)): m.add([(x0,y0,z0),(x1,y1,z0),(x1,y1,z1),(x0,y0,z1)],[tuple(nn)]*4,[at.tile_uv('conc',p,v) for p,v in((0,.2),(.2,.2),(.2,.8),(0,.8))],[[0,1,2],[0,2,3]])
+        m.box((-1.6,-4.5,zb-.6),(1.6,4.5,zb),'conc',skip='+z')
+    wires(m,a,b,(HALF,-HALF),d); gantry(m,0,d); return m
 FOOT,WALLZ=11.3,-4.0                                                                  # the slope ends on a retaining wall, as on the real line; low ground covers the wall
 def side(m,xs,s,foot,top,d):
     """grass slope from the crown to the retaining wall and the wall itself; foot and top (wall edge) are given for every x"""
@@ -271,7 +302,7 @@ REP=[]; ATLAS='INFRA'
 def write(path,name,mesh,far):
     B.gltf(path,name,mesh,far); g=json.load(open(path+'.gltf')); 
     for i in g['images']: i['uri']=i['uri'].replace('N700S_',ATLAS+'_')
-    lit=not re.search('Viaduct|Embankment|Tunnel|Throat|Gate_End|Gate_Closed',name) and not(('Gate_Fixed' in name and name[-1]!='0') or ('Station' in name and name[-1]>='2'))
+    lit=not re.search('Viaduct|Embankment|Noise|Bridge|Tunnel|Throat|Gate_End|Gate_Closed',name) and not(('Gate_Fixed' in name and name[-1]!='0') or ('Station' in name and name[-1]>='2'))
     g['materials'][0]['emissiveFactor']=[400,400,400] if lit else [0,0,0]             # far away a pixel of the line covers the whole atlas, signs and lamps included: then everything would glow
     if not lit: g['materials'][0].pop('emissiveTexture',None)
     g['materials'][0]['name']=g['materials'][0]['name'].replace('N700S_Body',ATLAS); g['asset']['generator']='N700S line builder'; json.dump(g,open(path+'.gltf','w'),separators=(',',':'))
@@ -289,6 +320,7 @@ if __name__=='__main__':
     if ONLY: _all=export; export=lambda name,*a,**k:_all(name,*a,**k) if re.search(ONLY,name) else None
     W=[34,12,3.5,.5]
     for g in GR:
+        for L in(50,25): export(f'TKD_Bridge_{L}_G{g:02d}',lambda d,L=L:bridge(L,d),W,g/1000); export(f'TKD_NoiseV_{L}_G{g:02d}',lambda d,L=L:noise(L,d,5.56,.97,2.0),[20,6,2,.8],g/1000); export(f'TKD_NoiseB_{L}_G{g:02d}',lambda d,L=L:noise(L,d,5.75,-.7,2.3),[20,6,2,.8],g/1000)
         for L in(50,25): export(f'TKD_Viaduct_{L}_G{g:02d}',lambda d,L=L:viaduct(L,d),W,g/1000); export(f'TKD_Embankment_{L}_G{g:02d}',lambda d,L=L:embank(L,d),W,g/1000)
     for g in range(-18,19,3): export(f'TKD_Embankment_End_{"N" if g<0 else "P"}{abs(g):02d}',embend,W,g/1000)
     uv0=at.tile_uv; at.tile_uv=lambda n,a,b:uv0('pave' if n=='grass' else n,a,b)      # the same banks with slabs instead of grass, for towns
