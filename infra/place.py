@@ -59,24 +59,31 @@ fused=[T[0]]
 for t in T[1:]:
     if t[0]-fused[-1][1]<22+22+25: fused[-1][1]=t[1]                                   # too short a gap to be drawn as open track
     else: fused.append(t)
+LOW={}                                                                              # shallow tunnels below streets with photogrammetry: the streets themselves hide the train, so no earth cover, and a low portal (8 m deep) instead of the high one
+for i,(a,b) in enumerate(fused):
+    ss=np.arange(a,b+.1,2.); d=np.array([G(x)-H(x) for x in ss])
+    if photo.incity(sec.geo(at((a+b)/2)))[0] and d.max()<8 and d[len(d)//5:-len(d)//5].min()>4.5: u=ss[d>=5.2]; fused[i]=[float(u[0]),float(u[-1])]; LOW[fused[i][0]]=LOW[fused[i][1]]=1; print('low tunnel',fused[i])
+bl=lambda w:8 if w in LOW else 22                                                      # from the face to the black wall
 def portal(w,sg):
-    f=w-22*sg; mid=(f+w)/2; gr=(H(w)-H(f))/22*1000; g=int(np.clip(round(gr/6)*6,-18,18)); chordv=at(w)-at(f)
-    put(f'TKD_Tunnel_Portal_{"N" if g<0 else "P"}{abs(g):02d}',at(f),H(f),chordv)
+    f=w-bl(w)*sg; mid=(f+w)/2; gr=(H(w)-H(f))/bl(w)*1000; g=int(np.clip(round(gr/6)*6,-18,18)); chordv=at(w)-at(f)
+    put(f'TKD_Tunnel_Portal{"Low" if w in LOW else ""}_{"N" if g<0 else "P"}{abs(g):02d}',at(f),H(f),chordv)
     return f
 for a,b in fused:
-    f0,f1=portal(a,1),portal(b,-1); occ.append((f0-12,f1+12)); spans+=[(f0-14,a,'portal'),(b,f1+14,'portal')]
+    f0,f1=portal(a,1),portal(b,-1); k='lowportal' if a in LOW else 'portal'; occ.append((f0-12,f1+12)); spans+=[(f0-14,a+(3 if a in LOW else 0),k),(b-(3 if a in LOW else 0),f1+14,k)]
 ns=nb=0; TUBE=sec.NAME=='hakata'
-for a,b in fused:                                                                     # concrete shell wherever the hill does not hide the train
-    n=max(1,int(np.ceil((b-a)/50))); S0=[a-1+(b-a+2-50)*(i/(n-1) if n>1 else .5) if b-a>50 else (a+b)/2-25 for i in range(n)]
+for a,b in fused:                                                                     # (none on low tunnels) concrete shell wherever the hill does not hide the train
+    if a in LOW: continue
+    n=max(1,int(np.ceil((b-a-1.2)/50))); S0=[a+.6+(b-a-1.2-50)*(i/(n-1) if n>1 else .5) if b-a>=51.2 else (a+b)/2-25 for i in range(n)]            # the closed end of the cover stands behind the black wall of the portal (a, b), never in front of it: otherwise a grass wall fills the bore
     low=lambda s0,d,k:TUBE and sum(z0c(x)<H(x)+d for x in np.arange(max(s0,a+8)+2,min(s0+50,b-8),5))>=k; tube=[low(s0,1,4) for s0 in S0]      # a valley deeper than the track: concrete tube instead of an earth bank
     tube=[t or (any(tube[max(0,i-1):i+2]) and low(S0[i],6,3)) for i,t in enumerate(tube)]
     for i,s0 in enumerate(S0):
+        if photo.incity(sec.geo(at(s0+25)))[0] and min(G(x)-H(x) for x in np.linspace(max(s0,a+4),min(s0+50,b-4),11))>8: continue       # deep enough below a city
         g=int(np.clip(round((H(s0+50)-H(s0))/50*1000/6)*6,-18,18)); g=f'{"N" if g<0 else "P"}{abs(g):02d}'
         if tube[i]: chord(f'TKD_Tunnel_Box_{g}',s0,s0+50); nb+=1
-        elif min(G(x) for x in np.linspace(max(s0,a+4),min(s0+50,b-4),6))<max(H(s0),H(s0+50))+14: chord(f'TKD_Tunnel_Shell_{g}',s0,s0+50); ns+=1
+        elif min(G(x) for x in np.linspace(max(s0,a+4),min(s0+50,b-4),6))<max(H(s0),H(s0+50))+14: chord(f'TKD_Tunnel_Shell_{g}',s0,s0+50); ns+=1; obj[-1]=obj[-1]+(.975,) if b-a<51.2 else obj[-1]
 print('shell pieces',ns,'tubes',nb)
 # --- open line between stations and tunnels
-ends=[f for w in fused for f in w]; ends=[x for a,b in fused for x in(a-22-12,b+22+12)]
+ends=[f for w in fused for f in w]; ends=[x for a,b in fused for x in(a-bl(a)-12,b+bl(b)+12)]
 if not sec.C['join']: occ.append((0,L['stn'][0]['c']-L['stn'][0]['mod']*12.5))               # Tokyo: the line ends at the platforms, a tower stands right behind them
 occ.sort(); gaps=[];e=0.
 for a,b in occ:
@@ -114,7 +121,7 @@ def so(k,o):
     la,lo=geo(o[1],o[2]); return f'    <SceneryObject instanceId="{{{uuid.uuid5(NS,sec.uid("obj/"+str(k)))}}}" lat="{la:.9f}" lon="{lo:.9f}" alt="{o[3]:.3f}" pitch="0" bank="0" heading="{(o[4]+sec.turn(o[1],o[2]))%360:.4f}" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">\n        <LibraryObject name="{ids.gid(o[0])}" scale="{o[5] if len(o)>5 else 1.0}"/>\n    </SceneryObject>\n'
 At=lambda n,g,t,v:f'        <Attribute name="{n}" guid="{{{g}}}" type="{t}" value="{v}"/>\n'
 EX=lambda tin,rest:''.join(At(n,g,'UINT8',1) for n,g in(('ExcludeDetectedBuildings','5C1A2387-1F07-47DF-A569-962CF6258E55'),('ExcludeOSMBuildings','F3C2635D-9F2F-458F-8663-90B3837BED09'),('ExcludeMSBuildings','F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5'),('ExcludeTIN','18B58CBF-AE02-4A19-8AA9-3809E8E73400')) if (tin if n=='ExcludeTIN' else rest))+At('FlattenMode','065E9D4D-6984-4D2A-91FD-3C33C4F53B22','UINT8',0)+('' if not rest else At('VegetationScale','6A043F59-E6F2-4117-A2E4-D510E7317C29','UINT32',0)+At('VegetationDensity','41EFF715-C392-4B31-A457-50A504353A90','UINT32',0))
-W={'station':19.9,'throat':19.8,'portal':16.,'Viaduct':9.,'Embankment':13.}
+W={'station':19.9,'throat':19.8,'portal':16.,'lowportal':16.,'Viaduct':9.,'Embankment':13.}
 def poly(s0,s1,w):
     s0,s1=max(0,s0),min(END,s1); ss=np.linspace(s0,s1,max(2,int((s1-s0)/(18 if callable(w) else 40))+1)); w=np.array([w(x) for x in ss])[:,None] if callable(w) else w; P=np.array([at(x) for x in ss]); t=np.gradient(P,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; return np.vstack([P+l*w,(P-l*w)[::-1]])
 sp=sorted([s for s in spans if s[1]-s[0]>1]); merged=[]
@@ -147,7 +154,11 @@ for a,b,k in spans: kind[(cs>=a)&(cs<b)]=k
 flats=[]
 def flat(s0,s1,w): flats.append((poly(s0,s1,w),min(H(s0),H(s1),H((s0+s1)/2))-.8))
 deep=lambda w:12 if any(abs(w-st['c'])<300 for st in kobe) else -3                       # Shin-Kobe: the ground behind the wall is steep and would reach into the bore, the earth cover hides the pit
-for a,b in fused: flat(a-22-12,a+deep(a),8.6); flat(b-deep(b),b+22+12,8.6)                             # portal: from the approach walls to the black wall in the tunnel
+fall={}
+for a,b in fused:
+    if a in LOW:
+        for u,v in((a-20,a+2),(b-2,b+20)): fall[len(flats)]=2.; flat(u,v,6.2)
+    else: flat(a-22-12,a+deep(a),8.6); flat(b-deep(b),b+22+12,8.6)                             # portal: from the approach walls to the black wall in the tunnel
 need=over&np.isin(kind,['Embankment','Viaduct','station','throat']); need=need|(np.r_[False,need[:-1]]|np.r_[need[1:],False])&(kind=='Embankment'); i=0
 while i<len(cs):
     if not need[i]: i+=1; continue
@@ -175,13 +186,13 @@ if sec.NAME=='hakata':                                                          
         while j+1<len(cs) and todo[j+1] and kind[j+1]==kind[i] and j-i<9 and np.ptp(gm[i:j+2])<.8: j+=1
         flats.append((poly(cs[i]-5.5,cs[j]+5.5,{'Embankment':7.5,'Viaduct':9.5}[kind[i]]),float(min(np.median(gm[i:j+1]),ch[i:j+1].min()-.8)))); n0+=1; i=j+1
     print('surveyed ground',n0,'pieces,',todo.sum()/100,'km, water',(wet&np.isin(kind,['Embankment','Viaduct'])).sum()/100,'km')
-ic=photo.incity(gll(cp)); fall={}; nk=0                                                    # cities with photogrammetry: shaping the terrain also bends the houses and bridges on it. So only below our own track, with a short run-out, and not at all below bridges
+ic=photo.incity(gll(cp)); nk=0                                                    # cities with photogrammetry: shaping the terrain also bends the houses and bridges on it. So only below our own track, with a short run-out, and not at all below bridges
 if ic.any():
     cc=np.array([P.mean(0) for P,_ in flats]); near=np.array([int(np.argmin(((cp-c)**2).sum(1))) for c in cc]); K=[]
-    for F,i in zip(flats,near):
-        if not ic[i] or kind[i]=='portal' or intun(cs[i]): K.append(F)
+    for j,(F,i) in enumerate(zip(flats,near)):
+        if not ic[i] or kind[i] in('portal','lowportal') or intun(cs[i]) or j in fall: K.append((F,j))
         else: nk+=1
-    flats=K; low=np.where(kind=='station',3.,np.where(kind=='throat',3.,6.)); todo=ic&np.isin(kind,['Embankment','Viaduct','station','throat'])&~np.array([bridge(x,1) for x in cs])&(ch-np.array([G(x) for x in cs])<low)&((sec.NAME!='tokaido')|(cs>1300)); i=nn=0            # Tokyo stands high enough above the streets
+    fall={n:fall[j] for n,(_,j) in enumerate(K) if j in fall}; flats=[F for F,_ in K]; low=np.where(kind=='station',3.,np.where(kind=='throat',3.,6.)); todo=ic&np.isin(kind,['Embankment','Viaduct','station','throat'])&~np.array([bridge(x,1) for x in cs])&(ch-np.array([G(x) for x in cs])<low)&((sec.NAME!='tokaido')|(cs>1300)); i=nn=0            # Tokyo stands high enough above the streets
     while i<len(cs):
         if not todo[i]: i+=1; continue
         j=i

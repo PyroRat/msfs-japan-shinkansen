@@ -139,6 +139,26 @@ def portal(d):
     xm=np.array({3:[-24,-20,-16,-12,-8,-4,0,1.4,8,15,BORE+3],2:[-24,-18,-12,-6,0,1.4,12,BORE+3],1:[-24,-12,0,1.4,BORE+3],0:[-24,-12,1.4,BORE+3]}[d],float); zc=np.interp(xm,[-24,-12,0,1.4,BORE+3],[-9,1.25,8.55,TOP,TOP+.7]); mound(m,xm,zc,d); cover(m,[1.4,8.4,15,BORE+3] if d>=2 else [1.4,8.4,BORE+3] if d==1 else [1.4,BORE+3],d,front=d>=1,rise=.7); moundend(m,BORE+3,1,rise=.7)
     for s in(1,-1): rib(m,[(-24,s*9.7,-9),(-12,s*9.7,1.25)],[(-24,s*9.7,-14),(-12,s*9.7,-14)],'conc',(0,-s,0))
     return m
+def portal_low(d):
+    """shallow tunnel below a street: box opening, 8 m to the black wall, flat roof at street level that covers the cut in the photogrammetry"""
+    m=M(); Y,Hh,W,T,X,E=4.85,5.55,6.2,6.05,8.,13.
+    for y in(HALF,-HALF): track(m,-12.1,5,y,min(d,3))
+    rib(m,[(5,-Y,-.19),(X,-Y,-.19)],[(5,Y,-.19),(X,Y,-.19)],'bore',(0,0,1),ur=(.5,1))
+    m.add([(X-.05,-Y,-.25),(X-.05,Y,-.25),(X-.05,Y,Hh),(X-.05,-Y,Hh)],[(-1,0,0)]*4,[at.tile_uv('black',.5,.5)]*4,[[0,1,2],[0,2,3]])
+    rib(m,[(0,-Y,Hh),(X,-Y,Hh)],[(0,Y,Hh),(X,Y,Hh)],'bore',(0,0,-1)); rib(m,[(0,-W,T),(0,W,T)],[(0,-W,Hh),(0,W,Hh)],'conc',(-1,0,0),(0,.1))
+    strip(m,[0,E],-W,T,W,T,'conc',(0,0,1)); rib(m,[(E,-W,T),(E,W,T)],[(E,-W,-3),(E,W,-3)],'conc',(1,0,0))
+    for s in(1,-1):
+        rib(m,[(0,s*Y,Hh),(X,s*Y,Hh)],[(0,s*Y,-.25),(X,s*Y,-.25)],'bore',(0,-s,0)); rib(m,[(0,s*W,Hh),(0,s*Y,Hh)],[(0,s*W,-14),(0,s*Y,-14)],'conc',(-1,0,0),ur=(0,.1))
+        rib(m,[(0,s*W,T),(E,s*W,T)],[(0,s*W,-14),(E,s*W,-14)],'conc',(0,s,0))
+        zt=[1.2,T]                                                                        # retaining walls of the approach
+        for y,h in((W-.35,-s),(W,s)): rib(m,[(-12,s*y,zt[0]),(0,s*y,zt[1])],[(-12,s*y,-14),(0,s*y,-14)],'conc',(0,h,0))
+        rib(m,[(-12,s*(W-.35),zt[0]),(0,s*(W-.35),zt[1])],[(-12,s*W,zt[0]),(0,s*W,zt[1])],'conc',(0,0,1),(0,.05)); rib(m,[(-12,s*(W-.35),zt[0]),(-12,s*W,zt[0])],[(-12,s*(W-.35),-14),(-12,s*W,-14)],'conc',(-1,0,0),ur=(0,.05))
+        rib(m,[(-12,s*4.3,-.2),(0,s*4.3,-.2)],[(-12,s*(W-.35),-.25),(0,s*(W-.35),-.25)],'conc',(0,0,1))
+        rib(m,[(0,s*4.28,-.2),(X,s*4.28,-.2)],[(0,s*Y,-.21),(X,s*Y,-.21)],'bore',(0,0,1),ur=(0,1))
+        if d>=3:
+            for sg in(1,-1): strip(m,np.linspace(-12,X,3),s*HALF,5.02,s*HALF,5.05,'black',(0,sg,0))
+    rib(m,[(-12,-W,-.2),(-12,W,-.2)],[(-12,-W,-14),(-12,W,-14)],'conc',(-1,0,0))
+    return m
 def shell(d):
     """50 m of earth cover where the ground does not hide the tunnel"""
     m=M(); xs=np.linspace(-25.1,25.1,{3:7,2:5,1:3,0:2}[d]); mound(m,xs,np.full(len(xs),TOP),d); cover(m,xs,d); moundend(m,-25.1,-1); moundend(m,25.1,1); return m
@@ -277,6 +297,7 @@ if __name__=='__main__':
     for g in range(-18,19,3): export(f'TKD_EmbankmentC_End_{"N" if g<0 else "P"}{abs(g):02d}',embend,W,g/1000)
     at.tile_uv=uv0
     for g in range(-18,19,6): export(f'TKD_Tunnel_Portal_{"N" if g<0 else "P"}{abs(g):02d}',portal,W,g/1000)
+    for g in range(-18,19,6): export(f'TKD_Tunnel_PortalLow_{"N" if g<0 else "P"}{abs(g):02d}',portal_low,W,g/1000)
     for g in range(-18,19,6): export(f'TKD_Tunnel_Shell_{"N" if g<0 else "P"}{abs(g):02d}',shell,W,g/1000)
     for g in range(-18,19,6): export(f'TKD_Tunnel_Box_{"N" if g<0 else "P"}{abs(g):02d}',box,W,g/1000)
     for k in('near','far'):
