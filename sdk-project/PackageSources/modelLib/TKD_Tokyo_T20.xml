@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{0e8a6255-10a6-5057-8a60-8e5671eedbab}">
+    <LODS>
+        <LOD minSize="70" ModelFile="TKD_Tokyo_T20_LOD00.gltf"/>
+        <LOD minSize="26" ModelFile="TKD_Tokyo_T20_LOD01.gltf"/>
+        <LOD minSize="9" ModelFile="TKD_Tokyo_T20_LOD02.gltf"/>
+        <LOD minSize="0.5" ModelFile="TKD_Tokyo_T20_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>
