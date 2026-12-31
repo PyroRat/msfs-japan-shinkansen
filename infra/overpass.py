@@ -4,7 +4,7 @@ import pyarrow.parquet as pq,pickle,os,sys,numpy as np
 import section as sec
 import shapely; from shapely import from_wkb; from shapely.geometry import LineString; from shapely.strtree import STRtree
 L=pickle.load(open(sec.f('line.pkl'),'rb')); p,q,tun=L['p'],L['q'],L['tun']; END=q[-1]
-HW=dict(motorway=10,trunk=9,primary=9,secondary=7,tertiary=5,residential=4,unclassified=4,living_street=4,service=3,standard_gauge=3,narrow_gauge=3,monorail=3,light_rail=3,tram=3,subway=3); CORE,MARGIN=6.5,6.
+HW=dict(motorway=10,trunk=9,primary=9,secondary=7,tertiary=5,residential=4,unclassified=4,living_street=4,service=3,standard_gauge=3,narrow_gauge=3,monorail=3,light_rail=3,tram=3,subway=3,pedestrian=7,footway=5,steps=4,path=4); CORE,MARGIN=9.5,8.   # footbridges beside stations are roofed and much wider than their line on the map (Hamamatsucho, Tamachi)
 F=pq.read_table(sys.argv[1]).to_pylist(); X=[LineString(sec.loc(np.array(from_wkb(r['geometry']).coords)[:,:2])) for r in F]
 val=lambda R,a,d:next((x['value'] for x in(R or []) if not x['between'] or x['between'][0]-1e-9<=a<=x['between'][1]+1e-9),d)
 flags=lambda r,a:{v for x in(r['road_flags'] or [])+(r['rail_flags'] or []) if not x['between'] or x['between'][0]-1e-9<=a<=x['between'][1]+1e-9 for v in x['values']}
