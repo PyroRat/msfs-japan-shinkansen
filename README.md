@@ -12,6 +12,10 @@ The pictures of trains and structures here are renderings of the models, not sim
 
 ![EFB map](docs/images/efb_map.png)
 
+![Shinagawa](docs/images/shinagawa.jpg)
+
+![Shinagawa, platforms inside the building](docs/images/shinagawa_halle.jpg)
+
 ## What is where
 
 | Folder or file | Content |
@@ -59,6 +63,16 @@ The first run downloads elevation tiles from the Geospatial Information Authorit
     python route3.py                                  # joins all sections for the trains and the EFB app
     python data.py pack sanyo
 
+**Shinagawa.** This station has models of its own: the building the Shinkansen runs into, the JR and Keikyu platforms, tracks and concourses. `infra/shinagawa.py` holds the layout, `infra/data/shinagawa.json` the tracks and platforms from the map. After a change:
+
+    cd infra
+    python shinagawa_osm.py                           # map data anew (optional, needs pyarrow)
+    python shinagawa_tex.py tex                       # textures (optional, needs a Japanese font)
+    python shinagawa_models.py ml/sgw
+    python place.py ../sdk-project/PackageSources/scene
+
+Copy the content of `ml/sgw` to `sdk-project/PackageSources/modelLib` and `tex/SGW_*` to its folder `texture`.
+
 **Scenery.** Open `sdk-project/N700S_Project.xml` in the developer mode of MSFS 2024 and choose "Build and Mount".
 
 **WASM module.** Needs clang 18, lld 18, Node.js, the MSFS 2024 SDK and the C++ headers of wasi-sdk 13:
@@ -98,7 +112,7 @@ checks the scenery files, models and track data: missing models, ids used twice,
 ## Ideas for contributions
 
 - Train and station sound. See the notes in `AGENTS.md`, nothing we tried could be heard.
-- Real buildings for the stations
+- Real buildings for the other stations, `infra/shinagawa.py` shows one way
 - Other trains and other lines
 - Better landscape beside the line
 
