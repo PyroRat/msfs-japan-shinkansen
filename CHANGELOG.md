@@ -1,6 +1,7 @@
 # Unreleased – Hakata Extension
 
 - Tokyo station: curved platforms as in reality (tracks 14 to 19), new platforms 20 to 23 of the Tohoku Shinkansen with their tracks to the north
+- Tokyo station: the whole upper level with the conventional tracks 1 to 10, the raised Chuo line and all platforms. Tracks 14 and 15 run on beyond their platform. The office blocks at the northern end stay whole. The station stands 1.3 m higher, level with the photogrammetry tracks beside it. Not yet tested in the simulator.
 - **Line extended to Hakata:** 392 km more of the Sanyo Shinkansen with 13 new stations, 103 tunnels and the trains running through between Tokyo and Hakata.
 - **Concrete tubes** where a tunnel crosses a valley.
 - New timetable, EFB map to Hakata. Not yet tested in the simulator.
