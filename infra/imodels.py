@@ -265,7 +265,7 @@ if __name__=='__main__':
     for g in range(1,13): export(f'TKD_Gate_End_{g:02d}',lambda d:gateend(g,d),[25,8,3,1])
     export('TKD_Gate_Closed',gateclosed,[25,8,3,1])
     import pickle; near=dict((x['name'],x['near']) for x in pickle.load(open('line.pkl','rb'))['stn'])
-    for k,(en,jp) in enumerate(NAMES[:17]): export(f'TKD_Sign_{en.replace("-","")}',lambda d:sign(k,'near' if near[en] else 'far',d),[30,10,4,.8])
+    for k,(en,jp) in enumerate(NAMES[:17]): en!='Shinagawa' and export(f'TKD_Sign_{en.replace("-","")}',lambda d:sign(k,'near' if near[en] else 'far',d),[30,10,4,.8])
     export('TKD_Station_Side',lambda d:station('side',d),[40,15,5,.5])                       # Shin-Kobe: two tracks between two tunnels
     for k,kd in((17,'side'),(18,'far'),(19,'far'),(20,'far'),(21,'near')): export(f'TKD_Sign_{NAMES[k][0].replace("-","")}',lambda d:sign(k,kd,d),[30,10,4,.8])     # Sanyo section
     json.dump(REP,open('rep.json','w')); seen=set()

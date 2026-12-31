@@ -1,6 +1,7 @@
 """line.pkl -> placed structures: place.pkl and PackageSources/scene/*.xml ; usage: place.py OUTDIR"""
 import sys,os,pickle,uuid,numpy as np
 import section as sec
+if sec.NAME=='tokaido': import shinagawa as SG                                            # a station of its own, with the conventional lines beside it
 OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True)
 L=pickle.load(open(sec.f('line.pkl'),'rb')); p,q,z,zg,gl,tun,br=[L[k] for k in('p','q','z','zg','gl','tun','br')]; M=111195.;C0=sec.C0; END=q[-1]
 at=lambda s:np.array([np.interp(s,q,p[:,0]),np.interp(s,q,p[:,1])]); H=lambda s:float(np.interp(s,q,z)); G=lambda s:float(np.interp(s,q,zg))
@@ -18,15 +19,17 @@ intun=lambda s:bool(tun[int(np.clip(round(s/10),0,len(q)-1))])
 occ=[]
 for st in L['stn']:
     c,n=st['c'],st['mod']; k=st.get('kind') or ('Near' if st['near'] else 'Far'); a=c-n*12.5
+    own=st['name']=='Shinagawa'
+    if own: k='Shinagawa'
     for i in range(n):
         chord(f'TKD_Station_{k}',a+25*i,a+25*i+25)
         if i%2==(n//2)%2: chord(f"TKD_Sign_{st['name'].replace('-','')}",a+25*i,a+25*i+25)
     lo,hi=a,a+n*25; lo0,hi0=lo,hi
     for sg in(1,-1):
-        for j in range(0 if k=='Side' else 3):
+        for j in range(0 if k=='Side' else SG.NT if own else 3):
             s0=(hi0 if sg>0 else lo0)+sg*50*j; s1=s0+sg*50; u,v=min(s0,s1),max(s0,s1)
             if u<0 or v>END or any(intun(x) for x in np.arange(u-60,v+61,10)): break
-            chord(f'TKD_Throat_{k}_{j}',u,v,rev=sg<0); lo,hi=min(lo,u),max(hi,v)
+            chord(f'TKD_Throat_{k}_{"S" if sg>0 else "N"}{j}',u,v) if own else chord(f'TKD_Throat_{k}_{j}',u,v,rev=sg<0); lo,hi=min(lo,u),max(hi,v)
     occ.append((lo,hi)); spans.append((c-n*12.5,c+n*12.5,'station')); spans+= [(lo,c-n*12.5,'throat'),(c+n*12.5,hi,'throat')]
 if sec.C['join']: chord('TKD_Throat_Near_2',SEAM,SEAM+50); occ.append((0,SEAM+50)); spans.append((SEAM,SEAM+50,'throat'))   # the older section ends inside the last piece of its station
 lft=lambda d:np.array([-d[1],d[0]])/np.linalg.norm(d)
@@ -123,6 +126,10 @@ for st in kobe:
     for a,b in fused:
         for w,sg in((a,1),(b,-1)):
             if abs(w-c)<300: hill=14; u,v=sorted((w-1*sg,w+hill*sg)); polys.append(poly(u,v,13.))     # behind the black wall
+own=[]
+if sec.NAME=='tokaido':                                                                # Shinagawa: one area without photogrammetry for the whole station, it replaces the strips along the line
+    toxy=lambda t:np.array([[(lo-sec.LO)*C0*M,(la-sec.LA)*M] for lo,la in SG.T2G(t)]); s0,s1=SG.C-SG.HALFLEN-50*SG.NT,SG.C+SG.HALFLEN+50*SG.NT
+    polys=[P for (a,b,k),P in zip(merged,polys) if not(k in('station','throat') and s0-1<a and b<s1+1)]+[toxy(SG.area())]; own=[(n,*[float(v) for v in toxy(SG.G2T([[lo,la]]))[0]],h,0.) for n,lo,la,h in SG.placed()]
 pickle.dump(polys,open(sec.f('polys.pkl'),'wb'))
 # --- cuttings: the terrain mesh of the simulator is too coarse for them, so it is lowered to just below the track. FlattenMode 1 = on (the SDK documentation has it the wrong way round), altitude in m MSL
 src=open('line.py',encoding='utf-8').read(); nt=dict(); exec("import os,io,urllib.request,urllib.error,concurrent.futures as cf,numpy as np\nfrom PIL import Image\nSRC='gsi'\n"+src[src.index('# ---- terrain'):src.index('z0=ground(g)')],nt)
@@ -140,9 +147,11 @@ while i<len(cs):
     j=i
     while j+1<len(cs) and need[j+1] and kind[j+1]==kind[i] and j-i<29 and np.ptp(ch[i:j+2])<.45: j+=1
     flat(cs[i]-5.5,cs[j]+5.5,{'Embankment':7.5,'Viaduct':7.5,'station':18.,'throat':7.5}[kind[i]]); i=j+1
+if own: ina=lambda P:SG.shapely.Polygon(toxy(SG.area())).contains(SG.shapely.Point(P.mean(0))); flats=[f for f in flats if not ina(f[0])]+[(toxy(P),h) for P,h in SG.flats()]
 print('flattened',len(flats),'pieces,',round(need.sum()/100,1),'km', {k:int((need&(kind==k)).sum()*10) for k in('Embankment','Viaduct','station','throat')}); pickle.dump(flats,open(sec.f('flats.pkl'),'wb'))
 NF=sec.C['files']; X0,X1=min(o[1] for o in obj),max(o[1] for o in obj)+1; f=[[] for _ in range(NF)]; key=lambda x:NF-1-int((x-X0)/(X1-X0)*NF)
 for k,o in enumerate(obj): f[key(o[1])].append(so(k,o))
+for o in own: f[key(o[1])].append(so('shinagawa/'+o[0],o))
 for k,P in enumerate(polys): f[key(P[:,0].mean())].append(f'    <Polygon altitude="0">\n'+At('UniqueGUID','359C73E8-06BE-4FB2-ABCB-EC942F7761D0','GUID','{'+str(uuid.uuid5(NS,sec.uid('poly/'+str(k))))+'}')+EX+''.join('        <Vertex lat="%.9f" lon="%.9f"/>\n'%geo(*v) for v in P)+'    </Polygon>\n')
 for k,(P,h) in enumerate(flats): f[key(P[:,0].mean())].append(f'    <Polygon altitude="{h:.2f}">\n'+At('UniqueGUID','359C73E8-06BE-4FB2-ABCB-EC942F7761D0','GUID','{'+str(uuid.uuid5(NS,sec.uid('flat/'+str(k))))+'}')+At('FlattenMode','065E9D4D-6984-4D2A-91FD-3C33C4F53B22','UINT8',1)+At('FlattenFalloff','5548FDB5-2267-4328-8E6F-FD0A45ADEC8F','FLOAT32','8.000000')+''.join('        <Vertex lat="%.9f" lon="%.9f"/>\n'%geo(*v) for v in P)+'    </Polygon>\n')
 if os.path.exists(sec.f('huegel.pkl')):                                                       # banks beside the viaducts, see huegel.py

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{182451c9-e520-50f9-9ab0-fa05b0329fb0}">
+    <LODS>
+        <LOD minSize="24" ModelFile="TKD_Shinagawa_Takanawa_LOD00.gltf"/>
+        <LOD minSize="6" ModelFile="TKD_Shinagawa_Takanawa_LOD01.gltf"/>
+        <LOD minSize="1.8" ModelFile="TKD_Shinagawa_Takanawa_LOD02.gltf"/>
+        <LOD minSize="0.3" ModelFile="TKD_Shinagawa_Takanawa_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

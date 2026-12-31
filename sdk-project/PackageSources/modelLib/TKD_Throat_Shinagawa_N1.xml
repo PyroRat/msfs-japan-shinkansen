@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{bfb8ffca-bee3-5bb2-b195-f512d843083d}">
+    <LODS>
+        <LOD minSize="34" ModelFile="TKD_Throat_Shinagawa_N1_LOD00.gltf"/>
+        <LOD minSize="12" ModelFile="TKD_Throat_Shinagawa_N1_LOD01.gltf"/>
+        <LOD minSize="3.5" ModelFile="TKD_Throat_Shinagawa_N1_LOD02.gltf"/>
+        <LOD minSize="0.5" ModelFile="TKD_Throat_Shinagawa_N1_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>
