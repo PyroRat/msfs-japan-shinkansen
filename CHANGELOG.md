@@ -1,21 +1,40 @@
-# Version 1.5.0 (not released yet) – Japan Shinkansen, Hakata Extension
+# Version 1.5.0 – Japan Shinkansen, Hakata Extension
 
-- **New name:** the add-on is now called Japan Shinkansen, because it covers more than the Tokaido line. The folders are now `japan-shinkansen` and `japan-shinkansen-efb-map`.
-- **Updating from 1.0 or 1.1:** close the simulator and delete the old folders `n700s-tokaido-shinkansen` and `n700s-efb-map` from your Community folder before you copy the new ones. With both versions installed, the line and the trains are there twice.
+> Draft. Not everything has been checked in the simulator yet.
 
-- Tokyo station: curved platforms as in reality (tracks 14 to 19), new platforms 20 to 23 of the Tohoku Shinkansen with their tracks to the north
-- Tokyo station: the whole upper level with the conventional tracks 1 to 10, the raised Chuo line and all platforms. Tracks 14 and 15 run on beyond their platform. The office blocks at the northern end stay whole. The station stands 1.3 m higher, level with the photogrammetry tracks beside it. Not yet tested in the simulator.
-- **Line extended to Hakata:** 392 km more of the Sanyo Shinkansen with 13 new stations, 103 tunnels and the trains running through between Tokyo and Hakata.
-- **Concrete tubes** where a tunnel crosses a valley.
-- **Photo tool** (module 0.8.0, `tools/fototool`): stop all trains, let them run on, place extra trains.
-- **Cars that showed up late** (module 0.8.2): up to five trains at a time instead of three, so that they appear further away. The hidden cars of module 0.8.1 are gone, they showed up on the ground.
-- New timetable, EFB map to Hakata. Not yet tested in the simulator.
-- **Hakata approach corrected:** the rails lay up to 5 m too low at Yoshizuka, and the simulator terrain covered the viaduct up to Hakata station.
-- **Photogrammetry cities:** road, footpath and railway bridges above the line stay whole and the trains run through below them. The cut-outs are only as wide as our own track, and follow the outlines of the houses, so that fewer half houses and stretched walls remain. The terrain beside the track is no longer lowered in Tokyo, Yokohama, Kyoto, Osaka and Hiroshima. The track no longer runs into the tower behind Tokyo station. Not yet tested in the simulator.
-- **Shinagawa:** no more curtain of stretched facade beside the platforms. The tunnel south of the station has low portals at street level instead of a high earth bank, the streets above it stay whole.
-- **Shinagawa station rebuilt:** the trains now run into the station building, with walls, ceiling and lights. The JR and Keikyu platforms, tracks and concourses are included as simplified models, and photogrammetry is removed in the whole station area. Not yet tested in the simulator.
-- **Tunnel mouths:** the closed end of the earth cover stood inside the bore and filled it with grass on the whole line. In cities no earth cover where the tunnel is deep enough.
-- **Known issue:** not compatible with SamScene3D RJFF Fukuoka. One of its city buildings stands on the platforms of Hakata station.
+The add-on has a new name. It was called Tokaido Shinkansen N700S and is now called **Japan Shinkansen**, because it covers more than one line and more than one train.
+
+## New
+- **Line extended to Hakata:** about 390 km more of the Sanyo Shinkansen west of Okayama, with 13 new stations and 103 tunnels. The whole Tokaido and Sanyo Shinkansen from Tokyo to Hakata is now included, about 1,070 km with 35 stations. Trains run through from end to end.
+- **New N700S:** a much more detailed train in which all 16 cars have their own model. The platform gates match the doors of every car.
+- **Doctor Yellow:** the yellow inspection train (class 923, 7 cars) makes one round trip between Tokyo and Hakata every two days. It passes the stations on the way without stopping, so you need some luck to see it.
+- **Tokyo Station:** the whole upper level with curved platforms, including the platforms of the Tohoku Shinkansen and the conventional lines.
+- **Shinagawa Station:** a model of its own. The trains run into the station building, and the JR and Keikyu platforms beside it are included in simplified form.
+- **River bridges and noise barriers** in areas with photogrammetry, the barriers between Tokyo and Shin-Yokohama.
+- **EFB map 1.7.0:** new design, the line to Hakata, seven languages (English, German, French, Spanish, Italian, Japanese and Chinese) and smoother zooming. Doctor Yellow is marked on the map while it is running. The app counts your sightings and gives you badges for them.
+
+## Improved
+- **Photogrammetry cities:** the cut-outs along the line are narrower and follow the outlines of the houses, so fewer buildings are cut or stretched. Roads, footbridges and railways above the line are kept.
+- **Low tunnel portals** at street level south of Shinagawa instead of a high earth bank.
+- **Track height** corrected near Shimbashi and in cuttings, and the terrain beside low tracks adjusted so that it no longer covers the rails.
+- Up to five trains are shown around your camera instead of three, so they appear further away.
+
+## Fixed
+- Tunnel entrances are no longer filled with grass.
+- The track no longer runs into the high-rise building behind Tokyo Station.
+
+## Updating from 1.0 or 1.1
+The folders have new names, so the old ones are **not** overwritten.
+1. Close the simulator.
+2. Delete the old folders `n700s-tokaido-shinkansen` and `n700s-efb-map` from your Community folder. If they stay there, the line and the trains are in the simulator twice.
+3. Copy the new folders `japan-shinkansen` and `japan-shinkansen-efb-map` into your Community folder.
+
+## Notes
+- **Photogrammetry:** we tried to remove most of the photogrammetry errors along the line, but with about 1,070 km of track we could not check every place. **If you find a bug, please report it**, ideally with a screenshot and the coordinates or the nearest station.
+- **Not compatible with SamScene3D Fukuoka (RJFF Fukuoka Wow).** One of its buildings stands on the platforms of Hakata Station.
+- Most stations are simplified. Sound is not included.
+- N700S model by kimuj5090, converted and optimised for the simulator with the author's permission.
+- Track data © OpenStreetMap contributors (ODbL). Elevation and map tiles: Geospatial Information Authority of Japan (GSI).
 
 # Version 1.1.0 – Okayama Extension & New N700S Model
 
