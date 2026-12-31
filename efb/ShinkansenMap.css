@@ -1,13 +1,15 @@
-@font-face { font-family: 'TkdJP'; src: url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/tkd-jp.ttf'); }
-@font-face { font-family: 'TkdSC'; src: url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/tkd-sc.ttf'); }
-.tkd { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: #ffffff; color: #17242e; font-family: Arial, TkdJP, TkdSC, sans-serif; line-height: 1.3; }
+@font-face { font-family: 'TkdJP'; font-weight: normal; src: url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/tkd-jp.ttf'); }
+@font-face { font-family: 'TkdJP'; font-weight: bold; src: url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/tkd-jp-bold.ttf'); }
+@font-face { font-family: 'TkdSC'; font-weight: normal; src: url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/tkd-sc.ttf'); }
+@font-face { font-family: 'TkdSC'; font-weight: bold; src: url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/tkd-sc-bold.ttf'); }
+.tkd { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: #ffffff; color: #17242e; font-family: TkdJP, sans-serif; line-height: 1.3; }
 .tkd div { box-sizing: border-box; }
 .tkd-map { position: relative; flex: 1 1 58%; min-height: 0; min-width: 0; overflow: hidden; background: #e9eef1; }
 .tkd-side { display: flex; flex-direction: column; flex: 0 0 42%; min-height: 0; background: #ffffff; border-top: 0.15em solid #d9e0e5; }
 .tkd-wide { flex-direction: row-reverse; }
 .tkd-wide .tkd-side { flex: 0 0 36%; border-top: 0; border-right: 0.15em solid #d9e0e5; }
 .tkd-wide .tkd-map { flex: 1 1 64%; }
-.tkd-lay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.tkd-lay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
 .tkd-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .tkd-ctl { position: absolute; right: 0.6em; top: 0.6em; display: flex; }
 .tkd-btn { margin-left: 0.45em; padding: 0.45em 0.8em; border: 0.08em solid #b9c4cc; border-radius: 0.4em; background: #ffffff; color: #17242e; white-space: nowrap; text-align: center; }
@@ -57,3 +59,87 @@
 .tkd-pic { height: 9em; margin: 0.2em 1em 0.4em 1em; background-image: url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/doctor-yellow-front.png'); background-size: contain; background-position: center; background-repeat: no-repeat; }
 .tkd-luck { padding: 0.2em 1em; }
 .tkd-num { padding: 0.1em 1em 0.6em 1em; font-weight: bold; }
+
+/* EFB 1.5 */
+.tkd {color:#132740;background:#f4f7fb}
+.tkd-side {min-width:0;background:#f4f7fb;border:0}
+.tkd-wide .tkd-side {flex-basis:35%;border-right:1px solid #bdccdc}
+.tkd-full .tkd-side {display:none}
+.tkd-head {position:relative;background:#10294a;color:white;padding:1.15em 4.7em 1.1em 4.6em}
+.tkd-logo {content:"";position:absolute;left:1em;top:1.1em;width:2.9em;height:2.9em;background:#176bec url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/app-icon.svg') center center no-repeat;background-size:95%;border-radius:.8em}
+.tkd-clock {position:absolute;right:1em;top:1.17em;font-weight:bold;font-size:1.04em;color:#e6f4ff}
+.tkd-title {font-size:1.11em;letter-spacing:-.02em}
+.tkd .tkd-stat {margin-top:.4em;font-size:.81em;color:#c3dfef}
+.tkd-stat:before {content:"";display:inline-block;width:.65em;height:.65em;background:#41e6b4;border-radius:50%;margin-right:.5em}
+.tkd .tkd-stat.bad {color:#ffdc95}
+.tkd-stat.bad:before {background:#ffc151}
+.tkd-tabs {padding:.72em .85em;background:white}
+.tkd-btn,.tkd-tap,.tkd-ban {cursor:pointer}
+.tkd-btn {font-weight:bold;font-size:.91em;min-height:3em;padding:.8em .84em;border:1px solid #cfdaea;border-radius:.72em;color:#254160}
+.tkd-btn.on,.tkd-night .tkd-btn.on {background:#1665db;border-color:#1665db;color:white}
+.tkd-tab {margin:0 .12em;border-color:transparent;padding:.8em .35em;flex:auto;background:#eef3f9;font-size:.86em}
+.tkd-body {padding:0 .8em 1em}
+.tkd-h2 {padding:1.5em .35em .75em;font-size:.78em;letter-spacing:.085em;text-transform:uppercase;color:#506682}
+.tkd-row {padding:.95em .85em;background:white;border:1px solid #dfe7ef;margin-bottom:.42em;border-radius:.8em;min-height:3.6em}
+.tkd-row.active {border-color:#227af1;background:#e6f1ff}
+.tkd-big {font-weight:bold;line-height:1.32}
+.tkd-small {margin-top:.26em;color:#526881;font-size:.82em}
+.tkd-right {font-size:.92em;color:#284769}
+.tkd-dot {border:0}
+.tkd-list .tkd-dot {width:.32em;flex-basis:.32em;height:2.42em;border-radius:.3em;margin-right:.8em}
+.tkd-stops .tkd-dot {border:.22em solid #2574db;background:white!important}
+.tkd-stops .tkd-row {margin-bottom:0;border-radius:0;border-top:0}
+.tkd-h1 {padding:.6em .32em .2em;font-size:1.23em}
+.tkd-sub {padding:.1em .45em .55em}
+.tkd-speed {margin-top:.55em;background:#1258bf;color:white;padding:.48em .62em;font-size:2em;font-weight:bold;border-radius:.45em;letter-spacing:-.03em}
+.tkd-empty {margin:1em 0;background:#e2ecf6;border-radius:.7em}
+.tkd-map {background:#e9eef1}
+.tkd-cv {cursor:grab}
+.tkd-cv:active {cursor:grabbing}
+.tkd-ctl {left:.56em;right:auto;top:1em}
+.tkd-zoom,.tkd-expand {position:absolute;right:1em}
+.tkd-expand {top:1em;width:3em;height:3em;font-size:1em}
+.tkd-expand-icon {content:"";position:absolute;top:.79em;left:.79em;width:1.3em;height:1.3em;border:.17em solid currentColor;border-radius:.15em}
+.tkd-expand.restore .tkd-expand-icon {width:.75em;height:.75em;top:1em;left:.75em;box-shadow:.22em -.22em 0 currentColor}
+.tkd-zoom {bottom:2.1em}
+.tkd-map .tkd-btn {box-shadow:0 .15em .5em rgba(12,38,66,.15)}
+.tkd-sq {font-size:1.4em;padding:.3em 0;min-height:0;min-width:0;width:2.15em;height:2.15em;margin:.24em 0 0;border-radius:.5em}
+.tkd-scale {position:absolute;bottom:2.5em;left:1.4em;white-space:nowrap;border-bottom:2px solid currentColor;text-align:center;color:#193650;background:rgba(255,255,255,.86);font-size:.8em;font-weight:bold;pointer-events:none}
+.tkd-ban {bottom:4.2em;left:1em;max-width:74%;border:0;border-radius:.8em;background:#ffe069;padding-top:.8em;box-shadow:0 .2em .6em rgba(5,35,65,.2)}
+.tkd-night .tkd-side,.tkd-night .tkd-tabs {background:#0b1727}
+.tkd-night .tkd-head {background:#10233a}
+.tkd-night .tkd-row,.tkd-night .tkd-empty,.tkd-night .tkd-scale {background:#14263c;border-color:#253951;color:#ecf4ff}
+.tkd-night .tkd-row.active {background:#143966;border-color:#55a5ff}
+.tkd-night .tkd-h2,.tkd-night .tkd-right {color:#b6cce3}
+.tkd-night .tkd-small,.tkd-night .tkd-sub {color:#adc0d6}
+.tkd-small-screen .tkd-ctl {left:.1em;font-size:.89em}
+.tkd-small-screen .tkd-ctl .tkd-btn {padding:.85em .46em}
+.tkd-small-screen .tkd-expand {right:.4em;font-size:.82em}
+.tkd-small-screen .tkd-att {font-size:.61em}
+
+/* Doctor Yellow collection */
+.tkd-badge {position:absolute;right:.78em;top:2.55em;width:3.3em;height:2.45em;background-position:center;background-repeat:no-repeat;background-size:contain;cursor:pointer}
+.tkd-roman {position:absolute;bottom:0;right:-.2em;background:#082142;color:white;font-size:.73em;padding:.1em .3em;border-radius:.32em;font-weight:bold}
+.tkd-roman:empty {display:none}
+.tkd-head {min-height:5.7em}
+.tkd-medal {height:8.2em;background-size:contain;background-position:center;background-repeat:no-repeat;margin:.28em 0}
+.tkd-rank {text-align:center;font-size:1.55em;font-weight:bold;letter-spacing:-.03em}
+.tkd-count {text-align:center;margin-top:.18em;font-size:.94em}
+.tkd-progress {margin:1.25em .5em .45em;font-size:.9em;font-weight:bold}
+.tkd-track {height:.45em;background:#cfdbea;border-radius:.45em;overflow:hidden;margin:0 .4em}
+.tkd-night .tkd-track {background:#324962}
+.tkd-fill {height:100%;background:#edae17}
+.tkd-rule {font-size:.84em;color:#465d74;padding:1em .52em 1.28em;line-height:1.45}
+.tkd-night .tkd-rule {color:#b4cbe0}
+.tkd-rung {background-repeat:no-repeat;background-position:.55em center;background-size:2.45em auto;padding:.85em .4em .85em 3.75em;margin-bottom:.3em;background-color:#fff;border-radius:.65em;font-weight:bold;white-space:pre;border:1px solid #dfe7ef}
+.tkd-night .tkd-rung {background-color:#14263c;border-color:#263e59}
+.tkd .tkd-rung.current {border-color:#e2af28;background-color:#fff3ce;color:#67460d}
+.tkd-night .tkd-rung.current {color:#ffe59c;background-color:#373224}
+.tkd-rung.locked {opacity:.64}
+.tkd-level0 { background-image:url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/dy-rank-0.svg'); }
+.tkd-level1 { background-image:url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/dy-rank-1.svg'); }
+.tkd-level2 { background-image:url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/dy-rank-2.svg'); }
+.tkd-level3 { background-image:url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/dy-rank-3.svg'); }
+.tkd-level4 { background-image:url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/dy-rank-4.svg'); }
+.tkd-level5 { background-image:url('coui://html_ui/efb_ui/efb_apps/ShinkansenMap/Assets/dy-rank-5.svg'); }
+.tkd-puls {width:4.6em;height:4.6em;left:-2.3em;top:-2.3em;border-width:.2em}

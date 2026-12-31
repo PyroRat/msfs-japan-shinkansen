@@ -49,7 +49,8 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 
 - Trains have one title per service: no ending for Nozomi, `_H` for Hikari, `_K` for Kodama. Module and `sim.cfg` must match.
 - Doctor Yellow (class 923, 7 cars) makes one round trip Tokyo - Hakata in 2 days, the real one about every 10 (`doctor_yellow` in `n700s.ini` = days, 0 = never): out in the place of a Nozomi, back about five hours later, always in the slot of a Nozomi. Titles `DY_Car01` to `DY_Car07`, `DY_Car01_Tail`, `DY_Car07_Tail`. It does not stop between Tokyo and Hakata (`planDY`). The EFB app gets it as type 5 and needs version 1.3.0 for that. The app marks it with a pulsing ring, a banner and a sighting counter (in the simulator, not in a tunnel, within 3 km; stored as `N700S_EFB_DY`).
-- EFB app texts are in `efb/sprachen.json` (7 languages, English is the default; same keys everywhere). After a change run `efb/bau.py`, and after a change to Japanese or Chinese also `efb/schrift.py`, which cuts the two Noto fonts to the characters used. Language and night mode are chosen on the Settings tab; a performance mode is to be added there. If the titles are missing, the module goes back to the N700S. `drive/dytest.cpp` checks this without the simulator.
+- The EFB app is at 1.7.0, redesigned by the project owner; keep that design and build on it, never go back to an older one. The simulator has no Arial and draws NOTHING for a character that the font lacks: run `efb/schrift.py` after every change of texts, in any language.
+- EFB app texts are in `efb/sprachen.json` (7 languages, English is the default; same keys everywhere). After a change run `efb/bau.py`, and after a change to Japanese or Chinese also `efb/schrift.py`. Language and night mode are chosen on the Settings tab; a performance mode is to be added there. If the titles are missing, the module goes back to the N700S. `drive/dytest.cpp` checks this without the simulator.
 
 ## WASM module
 
