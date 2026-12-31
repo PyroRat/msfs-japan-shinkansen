@@ -4,6 +4,8 @@
 - Tokyo station: the whole upper level with the conventional tracks 1 to 10, the raised Chuo line and all platforms. Tracks 14 and 15 run on beyond their platform. The office blocks at the northern end stay whole. The station stands 1.3 m higher, level with the photogrammetry tracks beside it. Not yet tested in the simulator.
 - **Line extended to Hakata:** 392 km more of the Sanyo Shinkansen with 13 new stations, 103 tunnels and the trains running through between Tokyo and Hakata.
 - **Concrete tubes** where a tunnel crosses a valley.
+- **Photo tool** (module 0.8.0, `tools/fototool`): stop all trains, let them run on, place extra trains.
+- **Cars that showed up late** (module 0.8.1): every kind of car waits hidden below the ground near the camera, so that the simulator has its model loaded before a train arrives. Up to five trains at a time instead of three, so that they appear further away. Cause taken from the log, not yet confirmed in the simulator.
 - New timetable, EFB map to Hakata. Not yet tested in the simulator.
 - **Hakata approach corrected:** the rails lay up to 5 m too low at Yoshizuka, and the simulator terrain covered the viaduct up to Hakata station.
 - **Photogrammetry cities:** road, footpath and railway bridges above the line stay whole and the trains run through below them. The cut-outs are only as wide as our own track, and follow the outlines of the houses, so that fewer half houses and stretched walls remain. The terrain beside the track is no longer lowered in Tokyo, Yokohama, Kyoto, Osaka and Hiroshima. The track no longer runs into the tower behind Tokyo station. Not yet tested in the simulator.
