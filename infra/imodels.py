@@ -285,6 +285,7 @@ if __name__=='__main__':
     for c in DOOR: export(f'TKD_Gate_Fixed_{c}',lambda d:gatefix(c,d),[25,8,3,1])
     for g in range(1,13): export(f'TKD_Gate_End_{g:02d}',lambda d:gateend(g,d),[25,8,3,1])
     export('TKD_Gate_Closed',gateclosed,[25,8,3,1])
+    import tokyo; tokyo.models(sys.modules[__name__])                                   # Tokyo: one-off models
     import pickle; near=dict((x['name'],x['near']) for x in pickle.load(open('line.pkl','rb'))['stn'])
     for k,(en,jp) in enumerate(NAMES[:17]): export(f'TKD_Sign_{en.replace("-","")}',lambda d:sign(k,'near' if near[en] else 'far',d),[30,10,4,.8])
     export('TKD_Station_Side',lambda d:station('side',d),[40,15,5,.5])                       # Shin-Kobe: two tracks between two tunnels

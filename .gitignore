@@ -13,3 +13,4 @@ sdk-project/Packages/
 sdk-project/PackagesMetadata/
 sdk-project/_PackageInt/
 *.user
+infra/out/
