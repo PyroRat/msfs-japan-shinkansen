@@ -1,7 +1,5 @@
 # Version 1.5.0 – Japan Shinkansen, Hakata Extension
 
-> Draft. Not everything has been checked in the simulator yet.
-
 The add-on has a new name. It was called Tokaido Shinkansen N700S and is now called **Japan Shinkansen**, because it covers more than one line and more than one train.
 
 ## New
@@ -17,6 +15,7 @@ The add-on has a new name. It was called Tokaido Shinkansen N700S and is now cal
 - **Photogrammetry cities:** the cut-outs along the line are narrower and follow the outlines of the houses, so fewer buildings are cut or stretched. Roads, footbridges and railways above the line are kept.
 - **Low tunnel portals** at street level south of Shinagawa instead of a high earth bank.
 - **Track height** corrected near Shimbashi and in cuttings, and the terrain beside low tracks adjusted so that it no longer covers the rails.
+- Trains glow less from afar at night.
 - Up to five trains are shown around your camera instead of three, so they appear further away.
 
 ## Fixed
