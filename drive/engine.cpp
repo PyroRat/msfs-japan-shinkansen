@@ -57,7 +57,7 @@ static LARGE_INTEGER qf,q0; static double wall(){LARGE_INTEGER q;QueryPerformanc
 #ifndef DY_DAYS
 #define DY_DAYS 2      // days from one Doctor Yellow round trip to the next
 #endif
-static map<string,double> cfg={{"takt_minuten",6},{"radius_km",15},{"max_zuege",5},{"hoehe_m",0},{"tueren_km",3},{"erster_zug_sofort",1},{"halt_sekunden",60},{"neigung_vorzeichen",-1},{"kamera_folgen",1},{"karte",1},{"karte_port",8770},{"karte_oeffnen",1},{"zugtueren_km",1.2},{"bahnhofslicht_km",6},{"ton",1},{"ton_lautstaerke",100},{"ton_zug",100},{"ton_bahnhof",100},{"ton_durchsagen",100},{"vorladen",1},{"doctor_yellow",DY_DAYS}};
+static map<string,double> cfg={{"takt_minuten",6},{"radius_km",15},{"max_zuege",5},{"hoehe_m",0},{"tueren_km",3},{"erster_zug_sofort",1},{"halt_sekunden",60},{"neigung_vorzeichen",-1},{"kamera_folgen",1},{"karte",1},{"karte_port",8770},{"karte_oeffnen",1},{"zugtueren_km",1.2},{"bahnhofslicht_km",6},{"ton",1},{"ton_lautstaerke",100},{"ton_zug",100},{"ton_bahnhof",100},{"ton_durchsagen",100},{"doctor_yellow",DY_DAYS}};
 static void loadCfg(){ auto f=openData("n700s.ini"); string l; while(getline(f,l)){ size_t c=l.find(';'); if(c!=string::npos)l.resize(c); size_t e=l.find('='); if(e==string::npos)continue; string k=l.substr(0,e); k.erase(remove_if(k.begin(),k.end(),[](unsigned char x){return isspace(x);}),k.end()); if(cfg.count(k)) cfg[k]=atof(l.c_str()+e+1);} 
     cfg["takt_minuten"]=max(3.0,cfg["takt_minuten"]); cfg["radius_km"]=min(40.0,max(2.0,cfg["radius_km"])); cfg["max_zuege"]=min(8.0,max(1.0,cfg["max_zuege"])); cfg["tueren_km"]=min(10.0,max(0.0,cfg["tueren_km"])); cfg["halt_sekunden"]=max(30.0,cfg["halt_sekunden"]); }
 // ---------------------------------------------------------------- route
@@ -122,13 +122,6 @@ static bool held=false,planOff=false; static set<pair<int,long long>> banned;   
 #else
 static void manageExtras(){} static bool blocked(int,long long,const Plan&,double){return false;}
 #endif
-// ---------------------------------------------------------------- one hidden car of every kind stays 80 m below sea level (below any ground on the line) near the camera. Every car has its own model; without this the simulator loads them only when a train is already close, and its middle cars show up late
-static const double HIDE=80;
-struct Warm{DWORD obj=0;bool ask=false;double seen=0,at=0;}; static map<pair<string,int>,Warm> warm; static map<DWORD,pair<string,int>> wpending;
-static Pose warmPose(const Warm&w,int i){ Pose p; double off=w.obj&&wall()-w.at>8?0:3000; p.lat=user[0]+off/EARTH/RAD; p.lon=user[1]+(i-NCAR/2)*4/EARTH/RAD/cos(user[0]*RAD); p.alt=-HIDE; p.pitch=p.bank=p.hdg=0; return p; }   // a new object shows on the ground for a moment, therefore it starts 3 km away
-static void dropWarm(double unused=-1){ for(auto i=warm.begin();i!=warm.end();){ if(wall()-i->second.seen>unused){ if(i->second.obj)AIRemoveObject(hs,i->second.obj,REQ_REMOVE); i=warm.erase(i); } else ++i; } }
-static void needWarm(const string&svc){ for(int i=0;i<NCAR;i++)warm[{svc,i}].seen=wall(); }
-static void moveWarm(){ static double last=0; bool all=wall()-last>1; if(all)last=wall(); for(auto&w:warm)if(w.second.obj&&(all||wall()-w.second.at<5)){ Pose p=warmPose(w.second,w.first.second); SetDataOnSimObject(hs,DEF_POSE,w.second.obj,0,0,sizeof p,&p); } }
 static void manage(){                                       // once per second: which trains exist
     static bool shifted=false; static double lastMsg=-99; double H=cfg["takt_minuten"]*60,R=cfg["radius_km"]*1000,dw=cfg["halt_sekunden"];
     double d0; double s0=nearest(trk[0],user[0],user[1],d0);
@@ -138,7 +131,6 @@ static void manage(){                                       // once per second: 
     struct Cand{double d;int dir;long long k;}; vector<Cand> c;
     if(!planOff)for(int d=0;d<(int)trk.size();d++){ auto&q=trk[d]; long long k1=(long long)floor((clockNow-(d?H/2:0))/H)+2; for(long long k=k1;dep(d,k)>clockNow-longest-dw;k--){ auto&pl=planFor(d,k); if(!pl.runs())continue; double tau=clockNow-dep(d,k); if(tau<pl.c[0].arr||tau>pl.total()+dw)continue; double s=pl.sAt(tau),m=1e12; if(blocked(d,k,pl,s))continue; for(double o:{0.,-200.,-375.})m=min(m,dist(user[0],user[1],q.lat(s+o),q.lon(s+o))); if(pl.type==DYTYPE&&m<R)m*=.001; c.push_back({m,d,k}); } }
     sort(c.begin(),c.end(),[](const Cand&a,const Cand&b){return a.d<b.d;}); size_t mx=(size_t)cfg["max_zuege"];
-    if(cfg["vorladen"]>0&&wall()>blockUntil&&d0<R)for(auto&x:c)if(x.d<R*1.3){ auto&pl=planFor(x.dir,x.k); if(pl.type!=DYTYPE)needWarm(service(&pl)); } dropWarm(60);
     for(auto*t:trains){ if(t->extra)continue; double m=1e12;size_t r=0; for(size_t i=0;i<c.size();i++)if(c[i].dir==t->dir&&c[i].k==t->k){m=c[i].d;r=i;} if(m>R*1.2||r>=mx+1){kill(t);printf("Zug %s entfernt\n",t->dir?"nach Tokio":"nach Hakata");} }
     trains.erase(remove_if(trains.begin(),trains.end(),[](Train*t){return !t->alive;}),trains.end());   // objects keep living in 'pending' until answered
     if(wall()>blockUntil) for(size_t i=0;i<c.size()&&i<mx;i++){ if(c[i].d>R||count_if(trains.begin(),trains.end(),[](Train*t){return !t->extra;})>=(long)mx)break; bool ex=false; for(auto*t:trains)ex|=t->dir==c[i].dir&&t->k==c[i].k; if(!ex){auto*t=new Train;t->dir=c[i].dir;t->k=c[i].k;t->pl=&planFor(t->dir,t->k);t->dy=t->pl->type==DYTYPE;t->n=t->dy?NDY:NCAR;t->s=t->pl->sAt(clockNow-startOf(t));trains.push_back(t);printf("%s %s erscheint in %.1f km Entfernung\n",TYPE_NAME[t->pl->type],t->dir?"nach Tokio":"nach Hakata",c[i].d/1000);} }
@@ -159,6 +151,7 @@ static double gateOpen(const Gate&g){ auto&q=trk[g.tr]; double o=0; (void)q;  //
 static void dropGate(Gate&g){ for(auto&o:g.obj){ if(o)AIRemoveObject(hs,o,REQ_REMOVE); o=0; } g.on=false;g.asked=0;g.shown=-1; }
 static void manageGates(){ double R=cfg["tueren_km"]*1000; for(auto&g:gates){ double d=dist(user[0],user[1],g.la,g.lo); if(!g.on&&d<R&&wall()>blockUntil){g.on=true;g.asked=0;g.shown=-1;} else if(g.on&&d>R*1.25+200)dropGate(g); } }
 // ---------------------------------------------------------------- train doors: while a train stands near the camera its cars are exchanged for the same cars with open door ways, the leaves are separate objects
+static const double HIDE=80;
 static double stopTime(const Train*t,double&stay){ double tau=clockNow-startOf(t); for(auto&c:t->pl->c){ double x=tau-c.arr; stay=c.dep-c.arr; if(x>-15&&x<stay+4)return x; } return -99; }   // seconds since the arrival at the platform
 static Pose doorPose(const Train*t,int i,double o){ int c=i%NCAR; Pose p=pose(trk[t->dir],t->s-c*CARLEN,c==NCAR-1,t->pl); if(i>=NCAR&&o>0){ double in=.055*min(1.,o/.12),sl=slideOf(i)*max(0.,(o-.1)/.9),h=p.hdg*RAD,r=c==NCAR-1?-1:1; double n=sl*cos(h)-in*r*sin(h),e=sl*sin(h)+in*r*cos(h); p.lat+=n/EARTH/RAD;p.lon+=e/EARTH/RAD/cos(p.lat*RAD); } return p; }
 static void moveDoors(Train*t){ if(t->dy)return; double dw=0,x=stopTime(t,dw); auto&q=trk[t->dir]; bool want=x>-15&&x<dw&&t->got==NCAR&&dist(user[0],user[1],q.lat(t->s-190),q.lon(t->s-190))<cfg["zugtueren_km"]*1000*(t->dAsk?1.2:1)+200;
@@ -179,10 +172,8 @@ static void manageLights(){ double R=cfg["bahnhofslicht_km"]*1000; for(auto&p:pa
 static void dropLights(){ for(auto&p:parts){if(p.obj)AIRemoveObject(hs,p.obj,REQ_REMOVE);p.obj=0;p.on=p.ask=false;} }
 static map<DWORD,int> lpending;
 static void moveGates(){ for(auto&g:gates){ if(!g.on)continue; double o=gateOpen(g); if(fabs(o-g.shown)<1e-3&&!(o!=g.shown&&(o==0||o==1))&&wall()-g.at<1)continue; g.at=wall(); if(g.asked==2*NCAR)g.shown=o;   /* again once per second: a new object first drops to the ground */  for(int i=0;i<2*NCAR;i++)if(g.obj[i]){Pose p=leafPose(g,i,o);SetDataOnSimObject(hs,DEF_POSE,g.obj[i],0,0,sizeof p,&p);} } }
-static void spawnWarm(int&n){ for(auto&w:warm)if(!w.second.ask&&n<4){ w.second.ask=true; wpending[nextReq]=w.first; create(title(partOf(w.first.second)+w.first.first),warmPose(w.second,w.first.second),nextReq++); n++; } }
 static void spawnSome(){ int n=0; for(auto*t:trains)while(t->alive&&t->asked<t->n&&n<4){ int i=t->asked++; double s=t->s-i*CARLEN; auto&q=trk[t->dir]; pending[nextReq]={t,i}; create(t->dy?dyPart(t->dir,i).c_str():title(partOf(i)+service(t->pl)),pose(q,s,turned(t,i),t->pl),nextReq++); n++; }
     for(auto*t:trains)while(t->alive&&t->dAsk>0&&t->dAsk<=NDOOR&&n<4){ int i=t->dAsk++-1; if(i>=NCAR&&slideOf(i)==0)continue; Pose p=doorPose(t,i,0); p.alt-=HIDE; string c=partOf(i%NCAR); pending[nextReq]={t,NCAR+i}; create(title(i<NCAR?"Door_"+c+service(t->pl):"Leaf_"+c+(i<2*NCAR?"_F":"_B")),p,nextReq++); n++; }
-    spawnWarm(n);
     for(int k=0;k<(int)parts.size()&&n<4;k++){ auto&p=parts[k]; if(p.on&&!p.ask){p.ask=true;lpending[nextReq]=k;create(title(p.nah?"Light_Near":"Light_Far"),p.p,nextReq++);n++;} }
     for(int k=0;k<(int)gates.size();k++){ auto&g=gates[k]; while(g.on&&g.asked<2*NCAR&&n<4){ int i=g.asked++,c=i/2; gpending[nextReq]={k,i}; create(title("Gate_"+partOf(c)+(i%2?"_B":"_F")),leafPose(g,i,gateOpen(g)),nextReq++); n++; } } }
 static void frame(double dt){ static int fc=0; fc++;
@@ -190,7 +181,7 @@ static void frame(double dt){ static int fc=0; fc++;
         double ud=dist(user[0],user[1],q.lat(t->s-190),q.lon(t->s-190)); int nth=ud<6000?1:ud<12000?2:4; if(fc%nth)continue;
         if(t->got==t->n&&t->s==t->sentS&&closedCar(t)==t->sentC&&wall()-t->sentAt<1)continue; t->sentS=t->s;t->sentC=closedCar(t);t->sentAt=wall();     // a standing train needs no new position every frame
         for(int i=0;i<t->n;i++){ auto&c=t->car[i]; if(!c.obj)continue; Pose p=pose(q,t->s-i*CARLEN,turned(t,i),t->pl); if(!closedCar(t))p.alt-=HIDE; SetDataOnSimObject(hs,DEF_POSE,c.obj,0,0,sizeof p,&p); } }
-    for(auto*t:trains)if(t->alive)moveDoors(t); moveGates(); moveWarm(); spawnSome(); soundFrame(); }
+    for(auto*t:trains)if(t->alive)moveDoors(t); moveGates(); spawnSome(); soundFrame(); }
 #ifdef N700S_WASM
 #include "karte_wasm.h"
 #else
@@ -218,8 +209,8 @@ static void onMessage(SC_RECV*r){ switch(r->id){
           case ID_OPEN:printf("Verbunden mit dem Simulator\n");break; case ID_QUIT:quitSim=true;break;
           case ID_EVENT:{auto*e=(SC_EVENT*)r;if(e->event==EV_PAUSE)paused=e->data!=0;break;}
           case ID_CAMERA:gotCamera((SC_CAMERA*)r);break;
-          case ID_EXC:{auto*e=(SC_EXC*)r; note("Ausnahme %lu, Paket %lu, Index %lu\n",e->exc,e->sendId,e->index); if(e->exc==EXC_CAMERA){camBlock=wall()+5;} else if(e->exc==22&&any_of(trains.begin(),trains.end(),[](Train*t){return t->dy&&t->got<t->n;})){ dyOff=true; for(auto*t:trains)if(t->dy)kill(t); note("Doctor Yellow fehlt im Paket, an seiner Stelle faehrt wieder der Nozomi\n"); } else if(e->exc==22){ if(!createFail++)printf("FEHLER: Der Simulator findet die Zugmodelle nicht. Liegt die neueste Fassung von n700s-simobjects im Community-Ordner, und wurde der Simulator danach neu gestartet?\n"); blockUntil=wall()+30; for(auto*t:trains)kill(t); for(auto&g:gates)dropGate(g); dropLights(); dropWarm(); } else {static int m=0;if(m++<8)printf("SimConnect-Hinweis %lu\n",e->exc);} break;}
-          case ID_ASSIGNED:{auto*a=(SC_ASSIGNED*)r; auto wt=wpending.find(a->req); if(wt!=wpending.end()){ auto w=warm.find(wt->second); wpending.erase(wt); if(w!=warm.end()&&!w->second.obj){w->second.obj=a->obj;w->second.at=wall();freeze(a->obj);} else AIRemoveObject(hs,a->obj,REQ_REMOVE); break; } auto lt=lpending.find(a->req); if(lt!=lpending.end()){ auto&p=parts[lt->second]; lpending.erase(lt); if(p.on&&!p.obj){p.obj=a->obj;freeze(a->obj);SetDataOnSimObject(hs,DEF_POSE,a->obj,0,0,sizeof p.p,&p.p);} else AIRemoveObject(hs,a->obj,REQ_REMOVE); break; } auto gt=gpending.find(a->req);
+          case ID_EXC:{auto*e=(SC_EXC*)r; note("Ausnahme %lu, Paket %lu, Index %lu\n",e->exc,e->sendId,e->index); if(e->exc==EXC_CAMERA){camBlock=wall()+5;} else if(e->exc==22&&any_of(trains.begin(),trains.end(),[](Train*t){return t->dy&&t->got<t->n;})){ dyOff=true; for(auto*t:trains)if(t->dy)kill(t); note("Doctor Yellow fehlt im Paket, an seiner Stelle faehrt wieder der Nozomi\n"); } else if(e->exc==22){ if(!createFail++)printf("FEHLER: Der Simulator findet die Zugmodelle nicht. Liegt die neueste Fassung von n700s-simobjects im Community-Ordner, und wurde der Simulator danach neu gestartet?\n"); blockUntil=wall()+30; for(auto*t:trains)kill(t); for(auto&g:gates)dropGate(g); dropLights(); } else {static int m=0;if(m++<8)printf("SimConnect-Hinweis %lu\n",e->exc);} break;}
+          case ID_ASSIGNED:{auto*a=(SC_ASSIGNED*)r; auto lt=lpending.find(a->req); if(lt!=lpending.end()){ auto&p=parts[lt->second]; lpending.erase(lt); if(p.on&&!p.obj){p.obj=a->obj;freeze(a->obj);SetDataOnSimObject(hs,DEF_POSE,a->obj,0,0,sizeof p.p,&p.p);} else AIRemoveObject(hs,a->obj,REQ_REMOVE); break; } auto gt=gpending.find(a->req);
               if(gt!=gpending.end()){ auto&g=gates[gt->second.first]; if(g.on&&!g.obj[gt->second.second]){g.obj[gt->second.second]=a->obj;freeze(a->obj);g.shown=-1;} else AIRemoveObject(hs,a->obj,REQ_REMOVE); gpending.erase(gt); }
               else {auto it=pending.find(a->req); if(it!=pending.end()){Train*t=it->second.first; int i=it->second.second; if(t->alive&&i>=NCAR){ if(t->dAsk&&!t->door[i-NCAR]){t->door[i-NCAR]=a->obj;freeze(a->obj);Pose p=doorPose(t,i-NCAR,0);p.alt-=HIDE;SetDataOnSimObject(hs,DEF_POSE,a->obj,0,0,sizeof p,&p);if(++t->dGot==nDoor())note("Zug %s: Wagen mit offenen Tueren bereit\n",t->dir?"nach Tokio":"nach Hakata");} else AIRemoveObject(hs,a->obj,REQ_REMOVE); } else if(t->alive){t->car[it->second.second].obj=a->obj;freeze(a->obj);if(++t->got==t->n)note("Zug %s: alle %d Wagen angelegt\n",t->dir?"nach Tokio":"nach Hakata",t->n);} else AIRemoveObject(hs,a->obj,REQ_REMOVE); pending.erase(it);}} break;}
           case ID_DATA:{auto*d=(SC_DATA*)r; if(d->req==REQ_USER){memcpy(plane,d->d,24);
@@ -228,7 +219,7 @@ static void onMessage(SC_RECV*r){ switch(r->id){
 #endif
               if(observer()){haveUser=true;tick();}} else if(d->req==REQ_CHECK&&chkOpen){ chkOpen=false; double z=d->d[2]; note("Kopfwagen im Simulator: %.6f %.6f %.1f m, Abstand %.2f km\n",d->d[0],d->d[1],z,dist(user[0],user[1],d->d[0],d->d[1])/1000); } break;} } }
 static void endSession(){
-    if(!quitSim){dropWarm();dropLights();for(auto*t:trains)kill(t);for(auto&g:gates)dropGate(g);Sleep(200);} trains.clear();warm.clear();wpending.clear();pending.clear();gpending.clear();lpending.clear();for(auto&p:parts){p.obj=0;p.on=p.ask=false;}for(auto&g:gates){for(auto&o:g.obj)o=0;dropGate(g);} haveUser=false;
+    if(!quitSim){dropLights();for(auto*t:trains)kill(t);for(auto&g:gates)dropGate(g);Sleep(200);} trains.clear();pending.clear();gpending.clear();lpending.clear();for(auto&p:parts){p.obj=0;p.on=p.ask=false;}for(auto&g:gates){for(auto&o:g.obj)o=0;dropGate(g);} haveUser=false;
 }
 #ifdef N700S_WASM
 #include "start_wasm.h"
