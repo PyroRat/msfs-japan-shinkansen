@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+ <defs><linearGradient id="rim" x2="0.35" y2="1"><stop stop-color="#eefffc"/><stop offset=".45" stop-color="#76cabe"/><stop offset=".62" stop-color="#eefffc"/><stop offset="1" stop-color="#2b8085"/></linearGradient></defs>
+ <path fill="url(#rim)" stroke="#2b8085" stroke-width="1.5" d="M4 35H156L147 46H13ZM15 51H145L135 61H25ZM27 66H133L122 76H38Z"/>
+ <path d="M80 4L130 24V59Q130 94 80 116Q30 94 30 59V24Z" fill="url(#rim)" stroke="#2b8085" stroke-width="2"/>
+ <path d="M80 12L123 29V59Q123 88 80 108Q37 88 37 59V29Z" fill="#102442" stroke="#eefffc" stroke-width="2"/>
+ <path d="M80 18L117 33V59Q117 84 80 101Q43 84 43 59V33Z" fill="#1c3861"/>
+ <path d="M80 22L83 29L90 32L83 35L80 42L77 35L70 32L77 29Z" fill="#eefffc"/>
+ <path d="M46 69Q48 62 70 56L80 47Q84 44 93 44H114V70H46Z" fill="#ffd827"/>
+ <path d="M73 56L82 48H93L89 56ZM96 49H102V55H96ZM106 49H112V55H106Z" fill="#102442"/>
+ <path d="M50 64H114" stroke="#1b4fa0" stroke-width="3"/>
+ <path d="M47 70H114M52 75H109" stroke="#eefffc" stroke-width="2"/>
+ <path transform="translate(60.5 88.0)" d="M0 -5 1.6 -1.6 5 -1 2.4 1.4 3 5 0 3 -3 5 -2.4 1.4 -5 -1 -1.6 -1.6Z" fill="#eefffc"/><path transform="translate(73.5 90.0)" d="M0 -5 1.6 -1.6 5 -1 2.4 1.4 3 5 0 3 -3 5 -2.4 1.4 -5 -1 -1.6 -1.6Z" fill="#eefffc"/><path transform="translate(86.5 90.0)" d="M0 -5 1.6 -1.6 5 -1 2.4 1.4 3 5 0 3 -3 5 -2.4 1.4 -5 -1 -1.6 -1.6Z" fill="#eefffc"/><path transform="translate(99.5 88.0)" d="M0 -5 1.6 -1.6 5 -1 2.4 1.4 3 5 0 3 -3 5 -2.4 1.4 -5 -1 -1.6 -1.6Z" fill="#eefffc"/></svg>

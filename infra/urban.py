@@ -5,7 +5,7 @@ import section as sec
 L=pickle.load(open(sec.f('line.pkl'),'rb')); p,q=L['p'],L['q']; M=111195.;C0=sec.C0; Z=16; os.makedirs('gsimap',exist_ok=True)
 s=np.arange(50.,q[-1],100); P=np.c_[np.interp(s,q,p[:,0]),np.interp(s,q,p[:,1])]
 def px(P):
-    lo=P[:,0]/C0/M+sec.LO; la=np.radians(P[:,1]/M+sec.LA); n=256*2**Z; return np.c_[(lo+180)/360*n,(1-np.log(np.tan(la)+1/np.cos(la))/math.pi)/2*n]
+    g=sec.geo(P); lo=g[:,0]; la=np.radians(g[:,1]); n=256*2**Z; return np.c_[(lo+180)/360*n,(1-np.log(np.tan(la)+1/np.cos(la))/math.pi)/2*n]
 g=np.arange(-150,151,6.); gx,gy=np.meshgrid(g,g); r=gx**2+gy**2<150**2; off=np.c_[gx[r],gy[r]]
 Q=np.concatenate([px(c+off) for c in P]).astype(int); T=sorted(set(map(tuple,np.unique(Q//256,axis=0)))); print(len(T),'tiles')
 def get(t):

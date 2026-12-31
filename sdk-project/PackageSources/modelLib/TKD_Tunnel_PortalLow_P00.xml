@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{2c1d7438-87f9-5aa6-8230-8f822f0eb36d}">
+    <LODS>
+        <LOD minSize="34" ModelFile="TKD_Tunnel_PortalLow_P00_LOD00.gltf"/>
+        <LOD minSize="12" ModelFile="TKD_Tunnel_PortalLow_P00_LOD01.gltf"/>
+        <LOD minSize="3.5" ModelFile="TKD_Tunnel_PortalLow_P00_LOD02.gltf"/>
+        <LOD minSize="0.5" ModelFile="TKD_Tunnel_PortalLow_P00_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>
