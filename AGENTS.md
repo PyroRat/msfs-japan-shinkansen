@@ -28,6 +28,8 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 - Far away, one pixel of a structure covers the whole texture atlas, lit signs included. Structures without lamps therefore have no emissive texture at all (`lit` in `infra/imodels.py`).
 - The atlas repeats. Nothing may shine at its lower edge, or it shows at the upper edge of track and concrete.
 - `ExcludeTIN` does not cut photogrammetry, it pulls it down to the ground. Whatever is only partly inside becomes a stretched wall. Terrain shaping (`FlattenMode` 1, including its `FlattenFalloff`) bends photogrammetry too. `infra/photo.py` therefore makes the TIN cut-outs separately from the ones for generated houses: none below bridges (`over.pkl` from `overpass.py`), edges along whole houses (`buildings.pkl` from `houses.py`). `CITY` in `photo.py` lists the areas where terrain shaping is kept below our own track.
+- The photogrammetry of a wall can stand some metres beside its outline on the map: a cut that ends at the outline leaves the whole facade as a curtain. `AIR` in `photo.py` goes further into the free space, `HAND` holds places the map does not have.
+- The cut has to go on behind the black wall of a tunnel portal, else the photogrammetry hangs down in front of it.
 - `huegel.pkl` is not in the repository: run `place.py`, `huegel.py`, `place.py` in this order, or the banks beside the viaducts are missing.
 - Real stations can be wider than ours. Where the simulator has photogrammetry, cut out the whole real building (`kobe` in `infra/place.py`), or warped rests remain beside the platforms.
 
