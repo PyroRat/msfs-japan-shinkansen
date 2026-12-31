@@ -8,8 +8,9 @@ T={'track':(0,0,512,512),'conc':(512,0,512,512),'plat':(1024,0,512,512),'office'
  'sign':(1536,1792,512,64),'white':(1024,1856,64,64),'metal':(1088,1856,64,64),'black':(1152,1856,64,64),'blue':(1216,1856,64,64),'brown':(1280,1856,64,64),'yellow':(1344,1856,64,64),'rail':(1408,1856,64,64),'grey':(1472,1856,64,64),
  'plate':(0,1856,512,64),'signs':(512,1856,512,64)}                                     # below y = 1920 nothing: the texture repeats, see AGENTS.md
 FLAT=('white','metal','black','blue','brown','yellow','rail','grey')
+EDGE=dict(green=(16,3,3,16),hvac=(3,3,3,16),ballast=(3,3,3,16),louver=(3,3,16,16),roofg=(3,16,3,3),tube=(3,16,3,3))      # left, top, right, bottom: tiles beside shining ones, see iatlas.py
 def tile_uv(n,a,b):
-    x,y,w,h=T[n]; m=w/2-2 if n in FLAT else 3; return (x+m+a*(w-2*m))/S,(y+m+b*(h-2*m))/S
+    x,y,w,h=T[n]; l,t,r,o=EDGE.get(n,(w/2-2 if n in FLAT else 3,)*4); return (x+l+a*(w-l-r))/S,(y+t+b*(h-t-o))/S
 if __name__=='__main__':
     from PIL import Image,ImageDraw,ImageFont
     from scipy.ndimage import gaussian_filter
