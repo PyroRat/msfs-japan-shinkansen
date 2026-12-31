@@ -1,15 +1,15 @@
 # Version 1.5.0 – Japan Shinkansen, Hakata Extension
 
-The add-on has a new name. It was called Tokaido Shinkansen N700S and is now called **Japan Shinkansen**, because it covers more than one line and more than one train.
+The add-on has a new name. It was called Tokaido Shinkansen N700S and is now called **Japan Shinkansen**, because it covers more than one line.
 
 ## New
 - **Line extended to Hakata:** about 390 km more of the Sanyo Shinkansen west of Okayama, with 13 new stations and 103 tunnels. The whole Tokaido and Sanyo Shinkansen from Tokyo to Hakata is now included, about 1,070 km with 35 stations. Trains run through from end to end.
 - **New N700S:** a much more detailed train in which all 16 cars have their own model. The platform gates match the doors of every car.
-- **Doctor Yellow:** the yellow inspection train (class 923, 7 cars) makes one round trip between Tokyo and Hakata every two days. It passes the stations on the way without stopping, so you need some luck to see it.
+- **Something special is out there:** every now and then, a very rare guest passes along the line. Spotting it is said to bring good luck. Keep your eyes open!
 - **Tokyo Station:** the whole upper level with curved platforms, including the platforms of the Tohoku Shinkansen and the conventional lines.
 - **Shinagawa Station:** a model of its own. The trains run into the station building, and the JR and Keikyu platforms beside it are included in simplified form.
 - **River bridges and noise barriers** in areas with photogrammetry, the barriers between Tokyo and Shin-Yokohama.
-- **EFB map 1.7.0:** new design, the line to Hakata, seven languages (English, German, French, Spanish, Italian, Japanese and Chinese) and smoother zooming. Doctor Yellow is marked on the map while it is running. The app counts your sightings and gives you badges for them.
+- **EFB map 1.7.0:** new design, the line to Hakata, seven languages (English, German, French, Spanish, Italian, Japanese and Chinese) and smoother zooming. There are also badges to collect.
 
 ## Improved
 - **Photogrammetry cities:** the cut-outs along the line are narrower and follow the outlines of the houses, so fewer buildings are cut or stretched. Roads, footbridges and railways above the line are kept.
