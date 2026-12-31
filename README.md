@@ -4,7 +4,7 @@ Sources of an add-on that brings the whole Tokaido Shinkansen line (Tokyo to Shi
 
 ## The N700S of version 1.5.0 is not in this repository
 
-The release 1.5.0 uses an N700S model by [kimuj5090](https://kimuj5090.itch.io/n700s-series-shinkansen). Its licence and the permission of its author allow it inside the finished free add-on, but not in a public repository. The model, its textures and the scripts that convert it are therefore missing here, and the finished Doctor Yellow model is not included yet either. `community/japan-shinkansen-trains/` still holds the train of version 1.1.0.
+The release 1.5.0 uses an N700S model by [kimuj5090](https://kimuj5090.itch.io/n700s-series-shinkansen). Its licence and the permission of its author allow it inside the finished free add-on, but not in a public repository. The model, its textures and the scripts that convert it are therefore missing here. Not every other model of the release is included either. `community/japan-shinkansen-trains/` still holds the train of version 1.1.0.
 
 **What this means for a build from these sources:** line, stations and EFB app are complete. The module of version 1.5.0 looks for trains with 16 different cars (titles `N700S_A_C01` to `N700S_A_C16`), so it does not show the train of version 1.1.0. To see moving trains in your own build, make a train with these titles; they are listed in `AGENTS.md`.
 
