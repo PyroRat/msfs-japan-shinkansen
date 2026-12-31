@@ -44,6 +44,8 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 
 ## SimObjects
 
+- The N700S of version 1.5.0 is a bought model by kimuj5090. Never add its meshes, its textures, anything converted from them or a finished release ZIP to this repository or to a GitHub release: its licence forbids it.
+- Titles the module expects per car `C01` to `C16`: `N700S_A_Cxx`, `N700S_A_Door_Cxx` (both also with `_H` and `_K`), `N700S_A_Leaf_Cxx_F` and `_B`, `N700S_A_Gate_Cxx_F` and `_B`, plus `N700S_A_Light_Near` and `N700S_A_Light_Far`.
 - Our models were invisible when they came from the SDK project, and visible as a ready-made package in the Community folder. Cause unknown. Moving models therefore live in `community/`.
 - Keep one mesh primitive per glTF file. Files with several primitives came out scrambled.
 - New objects first fall to the ground. Set their position again about once a second.
