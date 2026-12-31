@@ -28,7 +28,7 @@ for name,Lk in zip(('sanyo','hakata'),SEC[1:]):
     os.environ['SECTION']=name; importlib.reload(sec); O=pickle.load(open(sec.f('place.pkl'),'rb'))['obj']; X+=Lk['stn']
     for n,x,y,z,h,*_ in O:
         if n.startswith('TKD_Station_'): st=min(Lk['stn'],key=lambda a:np.hypot(*(Lk['p'][int(a['c']/STEP)]-(x,y)))); o,a=sec.geo((x,y)); new.append(f"{st['name']} {'Far' if n.endswith('Far') else 'Near'} {a:.8f} {o:.8f} {z:.3f} {(h+sec.turn(x,y))%360:.4f}")
-own={x['name'] for x in X}; old=[l for l in open(F,encoding='utf-8').read().splitlines() if l.split(' ')[0] not in own]; open(F,'w',encoding='utf-8',newline='\n').write('\n'.join(old+new)+'\n'); print(len(old)-1,'+',len(new),'platform pieces')
+own={x['name'] for x in X}; old=[l for l in open(F,encoding='utf-8').read().splitlines() if l.split(' ')[0] not in own|{'Tokyo'}]; import tokyo; old=old[:1]+tokyo.lamps()+old[1:]; short=lambda l:l if l[0]=='#' else '%s %s %.7f %.7f %.2f %.2f'%(*l.split()[:2],*map(float,l.split()[2:])); old,new=[[short(l) for l in x] for x in(old,new)]; open(F,'w',encoding='utf-8',newline='\n').write('\n'.join(old+new)+'\n'); print(len(old)-1,'+',len(new),'platform pieces')
 # --- map of the EFB app: the older section stays, the new one is added with as few points as 12 m of error allow
 F='../efb/strecke.json'; R=json.load(open(F)); g,_,_,_,S=T[0]; k=[a for a,*_ in S].index('Shin-Osaka'); a,b=S[k][1],S[-1][1]; G=g[a:b+1]; Q=np.c_[(G[:,0]-G[0,0])*np.cos(np.radians(34.3)),G[:,1]-G[0,1]]*sec.M
 def thin(i,j):

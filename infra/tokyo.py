@@ -67,7 +67,7 @@ def build(d,f0,f1,lv,im):
     m=im.M(); rib=im.rib; at=im.at; C,X,Y=frame(f0,f1)
     def L(P,z): P=np.asarray(P)-C; return np.c_[P@X,P@Y,np.broadcast_to(np.asarray(z,float),len(P))]
     def v3(w): return (w@X,w@Y,0.)
-    def grid(a,b,step): n=max(1,int(round((b-a)/step))); return np.linspace(a,b,n+1)
+    def grid(a,b,step): n=max(1,int(round((b-a)/step))); return np.linspace(a-.02*(a==f0),b+.02*(b==f1),n+1)      # chunks overlap by 4 cm, no light shines through the seams
     ST={3:6.25,2:6.25,1:12.5,0:25.}[lv]; clip=lambda a,b:(max(a,f0),min(b,f1))
     name,D0,D1,WE,EE,solid,par=d; group={'N':(20,21,22,23),'W':(20,21,22,23,14,15),'E':(16,17,18,19)}.get(name,tuple(O))
     # deck
@@ -152,6 +152,12 @@ def build(d,f0,f1,lv,im):
     if name=='E' and f1-f0>40:                                                         # station name on the outer wall
         x=(f0+f1)/2; q=np.vstack([L(pts([x-5.2,x+5.2],EE(np.array([x-5.2,x+5.2]))+.12),z) for z in(-3.6,-1.)]); m.add(q,[Ye]*4,[at.tile_uv('sign0',*y) for y in((1,1),(0,1),(1,0),(0,0))],[[0,1,3],[0,3,2]])
     return m
+def lamps():
+    """lines of n700s_bahnhof.txt: pieces of the type Near have their lamps about 9 m on both sides. All 25 m between tracks 17 and 18, every 50 m between 23 and 14 (platforms 22/23 and 14/15) and beside platform 20/21"""
+    def one(f,o): f=np.array([f]); c=pts(f,[o])[0]; t=pts(f+2,[o])[0]-pts(f-2,[o])[0]; g=geo(c); return f"Tokyo Near {g[1]:.7f} {g[0]:.7f} {ZT:.2f} {np.degrees(np.arctan2(*t))%360:.2f}"
+    R=[one(260-200+25*i,0.) for i in range(17)]
+    for f in range(75,451,50): R.append(one(f,float(off(23,f)+off(14,f))/2)); R.append(one(f+25,float(off(20,f+25)+off(21,f+25))/2-9))
+    return R
 def models(im):
     for n,d,a,b in chunks(): im.export(n,lambda lv,d=d,a=a,b=b:build(d,a,b,lv,im),[70,26,9,.5])
 if __name__=='__main__':

@@ -31,7 +31,7 @@ def main():
     z=L['z'].copy(); L.setdefault('z_old',z[:200].copy()); z[:200]=L['z_old']; w=np.clip((np.arange(200)-105)/20,0,1); w=w*w*(3-2*w); z[:200]=ZT*(1-w)+z[:200]*w; L['z']=z; L['br']=L['br'].copy(); L['br'][:125]=True; print('height',z[90:140:5].round(2),'steepest',abs(np.diff(z[:200])).max().round(3))
     # --- the two running tracks
     for d,k in enumerate(L['tr']):
-        n=len(k['s']); F=p[:170]+left[:170]*2.15*(1 if d==0 else -1); s=arc(F); u=np.arange(0,s[-1],1.); F=np.c_[np.interp(u,s,F[:,0]),np.interp(u,s,F[:,1])]; k.setdefault('p_old',k['p'].copy()); P0=k['p_old']; j=90
+        n=len(k['s']); F=p[:170]+left[:170]*2.15*(1 if d==0 else -1); s=arc(F); u=np.arange(0,s[-1],1.); F=np.c_[np.interp(u,s,F[:,0]),np.interp(u,s,F[:,1])]; P0=k['p'].copy(); j=90
         e=F[0]-F[5]; F=np.vstack([F[0]+e*np.arange(6,0,-1)[:,None],F])                 # a little further behind the first node
         N=back(F,j,P0[j if d==0 else n-1-j]); k['p']=P0.copy()
         if d==0: k['p'][:j]=N; I=slice(0,j)
