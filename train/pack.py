@@ -1,5 +1,5 @@
 """New trains into a copy of the finished package: cars, open cars, leaves, rooms, gate leaves, textures, module.  pack.py SRC OUT VERSION TEX [WASM]
-SRC: community/n700s-simobjects, also an already updated one. Example, from the folder train: python pack.py ../community/n700s-simobjects ../out/n700s-simobjects 1.1.0 tex"""
+SRC: community/japan-shinkansen-trains, also an already updated one. Example, from the folder train: python pack.py ../community/japan-shinkansen-trains ../out/japan-shinkansen-trains 1.1.0 tex"""
 import sys,os,json,shutil,time,struct,re
 import tueren as NT,asobo as A,numpy as np
 import build as B
@@ -44,7 +44,7 @@ for t in('ALBD','COMP','EMIS','NORM'):
     else: M=mips(im,len(lv),srgb=t!='COMP'); E=bc7enc
     for (o,n),m in zip(lv,M): e=E(m); assert len(e)==n,(t,len(e),n); b[o:o+n]=e
     open(f,'wb').write(b)
-if WASM: shutil.copy(WASM,P+'/modules/n700s.wasm')
+if WASM: shutil.copy(WASM,P+'/modules/japan-shinkansen.wasm')
 now=int((time.time()+11644473600)*1e7); F=[]
 for r,_,fs in os.walk(P):
     for f in fs:

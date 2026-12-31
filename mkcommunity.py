@@ -1,7 +1,7 @@
 """Ready-made SimObject package for the Community folder. Input: the models that the SDK has compiled (Packages/... of the project)."""
 import os,sys,shutil,json,glob
 import nacht_tueren as NT, asobo as A
-SRC,OUT=sys.argv[1],sys.argv[2]; P=OUT+'/n700s-simobjects'; shutil.rmtree(P,ignore_errors=True)
+SRC,OUT=sys.argv[1],sys.argv[2]; P=OUT+'/japan-shinkansen-trains'; shutil.rmtree(P,ignore_errors=True)
 def w(f,t): os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w',encoding='utf-8',newline='\r\n').write(t)
 CARS=[('Head','head','N700S_EndCar_Head'),('Tail','tail','N700S_EndCar_Tail'),('Standard','standard','N700S_MidCar_Standard'),('Pantograph','pantograph','N700S_MidCar_Pantograph'),('Green','green','N700S_MidCar_Green')]
 SIZE=[45,22,9,2.5,0]
@@ -54,5 +54,5 @@ for r,_,fs in os.walk(P):
     for f in fs: q=os.path.join(r,f); n=os.path.getsize(q); total+=n; files.append({'path':os.path.relpath(q,P).replace(os.sep,'/'),'size':n,'date':134428824610000000})
 files.sort(key=lambda x:x['path'].lower())
 w(P+'/layout.json',json.dumps({'content':files},indent=2))
-w(P+'/manifest.json',json.dumps({'dependencies':[],'content_type':'MISC','title':'N700S Shinkansen Vehicles','manufacturer':'','creator':'N700S Project','package_version':'0.4.0','minimum_game_version':'1.9.37','minimum_compatibility_version':'9.35.0.265','export_type':'Community','builder':'Microsoft Flight Simulator 2024','package_order_hint':'CUSTOM_SIMOBJECTS','release_notes':{'neutral':{'LastUpdate':'','OlderHistory':''}},'total_package_size':str(total)},indent=2))
+w(P+'/manifest.json',json.dumps({'dependencies':[],'content_type':'MISC','title':'Japan Shinkansen Trains','manufacturer':'','creator':'Japan Shinkansen Project','package_version':'0.4.0','minimum_game_version':'1.9.37','minimum_compatibility_version':'9.35.0.265','export_type':'Community','builder':'Microsoft Flight Simulator 2024','package_order_hint':'CUSTOM_SIMOBJECTS','release_notes':{'neutral':{'LastUpdate':'','OlderHistory':''}},'total_package_size':str(total)},indent=2))
 print(len(files),total)

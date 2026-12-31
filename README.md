@@ -1,4 +1,4 @@
-# Tokaido Shinkansen for Microsoft Flight Simulator 2024
+# Japan Shinkansen for Microsoft Flight Simulator 2024
 
 Sources of an add-on that brings the whole Tokaido Shinkansen line (Tokyo to Shin-Osaka, 515 km) and the whole Sanyo Shinkansen (Shin-Osaka to Hakata, another 554 km) to MSFS 2024: moving 16-car N700S trains, viaducts, tunnels, 22 stations with opening platform gates, night lighting and an EFB app with a live map and departure boards.
 
@@ -27,8 +27,8 @@ The pictures of trains and structures here are renderings of the models, not sim
 | `drive/` | Train movement, timetable, doors and lights (C++, built as WASM module) |
 | `modul/` | Built module and tests that run it in Node.js without the simulator |
 | `efb/` | EFB app in plain JavaScript, no build tools needed |
-| `sdk-project/` | Project for the MSFS 2024 SDK: open `N700S_Project.xml` in developer mode |
-| `community/n700s-simobjects/` | Finished moving models: trains, doors, gates, lights |
+| `sdk-project/` | Project for the MSFS 2024 SDK: open `Japan-Shinkansen_Project.xml` in developer mode |
+| `community/japan-shinkansen-trains/` | Finished moving models: trains, doors, gates, lights |
 | `mkrelease.py`, `mkefb.py` | Put the finished packages together |
 | `AGENTS.md` | Conventions and hard-won facts about MSFS 2024, for people and coding agents |
 
@@ -73,7 +73,7 @@ The first run downloads elevation tiles from the Geospatial Information Authorit
 
 Copy the content of `ml/sgw` to `sdk-project/PackageSources/modelLib` and `tex/SGW_*` to its folder `texture`.
 
-**Scenery.** Open `sdk-project/N700S_Project.xml` in the developer mode of MSFS 2024 and choose "Build and Mount".
+**Scenery.** Open `sdk-project/Japan-Shinkansen_Project.xml` in the developer mode of MSFS 2024 and choose "Build and Mount".
 
 **WASM module.** Needs clang 18, lld 18, Node.js, the MSFS 2024 SDK and the C++ headers of wasi-sdk 13:
 
@@ -83,25 +83,25 @@ The optional modules are only read, to check that ours imports nothing the simul
 
 **EFB app.** `python efb/bau.py` puts the line into `efb/ShinkansenMap.js`.
 
-**Train.** `community/n700s-simobjects/` already contains the finished train. To make it again after a change in `train/`, without the SDK (also needs `texture2ddecoder`):
+**Train.** `community/japan-shinkansen-trains/` already contains the finished train. To make it again after a change in `train/`, without the SDK (also needs `texture2ddecoder`):
 
     cd train
-    python pack.py ../community/n700s-simobjects ../out/n700s-simobjects 1.1.0 tex
+    python pack.py ../community/japan-shinkansen-trains ../out/japan-shinkansen-trains 1.1.0 tex
 
 `train/tex/` holds the finished textures. `train/src/paint.py` paints them from scratch and needs Windows fonts; after it run `src/fartail.py` and `src/ziel.py`.
 
 **Packages.**
 
-    python mkrelease.py sdk-project/Packages/n700s-shinkansen-traffic community/n700s-simobjects out 1.1.0 modul/n700s.wasm
+    python mkrelease.py sdk-project/Packages/japan-shinkansen-scenery community/japan-shinkansen-trains out 1.1.0 modul/japan-shinkansen.wasm
     python mkefb.py out 1.1.0
 
 Copy the folders from `out` into your Community folder. Do not mount the SDK project at the same time, or the line is there twice.
 
 ## Test without the simulator
 
-    node modul/pruef.mjs modul/n700s.wasm 35.1709 136.8815 60
-    node modul/efb_test.mjs modul/n700s.wasm 35.1709 136.8815 60 9 state.json
-    node modul/pruef.mjs modul/n700s.wasm 34.8264 134.6907 60       # Himeji
+    node modul/pruef.mjs modul/japan-shinkansen.wasm 35.1709 136.8815 60
+    node modul/efb_test.mjs modul/japan-shinkansen.wasm 35.1709 136.8815 60 9 state.json
+    node modul/pruef.mjs modul/japan-shinkansen.wasm 34.8264 134.6907 60       # Himeji
 
 Both run the module against a stand-in for SimConnect, here for 60 seconds at Nagoya. The second one also prints what the EFB app receives.
 

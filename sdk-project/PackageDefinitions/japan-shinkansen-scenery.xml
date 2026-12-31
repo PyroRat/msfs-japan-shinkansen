@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<AssetPackage Version="0.2.0">
+<AssetPackage Version="1.5.0">
     <ItemSettings>
         <ContentType>SCENERY</ContentType>
-        <Title>N700S Tokaido Shinkansen</Title>
+        <Title>Japan Shinkansen</Title>
         <Manufacturer/>
-        <Creator>N700S Project</Creator>
+        <Creator>Japan Shinkansen Project</Creator>
     </ItemSettings>
     <Flags>
         <VisibleInStore>false</VisibleInStore>
@@ -17,8 +17,8 @@
             <Flags>
                 <FSXCompatibility>false</FSXCompatibility>
             </Flags>
-            <AssetDir>PackageDefinitions\n700s-shinkansen-traffic\ContentInfo\</AssetDir>
-            <OutputDir>ContentInfo\n700s-shinkansen-traffic\</OutputDir>
+            <AssetDir>PackageDefinitions\japan-shinkansen-scenery\ContentInfo\</AssetDir>
+            <OutputDir>ContentInfo\japan-shinkansen-scenery\</OutputDir>
         </AssetGroup>
         <AssetGroup Name="n700s">
             <Type>SimObject</Type>
@@ -50,7 +50,7 @@
                 <FSXCompatibility>false</FSXCompatibility>
             </Flags>
             <AssetDir>PackageSources\modelLib\</AssetDir>
-            <OutputDir>scenery\n700s\</OutputDir>
+            <OutputDir>scenery\japan-shinkansen\</OutputDir>
         </AssetGroup>
         <AssetGroup Name="tokaido-scene">
             <Type>BGL</Type>
@@ -58,7 +58,7 @@
                 <FSXCompatibility>false</FSXCompatibility>
             </Flags>
             <AssetDir>PackageSources\scene\</AssetDir>
-            <OutputDir>scenery\n700s\scene\</OutputDir>
+            <OutputDir>scenery\japan-shinkansen\scene\</OutputDir>
         </AssetGroup>
     </AssetGroups>
 </AssetPackage>
