@@ -23,11 +23,11 @@ def bridges(spans,END):
     """places along the line where nothing is cut: [(s0,s1)]"""
     R=[]; bad=[(a-10,b+10) for a,b,k in spans if k in('portal','lowportal')]; plat=[(a,b) for a,b,k in spans if k=='station']
     for a,b,c,lv,hw in pickle.load(open(sec.f('over.pkl'),'rb')):
-        if any(a<y and b>x for x,y in bad) or b>END or a<0: continue
+        if any(a<y and b>x for x,y in bad) or b>END or a<0 or b-a>120: continue                    # longer: a road that runs along above the line
         if any(a<y and b>x for x,y in plat) and c not in BIG: continue                    # footbridges inside a station belong to the real station, which ours replaces
         if R and a-R[-1][1]<20: R[-1][1]=max(R[-1][1],b)
         else: R.append([a,b])
-    return [(a,b) for a,b in R if b-a<=120]
+    return [(a,b) for a,b in R]
 def cuts(spans,at,taper,END,skip=(),deep=None):
     """-> [polygon] ; spans [(s0,s1,kind)], at(s) -> xy, taper(a,b) -> half width of a throat, deep(s) -> (left, right) True where the ground beside the line is higher than the rails"""
     keep=bridges(spans,END); B=[shapely.make_valid(shapely.Polygon(x)) for x in pickle.load(open(sec.f('buildings.pkl'),'rb'))]; T=shapely.STRtree(B); shapely.prepare(np.array(B,object))
