@@ -16,8 +16,6 @@ WIDE,MIN,FACADE=9.5,5.,1.   # open line: the cut takes the edge and the masts of
 RIVER=dict(tokaido=[(15790,16205),(22060,22300),(479800,480070)],sanyo=[(4830,5420)],hakata=[(141800,141980),(145270,145490),(146230,146500),(147660,147970)])
 river=lambda s:any(a<=s<=b for a,b in RIVER.get(sec.NAME,[]))
 QUIET=dict(tokaido=1000.)                                                               # Tokyo station: cut by hand, no extra space
-# measured on the aerial photo, where the map lacks a building: section -> [(side 0 left / 1 right, [(s, half width)])]
-HAND=dict(tokaido=[(0,[(6515,0),(6530,15),(6550,17),(6565,20),(6575,26),(6600,29),(6605,0)])])  # Shinagawa: annex and curved ramp north of the station
 def incity(g): g=np.atleast_2d(g); return np.any([(g[:,0]>a)&(g[:,0]<b)&(g[:,1]>c)&(g[:,1]<d) for a,b,c,d in CITY.values()],axis=0)
 def bridges(spans,END):
     """places along the line where nothing is cut: [(s0,s1)]"""
@@ -70,8 +68,6 @@ def cuts(spans,at,taper,END,skip=(),deep=None):
         if q.any():
             for k in np.flatnonzero(q&(lim>0)):
                 r1=max((v-W0[k,e] for u,v in firsts.get(k,[]) if u<=W0[k,e]+1e-6 and v<R-1.5),default=0.); W[k,e]=W0[k,e]+(r1+1 if .05<r1<lim[k]+.9 else 0)
-        for a,H in HAND.get(sec.NAME,[]):
-            if a==e: h=np.interp(s,*zip(*H)); W[:,e]=np.where(W[:,e]>0,np.maximum(W[:,e],h),0)
     on=W[:,0]>0; res=[]
     free=[]                                                                             # stretches with a cut: spans without bridges
     for a,b,k in sp:

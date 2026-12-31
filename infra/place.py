@@ -2,6 +2,7 @@
 import shapely
 import sys,os,pickle,uuid,numpy as np
 import section as sec,photo
+if sec.NAME=='tokaido': import shinagawa as SG                                            # a station of its own, with the conventional lines beside it
 OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True)
 L=pickle.load(open(sec.f('line.pkl'),'rb')); p,q,z,zg,gl,tun,br=[L[k] for k in('p','q','z','zg','gl','tun','br')]; M=111195.;C0=sec.C0; END=q[-1]
 at=lambda s:np.array([np.interp(s,q,p[:,0]),np.interp(s,q,p[:,1])]); H=lambda s:float(np.interp(s,q,z)); G=lambda s:float(np.interp(s,q,zg)); z0c=lambda s:float(np.interp(s,q,L.get('z0',zg)))
@@ -23,15 +24,17 @@ for st in L['stn']:
         for n,lo,la,h,a in tokyo.placements(): x=sec.loc((lo,la)); obj.append((n,float(x[0]),float(x[1]),h,a))
         occ.append((0,tokyo.END)); continue
     c,n=st['c'],st['mod']; k=st.get('kind') or ('Near' if st['near'] else 'Far'); a=c-n*12.5
+    own=st['name']=='Shinagawa'
+    if own: k='Shinagawa'
     for i in range(n):
         chord(f'TKD_Station_{k}',a+25*i,a+25*i+25)
         if i%2==(n//2)%2: chord(f"TKD_Sign_{st['name'].replace('-','')}",a+25*i,a+25*i+25)
     lo,hi=a,a+n*25; lo0,hi0=lo,hi
     for sg in(1,-1):
-        for j in range(0 if k=='Side' else 3):
+        for j in range(0 if k=='Side' else SG.NT if own else 3):
             s0=(hi0 if sg>0 else lo0)+sg*50*j; s1=s0+sg*50; u,v=min(s0,s1),max(s0,s1)
             if u<0 or v>END or any(intun(x) for x in np.arange(u-60,v+61,10)): break
-            chord(f'TKD_Throat_{k}_{j}',u,v,rev=sg<0); lo,hi=min(lo,u),max(hi,v)
+            chord(f'TKD_Throat_{k}_{"S" if sg>0 else "N"}{j}',u,v) if own else chord(f'TKD_Throat_{k}_{j}',u,v,rev=sg<0); lo,hi=min(lo,u),max(hi,v)
     occ.append((lo,hi)); spans.append((c-n*12.5,c+n*12.5,'station')); spans+= [(lo,c-n*12.5,'throat'),(c+n*12.5,hi,'throat')]
 if sec.C['join'] and C40: occ.append((0,(sec.OVERLAP-1)*10.))                            # the older section reaches up to the last common node
 elif sec.C['join']: chord('TKD_Throat_Near_2',SEAM,SEAM+50); occ.append((0,SEAM+50)); spans.append((SEAM,SEAM+50,'throat'))   # the older section ends inside the last piece of its station
@@ -139,7 +142,8 @@ for a,b,k in sp:
 def taper(a,b):                                                                       # the cut follows the narrowing structure, so that houses beside it stay whole
     st=[s for s in spans if s[2]=='station']; right=any(abs(s[1]-a)<2 for s in st); f=lambda x:(lambda t:t*t*(3-2*t))(float(np.clip(((x-a) if right else (b-x))/150,0,1)))
     return lambda x:max(9.,4.5+13.6*(1-f(x))+1.8)
-polys=[poly(a-1,b+1,taper(a,b) if k=='throat' else W[k]) for a,b,k in merged]
+sgw=(SG.C-SG.HALFLEN-50*SG.NT,SG.C+SG.HALFLEN+50*SG.NT) if sec.NAME=='tokaido' else (-1,-1)      # Shinagawa: one area by hand for the whole station (shinagawa.py) instead of the strips along the line
+merged=[m for m in merged if not(sgw[0]-1<m[0] and m[1]<sgw[1]+1)]; polys=[poly(a-1,b+1,taper(a,b) if k=='throat' else W[k]) for a,b,k in merged]
 hill=0; kobe=[st for st in L['stn'] if st.get('kind')=='Side']                          # the real station is wider than ours and photogrammetry: its walls would remain as warped rests beside the platforms
 for st in kobe:
     c=st['c']; ss=np.arange(c-202,c+223,12.); Q=np.array([at(x) for x in ss]); t=np.gradient(Q,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; wl=np.interp(ss,[c-90,c-40,c+190,c+205],[22.5,28.,28.,22.])[:,None]     # left: the forecourt, right: the hill with its trees
@@ -150,8 +154,8 @@ for st in kobe:
 for st in L['stn']:                                                                     # Hakata: the third platform of the real station stands right beside ours under the same roofs
     if st['name']=='Hakata': ss=np.linspace(st['c']-st['mod']*12.5,st['c']+st['mod']*12.5,12); Q=np.array([at(x) for x in ss]); t=np.gradient(Q,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; polys.append(np.vstack([Q-l*19.,(Q-l*34.)[::-1]]))
 own=[P for P in polys[len(merged)-len([m for m in merged if kobe and m[2]=='station' and any(m[0]<st['c']<m[1] for st in kobe)]):]]      # hand-made ones (Shin-Kobe, Hakata) keep their full cut
-tin,over_=photo.cuts(spans,at,lambda a,b:(lambda f:lambda x:max(6.2,f(x)-1.2))(taper(a,b)),END,[(st['c']-202,st['c']+212) for st in kobe],deep); bridge=lambda s,m=0:any(a-m<s<b+m for a,b in over_)
-if sec.NAME=='tokaido': import tokyo_west; _c,_w=tokyo_west.cutouts(.3); tin+=[sec.loc(P) for P in _c]; polys+=[sec.loc(P) for P in _w]
+tin,over_=photo.cuts(spans,at,lambda a,b:(lambda f:lambda x:max(6.2,f(x)-1.2))(taper(a,b)),END,[(st['c']-202,st['c']+212) for st in kobe]+[sgw],deep); bridge=lambda s,m=0:any(a-m<s<b+m for a,b in over_)
+if sec.NAME=='tokaido': import tokyo_west; _c,_w=tokyo_west.cutouts(.3); sga=sec.loc(SG.T2G(SG.area())); tin+=[sec.loc(P) for P in _c]+[sga]; polys+=[sec.loc(P) for P in _w]+[sga]
 green=[poly(a-1,b+1,16.) for a,b,k in merged if k in('Viaduct','Embankment')]          # crowns of trees reach up to 8 m to the side
 pickle.dump(polys,open(sec.f('polys.pkl'),'wb'))
 # --- cuttings: the terrain mesh of the simulator is too coarse for them, so it is lowered to just below the track. FlattenMode 1 = on (the SDK documentation has it the wrong way round), altitude in m MSL
@@ -207,7 +211,7 @@ if ic.any():
 gm=np.median([nt['ground'](gll(cp+cl*o)) for o in(-5,-2,2,5)],axis=0); water=np.array([[np.isnan(v) for v in nt['tiles'](15,lambda k:nt['gsi'](k,'dem5a',15),gll(cp+cl*o))] for o in(-5,0,5)]).all(0); water=water&(kind=='Viaduct')
 todo=np.isin(kind,['Embankment','Viaduct','station','throat'])&~water&(ch-gm<4)&((sec.NAME!='tokaido')|(cs>1300))&(ic|~need)&((sec.NAME!='hakata')|ic)       # Tokyo stands high enough above the streets
 todo&=~np.array([bridge(x) for x in cs])                                                  # FlattenMode pulls the photogrammetry down like ExcludeTIN: a bridge above it would be cut through (Hamamatsucho)
-CUT=shapely.unary_union([shapely.make_valid(shapely.Polygon(P)) for P in tin])
+todo&=~((cs>sgw[0])&(cs<sgw[1])); CUT=shapely.unary_union([shapely.make_valid(shapely.Polygon(P)) for P in tin])
 for a,b in fused:
     if not photo.incity(gll(at((a+b)/2)[None]))[0]: todo&=~((cs>a-36)&(cs<b+36))
 i=nn=0
@@ -220,10 +224,14 @@ while i<len(cs):
     for G_ in getattr(F,'geoms',[F]):
         if G_.geom_type=='Polygon' and G_.area>20: fall[len(flats)]=2.; flats.append((np.array(G_.simplify(.1).exterior.coords)[:-1],alt)); nn+=1
     i=j+1
+if sec.NAME=='tokaido':
+    for P,h in SG.flats(): fall[len(flats)]=2.; flats.append((sec.loc(SG.T2G(P)),h))
 opn=np.isin(kind,['Embankment','Viaduct','station','throat'])&(ch-gm<4)&~water&~todo&~need; print('ground held at the survey',nn,'pieces',todo.sum()/100,'km, low track without',opn.sum()/100,'km')
 print('flattened',len(flats),'pieces,',round(need.sum()/100,1),'km', {k:int((need&(kind==k)).sum()*10) for k in('Embankment','Viaduct','station','throat')}); pickle.dump(flats,open(sec.f('flats.pkl'),'wb'))
 NF=sec.C['files']; X0,X1=min(o[1] for o in obj),max(o[1] for o in obj)+1; f=[[] for _ in range(NF)]; key=lambda x:NF-1-int((x-X0)/(X1-X0)*NF)
 for k,o in enumerate(obj): f[key(o[1])].append(so(k,o))
+if sec.NAME=='tokaido':
+    for n,lo,la,h in SG.placed(): x=sec.loc((lo,la)); f[key(x[0])].append(so('shinagawa/'+n,(n,float(x[0]),float(x[1]),h,0.)))
 handm={id(P) for P in own}
 for k,P,x,u in [(k,P,EX(id(P) in handm,True),'poly/') for k,P in enumerate(polys)]+[(k,P,EX(True,False),'tin/') for k,P in enumerate(tin)]+[(k,P,GREEN,'green/') for k,P in enumerate(green)]: f[key(P[:,0].mean())].append(f'    <Polygon altitude="0">\n'+At('UniqueGUID','359C73E8-06BE-4FB2-ABCB-EC942F7761D0','GUID','{'+str(uuid.uuid5(NS,sec.uid(u+str(k))))+'}')+x+''.join('        <Vertex lat="%.9f" lon="%.9f"/>\n'%geo(*v) for v in P)+'    </Polygon>\n')
 for k,(P,h) in enumerate(flats): f[key(P[:,0].mean())].append(f'    <Polygon altitude="{h:.2f}">\n'+At('UniqueGUID','359C73E8-06BE-4FB2-ABCB-EC942F7761D0','GUID','{'+str(uuid.uuid5(NS,sec.uid('flat/'+str(k))))+'}')+At('FlattenMode','065E9D4D-6984-4D2A-91FD-3C33C4F53B22','UINT8',1)+At('FlattenFalloff','5548FDB5-2267-4328-8E6F-FD0A45ADEC8F','FLOAT32','%.6f'%fall.get(k,8.))+''.join('        <Vertex lat="%.9f" lon="%.9f"/>\n'%geo(*v) for v in P)+'    </Polygon>\n')
