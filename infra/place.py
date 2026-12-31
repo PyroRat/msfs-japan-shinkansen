@@ -1,4 +1,5 @@
 """line.pkl -> placed structures: place.pkl and PackageSources/scene/*.xml ; usage: place.py OUTDIR"""
+import shapely
 import sys,os,pickle,uuid,numpy as np
 import section as sec,photo
 OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True)
@@ -205,7 +206,8 @@ if ic.any():
 # where the track lies less than 4 m above the ground, the ground is held at the surveyed level or 0.8 m below the rail, whichever is lower. Cut photogrammetry lies on this ground, and the terrain of the simulator is up to 1.5 m off: without this the scanned ballast covered our track (km 33.4, km 65.5), and ground raised above the survey did the same (km 29.2). Everywhere, because the limits of the photogrammetry are not known
 gm=np.median([nt['ground'](gll(cp+cl*o)) for o in(-5,-2,2,5)],axis=0); water=np.array([[np.isnan(v) for v in nt['tiles'](15,lambda k:nt['gsi'](k,'dem5a',15),gll(cp+cl*o))] for o in(-5,0,5)]).all(0); water=water&(kind=='Viaduct')
 todo=np.isin(kind,['Embankment','Viaduct','station','throat'])&~water&(ch-gm<4)&((sec.NAME!='tokaido')|(cs>1300))&(ic|~need)&((sec.NAME!='hakata')|ic)       # Tokyo stands high enough above the streets
-todo&=~(np.array([bridge(x,1) for x in cs])&(gm>ch-.3))                                    # below a bridge only if the ground hardly moves, the bridge moves with it
+todo&=~np.array([bridge(x) for x in cs])                                                  # FlattenMode pulls the photogrammetry down like ExcludeTIN: a bridge above it would be cut through (Hamamatsucho)
+CUT=shapely.unary_union([shapely.make_valid(shapely.Polygon(P)) for P in tin])
 for a,b in fused:
     if not photo.incity(gll(at((a+b)/2)[None]))[0]: todo&=~((cs>a-36)&(cs<b+36))
 i=nn=0
@@ -213,7 +215,11 @@ while i<len(cs):
     if not todo[i]: i+=1; continue
     j=i
     while j+1<len(cs) and todo[j+1] and kind[j+1]==kind[i] and j-i<29 and np.ptp(ch[i:j+2])<.45 and np.ptp(gm[i:j+2])<.6: j+=1
-    u,v=max(0,cs[i]-6.),min(END,cs[j]+6.); fall[len(flats)]=2.; flats.append((poly(u,v,{'station':17.,'throat':6.}.get(kind[i],5.6)),min(H(u)-.8,H(v)-.8,H((u+v)/2)-.8,float(np.median(gm[i:j+1]))))); nn+=1; i=j+1
+    u,v=max(0,cs[i]-6.),min(END,cs[j]+6.); alt=min(H(u)-.8,H(v)-.8,H((u+v)/2)-.8,float(np.median(gm[i:j+1]))); F=shapely.make_valid(shapely.Polygon(poly(u,v,{'station':17.,'throat':6.}.get(kind[i],5.6)))).intersection(CUT)
+    F=F.intersection(shapely.union(CUT.intersection(F.buffer(9)).buffer(-2.),shapely.make_valid(shapely.Polygon(poly(u,v,4.)))))                       # with its run-out inside the cut, so that houses and bridges beside it are not pulled down
+    for G_ in getattr(F,'geoms',[F]):
+        if G_.geom_type=='Polygon' and G_.area>20: fall[len(flats)]=2.; flats.append((np.array(G_.simplify(.1).exterior.coords)[:-1],alt)); nn+=1
+    i=j+1
 opn=np.isin(kind,['Embankment','Viaduct','station','throat'])&(ch-gm<4)&~water&~todo&~need; print('ground held at the survey',nn,'pieces',todo.sum()/100,'km, low track without',opn.sum()/100,'km')
 print('flattened',len(flats),'pieces,',round(need.sum()/100,1),'km', {k:int((need&(kind==k)).sum()*10) for k in('Embankment','Viaduct','station','throat')}); pickle.dump(flats,open(sec.f('flats.pkl'),'wb'))
 NF=sec.C['files']; X0,X1=min(o[1] for o in obj),max(o[1] for o in obj)+1; f=[[] for _ in range(NF)]; key=lambda x:NF-1-int((x-X0)/(X1-X0)*NF)

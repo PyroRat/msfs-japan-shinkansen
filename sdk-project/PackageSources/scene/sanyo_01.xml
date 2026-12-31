@@ -4391,36 +4391,18 @@
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{f9decdfe-bf2d-5158-8d0b-66311d79ac69}"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="1"/>
         <Attribute name="FlattenFalloff" guid="{5548FDB5-2267-4328-8E6F-FD0A45ADEC8F}" type="FLOAT32" value="2.000000"/>
-        <Vertex lat="34.766166893" lon="135.375836525"/>
-        <Vertex lat="34.766153806" lon="135.375706150"/>
         <Vertex lat="34.766253786" lon="135.375691284"/>
         <Vertex lat="34.766266874" lon="135.375821659"/>
+        <Vertex lat="34.766166893" lon="135.375836525"/>
+        <Vertex lat="34.766153806" lon="135.375706150"/>
     </Polygon>
     <Polygon altitude="18.42">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{3e141c66-ada1-5289-890a-53b8d417940d}"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="1"/>
         <Attribute name="FlattenFalloff" guid="{5548FDB5-2267-4328-8E6F-FD0A45ADEC8F}" type="FLOAT32" value="2.000000"/>
-        <Vertex lat="34.764517818" lon="135.355910829"/>
-        <Vertex lat="34.764520006" lon="135.355341679"/>
         <Vertex lat="34.764620729" lon="135.355342253"/>
         <Vertex lat="34.764618541" lon="135.355911402"/>
-    </Polygon>
-    <Polygon altitude="56.00">
-        <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{4451e21b-f248-5425-9faa-aa3e44676dcb}"/>
-        <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="1"/>
-        <Attribute name="FlattenFalloff" guid="{5548FDB5-2267-4328-8E6F-FD0A45ADEC8F}" type="FLOAT32" value="2.000000"/>
-        <Vertex lat="34.707308710" lon="135.197381040"/>
-        <Vertex lat="34.707087080" lon="135.197008795"/>
-        <Vertex lat="34.707334678" lon="135.196790434"/>
-        <Vertex lat="34.707556308" lon="135.197162678"/>
-    </Polygon>
-    <Polygon altitude="54.35">
-        <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{6848cdfd-2bb0-54b7-b690-b85018820071}"/>
-        <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="1"/>
-        <Attribute name="FlattenFalloff" guid="{5548FDB5-2267-4328-8E6F-FD0A45ADEC8F}" type="FLOAT32" value="2.000000"/>
-        <Vertex lat="34.707096903" lon="135.197025502"/>
-        <Vertex lat="34.707034214" lon="135.196918590"/>
-        <Vertex lat="34.707283104" lon="135.196702416"/>
-        <Vertex lat="34.707345793" lon="135.196809327"/>
+        <Vertex lat="34.764517818" lon="135.355910829"/>
+        <Vertex lat="34.764520006" lon="135.355341679"/>
     </Polygon>
 </FSData>

@@ -4816,8 +4816,8 @@
         <Vertex lat="34.043464971" lon="131.942197416"/>
         <Vertex lat="34.043407578" lon="131.942086944"/>
         <Vertex lat="34.043385002" lon="131.942078199"/>
-        <Vertex lat="34.043061121" lon="131.941434563"/>
-        <Vertex lat="34.043208529" lon="131.941329764"/>
+        <Vertex lat="34.043063423" lon="131.941439232"/>
+        <Vertex lat="34.043210821" lon="131.941334414"/>
         <Vertex lat="34.043521051" lon="131.941951365"/>
         <Vertex lat="34.043828432" lon="131.942536092"/>
         <Vertex lat="34.043825250" lon="131.942564261"/>
@@ -4842,7 +4842,7 @@
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{0aeac647-3f62-588b-9795-3769eae0b958}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.043063423" lon="131.941439232"/>
+        <Vertex lat="34.043065725" lon="131.941443901"/>
         <Vertex lat="34.042730057" lon="131.940752679"/>
         <Vertex lat="34.042465253" lon="131.940183927"/>
         <Vertex lat="34.042113301" lon="131.939401846"/>
@@ -4855,9 +4855,9 @@
         <Vertex lat="34.041398154" lon="131.937671218"/>
         <Vertex lat="34.041215734" lon="131.937198558"/>
         <Vertex lat="34.041194277" lon="131.937186412"/>
-        <Vertex lat="34.040974109" lon="131.936591012"/>
-        <Vertex lat="34.040800665" lon="131.936101457"/>
-        <Vertex lat="34.040958736" lon="131.936022198"/>
+        <Vertex lat="34.041010228" lon="131.936690556"/>
+        <Vertex lat="34.040804158" lon="131.936111479"/>
+        <Vertex lat="34.040962206" lon="131.936032155"/>
         <Vertex lat="34.041167152" lon="131.936608077"/>
         <Vertex lat="34.041387530" lon="131.937199547"/>
         <Vertex lat="34.041616421" lon="131.937786278"/>
@@ -4865,13 +4865,13 @@
         <Vertex lat="34.042187952" lon="131.939132985"/>
         <Vertex lat="34.042615467" lon="131.940085047"/>
         <Vertex lat="34.042878729" lon="131.940650490"/>
-        <Vertex lat="34.043210821" lon="131.941334414"/>
+        <Vertex lat="34.043213113" lon="131.941339063"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{bd42479f-6f2b-5911-9b4c-4756c62b9cf7}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.040802412" lon="131.936106468"/>
+        <Vertex lat="34.040805904" lon="131.936116490"/>
         <Vertex lat="34.040498697" lon="131.935206285"/>
         <Vertex lat="34.040506312" lon="131.935179340"/>
         <Vertex lat="34.040312230" lon="131.934571050"/>
@@ -4884,8 +4884,8 @@
         <Vertex lat="34.039441486" lon="131.931375694"/>
         <Vertex lat="34.039250103" lon="131.930561314"/>
         <Vertex lat="34.039230552" lon="131.930545211"/>
-        <Vertex lat="34.039205186" lon="131.930432674"/>
-        <Vertex lat="34.039370573" lon="131.930379131"/>
+        <Vertex lat="34.039208717" lon="131.930448399"/>
+        <Vertex lat="34.039374086" lon="131.930394773"/>
         <Vertex lat="34.039457903" lon="131.930762116"/>
         <Vertex lat="34.039447955" lon="131.930787865"/>
         <Vertex lat="34.039496698" lon="131.930995949"/>
@@ -4898,13 +4898,13 @@
         <Vertex lat="34.040539306" lon="131.934815366"/>
         <Vertex lat="34.040560077" lon="131.934828894"/>
         <Vertex lat="34.040751145" lon="131.935411996"/>
-        <Vertex lat="34.040960471" lon="131.936027176"/>
+        <Vertex lat="34.040963941" lon="131.936037134"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{de59b630-2f82-5be5-bab5-d43b61c8b994}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.039206358" lon="131.930437917"/>
+        <Vertex lat="34.039209899" lon="131.930453639"/>
         <Vertex lat="34.039101033" lon="131.929957556"/>
         <Vertex lat="34.039111380" lon="131.929931935"/>
         <Vertex lat="34.038973606" lon="131.929257208"/>
@@ -4919,12 +4919,13 @@
         <Vertex lat="34.038627879" lon="131.927282700"/>
         <Vertex lat="34.038556118" lon="131.926812980"/>
         <Vertex lat="34.038537890" lon="131.926794780"/>
+        <Vertex lat="34.038439906" lon="131.926087874"/>
         <Vertex lat="34.038431584" lon="131.926023530"/>
         <Vertex lat="34.038443954" lon="131.925999247"/>
         <Vertex lat="34.038355390" lon="131.925269140"/>
         <Vertex lat="34.038337749" lon="131.925250118"/>
-        <Vertex lat="34.038263458" lon="131.924561853"/>
-        <Vertex lat="34.038433403" lon="131.924536134"/>
+        <Vertex lat="34.038265712" lon="131.924583347"/>
+        <Vertex lat="34.038435656" lon="131.924557617"/>
         <Vertex lat="34.038509906" lon="131.925243683"/>
         <Vertex lat="34.038497173" lon="131.925267641"/>
         <Vertex lat="34.038540120" lon="131.925631436"/>
@@ -4941,13 +4942,13 @@
         <Vertex lat="34.039049242" lon="131.928814422"/>
         <Vertex lat="34.039150289" lon="131.929340436"/>
         <Vertex lat="34.039258005" lon="131.929864587"/>
-        <Vertex lat="34.039371739" lon="131.930384347"/>
+        <Vertex lat="34.039375261" lon="131.930399985"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{6e984c90-6f16-53e0-be3a-86acb7a0efaf}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.038174703" lon="131.923694696"/>
+        <Vertex lat="34.038172682" lon="131.923673099"/>
         <Vertex lat="34.038130413" lon="131.923181773"/>
         <Vertex lat="34.038090754" lon="131.922641102"/>
         <Vertex lat="34.038050067" lon="131.921991882"/>
@@ -4971,7 +4972,7 @@
         <Vertex lat="34.038208917" lon="131.921762052"/>
         <Vertex lat="34.038261470" lon="131.922624291"/>
         <Vertex lat="34.038300935" lon="131.923162339"/>
-        <Vertex lat="34.038344906" lon="131.923671570"/>
+        <Vertex lat="34.038342899" lon="131.923650121"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{1d80b646-852f-5feb-aa4c-517cd0b76c65}"/>
@@ -5045,7 +5046,7 @@
         <Vertex lat="34.036696818" lon="131.898699766"/>
         <Vertex lat="34.036596031" lon="131.897973432"/>
         <Vertex lat="34.036608184" lon="131.897949042"/>
-        <Vertex lat="34.036551854" lon="131.897543148"/>
+        <Vertex lat="34.036507382" lon="131.897222705"/>
         <Vertex lat="34.036412481" lon="131.896539117"/>
         <Vertex lat="34.036394396" lon="131.896520786"/>
         <Vertex lat="34.036045097" lon="131.894021389"/>
@@ -5053,9 +5054,8 @@
         <Vertex lat="34.036032674" lon="131.893848227"/>
         <Vertex lat="34.035992373" lon="131.893548877"/>
         <Vertex lat="34.035978817" lon="131.893529569"/>
-        <Vertex lat="34.035965739" lon="131.893432358"/>
-        <Vertex lat="34.036101905" lon="131.893405927"/>
-        <Vertex lat="34.036136406" lon="131.893411227"/>
+        <Vertex lat="34.035966150" lon="131.893435413"/>
+        <Vertex lat="34.036135244" lon="131.893402590"/>
         <Vertex lat="34.036287213" lon="131.894522247"/>
         <Vertex lat="34.036886517" lon="131.898815505"/>
         <Vertex lat="34.036874361" lon="131.898839894"/>
@@ -5067,7 +5067,7 @@
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{3aa24f37-6fc7-569b-bd91-4b69082d5eda}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.035966458" lon="131.893437703"/>
+        <Vertex lat="34.035966869" lon="131.893440758"/>
         <Vertex lat="34.035892448" lon="131.892888223"/>
         <Vertex lat="34.035907481" lon="131.892863359"/>
         <Vertex lat="34.035904601" lon="131.892776165"/>
@@ -5079,8 +5079,8 @@
         <Vertex lat="34.035697581" lon="131.891456653"/>
         <Vertex lat="34.035443145" lon="131.889641219"/>
         <Vertex lat="34.035288507" lon="131.888463228"/>
-        <Vertex lat="34.035119040" lon="131.887072215"/>
-        <Vertex lat="34.035288746" lon="131.887044315"/>
+        <Vertex lat="34.035119745" lon="131.887078360"/>
+        <Vertex lat="34.035289448" lon="131.887050431"/>
         <Vertex lat="34.035390773" lon="131.887897235"/>
         <Vertex lat="34.035554267" lon="131.889180681"/>
         <Vertex lat="34.035896093" lon="131.891636599"/>
@@ -5089,22 +5089,22 @@
         <Vertex lat="34.036085904" lon="131.893069993"/>
         <Vertex lat="34.036060306" lon="131.893096908"/>
         <Vertex lat="34.036100601" lon="131.893396239"/>
-        <Vertex lat="34.036135553" lon="131.893404881"/>
+        <Vertex lat="34.036135964" lon="131.893407935"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{4daa41f0-f2b5-5ace-b315-53b8b3d50699}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.035119657" lon="131.887077591"/>
+        <Vertex lat="34.035120362" lon="131.887083736"/>
         <Vertex lat="34.035037879" lon="131.886315420"/>
-        <Vertex lat="34.034958174" lon="131.885452416"/>
-        <Vertex lat="34.034908619" lon="131.884803626"/>
-        <Vertex lat="34.034862606" lon="131.884045793"/>
+        <Vertex lat="34.034967342" lon="131.885560432"/>
+        <Vertex lat="34.034916216" lon="131.884911838"/>
+        <Vertex lat="34.034868521" lon="131.884154048"/>
         <Vertex lat="34.034826213" lon="131.883287513"/>
-        <Vertex lat="34.034796896" lon="131.882420163"/>
-        <Vertex lat="34.034778988" lon="131.881552773"/>
-        <Vertex lat="34.034768502" lon="131.880638887"/>
-        <Vertex lat="34.034937984" lon="131.880637685"/>
+        <Vertex lat="34.034799899" lon="131.882528601"/>
+        <Vertex lat="34.034780739" lon="131.881661158"/>
+        <Vertex lat="34.034768548" lon="131.880648189"/>
+        <Vertex lat="34.034938030" lon="131.880646947"/>
         <Vertex lat="34.034936337" lon="131.882371495"/>
         <Vertex lat="34.034949310" lon="131.882782143"/>
         <Vertex lat="34.035014244" lon="131.884142381"/>
@@ -5117,13 +5117,13 @@
         <Vertex lat="34.035107798" lon="131.885173902"/>
         <Vertex lat="34.035176583" lon="131.885968856"/>
         <Vertex lat="34.035229859" lon="131.886505304"/>
-        <Vertex lat="34.035289360" lon="131.887049666"/>
+        <Vertex lat="34.035290062" lon="131.887055782"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{b77171f9-99f6-5af8-abf8-6cac80046870}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.034768529" lon="131.880644309"/>
+        <Vertex lat="34.034768575" lon="131.880653621"/>
         <Vertex lat="34.034769334" lon="131.880142078"/>
         <Vertex lat="34.034781031" lon="131.879490465"/>
         <Vertex lat="34.034799114" lon="131.878947532"/>
@@ -5134,38 +5134,38 @@
         <Vertex lat="34.035031098" lon="131.875902086"/>
         <Vertex lat="34.035108004" lon="131.874953902"/>
         <Vertex lat="34.035094450" lon="131.874930614"/>
-        <Vertex lat="34.035150456" lon="131.874209877"/>
-        <Vertex lat="34.035321020" lon="131.874228768"/>
+        <Vertex lat="34.035149509" lon="131.874222199"/>
+        <Vertex lat="34.035320074" lon="131.874241094"/>
         <Vertex lat="34.035107294" lon="131.876911535"/>
         <Vertex lat="34.035033787" lon="131.877881556"/>
         <Vertex lat="34.034997586" lon="131.878419659"/>
         <Vertex lat="34.034970188" lon="131.878957815"/>
         <Vertex lat="34.034952236" lon="131.879496858"/>
         <Vertex lat="34.034941783" lon="131.880036472"/>
-        <Vertex lat="34.034938011" lon="131.880643092"/>
+        <Vertex lat="34.034938056" lon="131.880652343"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{1c60d5c9-d364-54d6-9e7c-3ce329eeeb59}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.035150042" lon="131.874215268"/>
+        <Vertex lat="34.035149095" lon="131.874227589"/>
         <Vertex lat="34.035521217" lon="131.869453964"/>
         <Vertex lat="34.035585184" lon="131.868591712"/>
-        <Vertex lat="34.035639168" lon="131.867799460"/>
-        <Vertex lat="34.035809926" lon="131.867815632"/>
+        <Vertex lat="34.035638157" lon="131.867814867"/>
+        <Vertex lat="34.035808913" lon="131.867831068"/>
         <Vertex lat="34.035721143" lon="131.869084307"/>
         <Vertex lat="34.035706315" lon="131.869104451"/>
         <Vertex lat="34.035703085" lon="131.869147620"/>
         <Vertex lat="34.035700340" lon="131.869277859"/>
         <Vertex lat="34.035704900" lon="131.869300115"/>
         <Vertex lat="34.035691793" lon="131.869472709"/>
-        <Vertex lat="34.035320606" lon="131.874234161"/>
+        <Vertex lat="34.035319659" lon="131.874246486"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{0fe28636-6996-5e84-9f4b-6198a216d196}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.035638814" lon="131.867804853"/>
+        <Vertex lat="34.035637803" lon="131.867820260"/>
         <Vertex lat="34.035696589" lon="131.866866106"/>
         <Vertex lat="34.035737054" lon="131.866067898"/>
         <Vertex lat="34.035771302" lon="131.866048351"/>
@@ -5193,8 +5193,8 @@
         <Vertex lat="34.035762260" lon="131.861856882"/>
         <Vertex lat="34.035744433" lon="131.861446837"/>
         <Vertex lat="34.035752046" lon="131.861424677"/>
-        <Vertex lat="34.035750952" lon="131.861380740"/>
-        <Vertex lat="34.035912320" lon="131.861369548"/>
+        <Vertex lat="34.035751335" lon="131.861399268"/>
+        <Vertex lat="34.035913205" lon="131.861388126"/>
         <Vertex lat="34.035939202" lon="131.861998830"/>
         <Vertex lat="34.035955971" lon="131.862541464"/>
         <Vertex lat="34.035963895" lon="131.862975944"/>
@@ -5209,13 +5209,13 @@
         <Vertex lat="34.035853713" lon="131.866835444"/>
         <Vertex lat="34.035848821" lon="131.866921998"/>
         <Vertex lat="34.035862876" lon="131.866944865"/>
-        <Vertex lat="34.035809571" lon="131.867821035"/>
+        <Vertex lat="34.035808559" lon="131.867836471"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{853c7eee-12b9-5d37-bdd3-23deb2d0887c}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.035751209" lon="131.861386134"/>
+        <Vertex lat="34.035751592" lon="131.861404665"/>
         <Vertex lat="34.035746770" lon="131.861251760"/>
         <Vertex lat="34.035733901" lon="131.861231040"/>
         <Vertex lat="34.035668996" lon="131.860087464"/>
@@ -5233,8 +5233,8 @@
         <Vertex lat="34.035328026" lon="131.856721327"/>
         <Vertex lat="34.035316502" lon="131.856635984"/>
         <Vertex lat="34.035224930" lon="131.855996958"/>
-        <Vertex lat="34.035074103" lon="131.855016638"/>
-        <Vertex lat="34.035227281" lon="131.854981397"/>
+        <Vertex lat="34.035077497" lon="131.855037863"/>
+        <Vertex lat="34.035230690" lon="131.855002719"/>
         <Vertex lat="34.035362436" lon="131.855857173"/>
         <Vertex lat="34.035449700" lon="131.856455741"/>
         <Vertex lat="34.035437583" lon="131.856480210"/>
@@ -5244,21 +5244,21 @@
         <Vertex lat="34.035756529" lon="131.858968055"/>
         <Vertex lat="34.035784893" lon="131.859292854"/>
         <Vertex lat="34.035851914" lon="131.860266507"/>
-        <Vertex lat="34.035912578" lon="131.861374967"/>
+        <Vertex lat="34.035913463" lon="131.861393541"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{940ac758-0ec0-5977-b825-f824bca6df8c}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.035032487" lon="131.854759430"/>
+        <Vertex lat="34.035029010" lon="131.854738232"/>
         <Vertex lat="34.034940059" lon="131.854212597"/>
         <Vertex lat="34.034921401" lon="131.854195146"/>
         <Vertex lat="34.034720581" lon="131.853028188"/>
         <Vertex lat="34.034455316" lon="131.851435139"/>
         <Vertex lat="34.034247735" lon="131.850158797"/>
-        <Vertex lat="34.034099349" lon="131.849200130"/>
-        <Vertex lat="34.034011897" lon="131.848610165"/>
-        <Vertex lat="34.034180750" lon="131.848575604"/>
+        <Vertex lat="34.034083115" lon="131.849093487"/>
+        <Vertex lat="34.034010381" lon="131.848599480"/>
+        <Vertex lat="34.034179237" lon="131.848564939"/>
         <Vertex lat="34.034300476" lon="131.849375861"/>
         <Vertex lat="34.034483672" lon="131.850545589"/>
         <Vertex lat="34.034949722" lon="131.853347750"/>
@@ -5272,14 +5272,14 @@
         <Vertex lat="34.035103750" lon="131.854238263"/>
         <Vertex lat="34.035092400" lon="131.854263222"/>
         <Vertex lat="34.035111047" lon="131.854280746"/>
-        <Vertex lat="34.035185504" lon="131.854723197"/>
+        <Vertex lat="34.035182009" lon="131.854701887"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{31d8bc8b-999c-5305-89a7-709bd05c623d}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.034012654" lon="131.848615502"/>
-        <Vertex lat="34.033906759" lon="131.847807864"/>
+        <Vertex lat="34.034011139" lon="131.848604827"/>
+        <Vertex lat="34.033901582" lon="131.847764858"/>
         <Vertex lat="34.033856633" lon="131.847377634"/>
         <Vertex lat="34.033811505" lon="131.846946375"/>
         <Vertex lat="34.033744484" lon="131.846190322"/>
@@ -5310,7 +5310,7 @@
         <Vertex lat="34.033932600" lon="131.846385714"/>
         <Vertex lat="34.034003349" lon="131.847136447"/>
         <Vertex lat="34.034089359" lon="131.847885000"/>
-        <Vertex lat="34.034181508" lon="131.848580941"/>
+        <Vertex lat="34.034179993" lon="131.848570266"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{3f48558a-29ea-50d3-8a5e-d0fb7cb19237}"/>
@@ -5349,9 +5349,9 @@
         <Vertex lat="34.034023702" lon="131.836192595"/>
         <Vertex lat="34.034050335" lon="131.836153842"/>
         <Vertex lat="34.034072453" lon="131.836136195"/>
-        <Vertex lat="34.034075239" lon="131.836116156"/>
-        <Vertex lat="34.034204196" lon="131.836141855"/>
-        <Vertex lat="34.034106189" lon="131.836908951"/>
+        <Vertex lat="34.034073750" lon="131.836126863"/>
+        <Vertex lat="34.034202718" lon="131.836152484"/>
+        <Vertex lat="34.034093408" lon="131.837015969"/>
         <Vertex lat="34.033997285" lon="131.837872662"/>
         <Vertex lat="34.033925218" lon="131.838623858"/>
         <Vertex lat="34.033865297" lon="131.839375983"/>
@@ -5364,7 +5364,7 @@
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{a1eb0ca4-f0c0-5300-a360-a450ec82d211}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.034074494" lon="131.836121510"/>
+        <Vertex lat="34.034073006" lon="131.836132217"/>
         <Vertex lat="34.034078408" lon="131.836093366"/>
         <Vertex lat="34.034047028" lon="131.836065114"/>
         <Vertex lat="34.034044348" lon="131.836042512"/>
@@ -5383,8 +5383,8 @@
         <Vertex lat="34.035142607" lon="131.830668921"/>
         <Vertex lat="34.035148125" lon="131.830648187"/>
         <Vertex lat="34.035168300" lon="131.830633143"/>
-        <Vertex lat="34.035334825" lon="131.830039136"/>
-        <Vertex lat="34.035467573" lon="131.830094915"/>
+        <Vertex lat="34.035328879" lon="131.830059662"/>
+        <Vertex lat="34.035461669" lon="131.830115297"/>
         <Vertex lat="34.035302120" lon="131.830685096"/>
         <Vertex lat="34.035311167" lon="131.830711253"/>
         <Vertex lat="34.035230161" lon="131.831019908"/>
@@ -5402,13 +5402,13 @@
         <Vertex lat="34.034614510" lon="131.833728672"/>
         <Vertex lat="34.034456366" lon="131.834571910"/>
         <Vertex lat="34.034312387" lon="131.835418347"/>
-        <Vertex lat="34.034203457" lon="131.836147169"/>
+        <Vertex lat="34.034201978" lon="131.836157799"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{73a3472d-57f9-559b-805f-d5331444c54b}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.035408484" lon="131.829789761"/>
+        <Vertex lat="34.035414585" lon="131.829769379"/>
         <Vertex lat="34.035615465" lon="131.829118749"/>
         <Vertex lat="34.035832555" lon="131.828451901"/>
         <Vertex lat="34.035825027" lon="131.828424916"/>
@@ -5434,10 +5434,10 @@
         <Vertex lat="34.037271579" lon="131.824758797"/>
         <Vertex lat="34.037290569" lon="131.824697282"/>
         <Vertex lat="34.037285010" lon="131.824669144"/>
-        <Vertex lat="34.037532624" lon="131.824115379"/>
-        <Vertex lat="34.037683347" lon="131.824213128"/>
-        <Vertex lat="34.037267202" lon="131.825148148"/>
-        <Vertex lat="34.037018845" lon="131.825723545"/>
+        <Vertex lat="34.037540242" lon="131.824098425"/>
+        <Vertex lat="34.037690953" lon="131.824196199"/>
+        <Vertex lat="34.037309262" lon="131.825052552"/>
+        <Vertex lat="34.037059667" lon="131.825627343"/>
         <Vertex lat="34.036778805" lon="131.826303803"/>
         <Vertex lat="34.036548325" lon="131.826888872"/>
         <Vertex lat="34.036402563" lon="131.827282715"/>
@@ -5450,13 +5450,13 @@
         <Vertex lat="34.035876861" lon="131.828775849"/>
         <Vertex lat="34.035844038" lon="131.828876480"/>
         <Vertex lat="34.035683225" lon="131.829381071"/>
-        <Vertex lat="34.035540826" lon="131.829846917"/>
+        <Vertex lat="34.035546926" lon="131.829826539"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{4673c999-8b36-5286-b6cb-34586574d543}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.037530482" lon="131.824120148"/>
+        <Vertex lat="34.037538100" lon="131.824103194"/>
         <Vertex lat="34.037773384" lon="131.823581932"/>
         <Vertex lat="34.037790720" lon="131.823568615"/>
         <Vertex lat="34.037825332" lon="131.823492462"/>
@@ -5465,10 +5465,10 @@
         <Vertex lat="34.037897949" lon="131.823391913"/>
         <Vertex lat="34.038109827" lon="131.822937415"/>
         <Vertex lat="34.038089849" lon="131.822898704"/>
-        <Vertex lat="34.038337048" lon="131.822392752"/>
+        <Vertex lat="34.038383471" lon="131.822299682"/>
         <Vertex lat="34.038853784" lon="131.821374322"/>
-        <Vertex lat="34.040191485" lon="131.818783976"/>
-        <Vertex lat="34.040313828" lon="131.818875758"/>
+        <Vertex lat="34.040198915" lon="131.818769687"/>
+        <Vertex lat="34.040321256" lon="131.818861472"/>
         <Vertex lat="34.039951814" lon="131.819567189"/>
         <Vertex lat="34.039712403" lon="131.820051327"/>
         <Vertex lat="34.039580293" lon="131.820309675"/>
@@ -5479,32 +5479,32 @@
         <Vertex lat="34.038299664" lon="131.822794096"/>
         <Vertex lat="34.038319378" lon="131.822833003"/>
         <Vertex lat="34.038079643" lon="131.823339340"/>
-        <Vertex lat="34.037681207" lon="131.824217890"/>
+        <Vertex lat="34.037688814" lon="131.824200961"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{72b067cf-b3af-51f1-bbf1-854ab9c5481e}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.040189097" lon="131.818788569"/>
-        <Vertex lat="34.042918756" lon="131.813508768"/>
-        <Vertex lat="34.043035919" lon="131.813596204"/>
+        <Vertex lat="34.040196527" lon="131.818774280"/>
+        <Vertex lat="34.042925099" lon="131.813496503"/>
+        <Vertex lat="34.043042262" lon="131.813583939"/>
         <Vertex lat="34.040902582" lon="131.817726917"/>
         <Vertex lat="34.040803997" lon="131.817933871"/>
-        <Vertex lat="34.040709463" lon="131.818118360"/>
-        <Vertex lat="34.040311440" lon="131.818880351"/>
+        <Vertex lat="34.040336370" lon="131.818834447"/>
+        <Vertex lat="34.040318869" lon="131.818866064"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{17502bb5-44b3-5774-940f-e826a7def781}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.042916378" lon="131.813513367"/>
-        <Vertex lat="34.044604203" lon="131.810239021"/>
+        <Vertex lat="34.042922721" lon="131.813501102"/>
+        <Vertex lat="34.044556637" lon="131.810331097"/>
         <Vertex lat="34.044940214" lon="131.809595846"/>
         <Vertex lat="34.045136953" lon="131.809231037"/>
         <Vertex lat="34.045338876" lon="131.808869853"/>
-        <Vertex lat="34.045494256" lon="131.808601975"/>
-        <Vertex lat="34.045698004" lon="131.808264250"/>
-        <Vertex lat="34.045814635" lon="131.808368034"/>
+        <Vertex lat="34.045546848" lon="131.808513326"/>
+        <Vertex lat="34.045703993" lon="131.808254503"/>
+        <Vertex lat="34.045820556" lon="131.808358398"/>
         <Vertex lat="34.045646916" lon="131.808652543"/>
         <Vertex lat="34.045627642" lon="131.808662639"/>
         <Vertex lat="34.045452645" lon="131.808963537"/>
@@ -5515,13 +5515,13 @@
         <Vertex lat="34.043619933" lon="131.812513171"/>
         <Vertex lat="34.043342756" lon="131.813045893"/>
         <Vertex lat="34.043317161" lon="131.813052297"/>
-        <Vertex lat="34.043033540" lon="131.813600804"/>
+        <Vertex lat="34.043039883" lon="131.813588538"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{4692f352-43bf-52f4-b95c-773bc1d916aa}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.045695309" lon="131.808268636"/>
+        <Vertex lat="34.045701298" lon="131.808258889"/>
         <Vertex lat="34.045982459" lon="131.807817062"/>
         <Vertex lat="34.046267911" lon="131.807394299"/>
         <Vertex lat="34.046562634" lon="131.806981101"/>
@@ -5540,8 +5540,8 @@
         <Vertex lat="34.048637309" lon="131.804439040"/>
         <Vertex lat="34.048660941" lon="131.804437343"/>
         <Vertex lat="34.048935389" lon="131.804123388"/>
-        <Vertex lat="34.049223113" lon="131.803703210"/>
-        <Vertex lat="34.049397545" lon="131.803927544"/>
+        <Vertex lat="34.049228989" lon="131.803696622"/>
+        <Vertex lat="34.049403386" lon="131.803920995"/>
         <Vertex lat="34.049045967" lon="131.804232127"/>
         <Vertex lat="34.048758159" lon="131.804559427"/>
         <Vertex lat="34.048732684" lon="131.804558745"/>
@@ -5567,13 +5567,13 @@
         <Vertex lat="34.046090796" lon="131.807919620"/>
         <Vertex lat="34.045850112" lon="131.808296333"/>
         <Vertex lat="34.045845099" lon="131.808318871"/>
-        <Vertex lat="34.045811971" lon="131.808372370"/>
+        <Vertex lat="34.045817892" lon="131.808362734"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{24fe630e-7fe5-5eee-8579-430083a3a6af}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.049219807" lon="131.803706915"/>
+        <Vertex lat="34.049225683" lon="131.803700327"/>
         <Vertex lat="34.049391113" lon="131.803469589"/>
         <Vertex lat="34.049342056" lon="131.803373641"/>
         <Vertex lat="34.049355414" lon="131.803358847"/>
@@ -5600,10 +5600,10 @@
         <Vertex lat="34.052895423" lon="131.800478571"/>
         <Vertex lat="34.053102865" lon="131.800390806"/>
         <Vertex lat="34.053433453" lon="131.800261454"/>
-        <Vertex lat="34.053509688" lon="131.800221155"/>
-        <Vertex lat="34.053567698" lon="131.800375074"/>
-        <Vertex lat="34.053493205" lon="131.800417372"/>
-        <Vertex lat="34.053416390" lon="131.800474406"/>
+        <Vertex lat="34.053515163" lon="131.800218177"/>
+        <Vertex lat="34.053573173" lon="131.800372095"/>
+        <Vertex lat="34.053509014" lon="131.800407147"/>
+        <Vertex lat="34.053431655" lon="131.800462848"/>
         <Vertex lat="34.052965189" lon="131.800832348"/>
         <Vertex lat="34.052813698" lon="131.800946466"/>
         <Vertex lat="34.052455038" lon="131.801185153"/>
@@ -5623,14 +5623,14 @@
         <Vertex lat="34.050208839" lon="131.803105619"/>
         <Vertex lat="34.049940746" lon="131.803390438"/>
         <Vertex lat="34.049728668" lon="131.803622466"/>
-        <Vertex lat="34.049588357" lon="131.803757822"/>
-        <Vertex lat="34.049394260" lon="131.803931227"/>
+        <Vertex lat="34.049574047" lon="131.803770986"/>
+        <Vertex lat="34.049400101" lon="131.803924679"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{879550b4-9426-5e65-8dd3-1c282e8f79d3}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.053505582" lon="131.800223389"/>
+        <Vertex lat="34.053511057" lon="131.800220411"/>
         <Vertex lat="34.053798324" lon="131.800068582"/>
         <Vertex lat="34.053821022" lon="131.800077028"/>
         <Vertex lat="34.053969460" lon="131.799996326"/>
@@ -5640,26 +5640,26 @@
         <Vertex lat="34.056194519" lon="131.799092152"/>
         <Vertex lat="34.056750138" lon="131.798902687"/>
         <Vertex lat="34.056758571" lon="131.798858273"/>
-        <Vertex lat="34.058434418" lon="131.798309680"/>
-        <Vertex lat="34.058479536" lon="131.798508211"/>
+        <Vertex lat="34.058438281" lon="131.798308413"/>
+        <Vertex lat="34.058483404" lon="131.798506943"/>
         <Vertex lat="34.056978046" lon="131.798998837"/>
         <Vertex lat="34.056951801" lon="131.798965957"/>
         <Vertex lat="34.056137273" lon="131.799243103"/>
         <Vertex lat="34.055534478" lon="131.799462985"/>
         <Vertex lat="34.055414496" lon="131.799508929"/>
         <Vertex lat="34.055407544" lon="131.799553712"/>
-        <Vertex lat="34.054947652" lon="131.799738205"/>
-        <Vertex lat="34.054525567" lon="131.799920930"/>
-        <Vertex lat="34.054190997" lon="131.800076415"/>
+        <Vertex lat="34.055032528" lon="131.799703088"/>
+        <Vertex lat="34.054609660" lon="131.799883390"/>
+        <Vertex lat="34.054274358" lon="131.800036723"/>
         <Vertex lat="34.053876060" lon="131.800232515"/>
         <Vertex lat="34.053853558" lon="131.800223968"/>
-        <Vertex lat="34.053563592" lon="131.800377307"/>
+        <Vertex lat="34.053569067" lon="131.800374329"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{43fb3528-d3c9-5105-8b69-1592035ea8a8}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.058430072" lon="131.798311105"/>
+        <Vertex lat="34.058433935" lon="131.798309838"/>
         <Vertex lat="34.059019825" lon="131.798116381"/>
         <Vertex lat="34.059048009" lon="131.798157589"/>
         <Vertex lat="34.059256474" lon="131.798088179"/>
@@ -5676,8 +5676,8 @@
         <Vertex lat="34.062234511" lon="131.797124688"/>
         <Vertex lat="34.062244260" lon="131.797082623"/>
         <Vertex lat="34.062714395" lon="131.796935951"/>
-        <Vertex lat="34.063427923" lon="131.796703622"/>
-        <Vertex lat="34.063473035" lon="131.796902167"/>
+        <Vertex lat="34.063429855" lon="131.796702988"/>
+        <Vertex lat="34.063474968" lon="131.796901533"/>
         <Vertex lat="34.062671158" lon="131.797162656"/>
         <Vertex lat="34.062650069" lon="131.797151734"/>
         <Vertex lat="34.062615155" lon="131.797162762"/>
@@ -5693,13 +5693,13 @@
         <Vertex lat="34.060884974" lon="131.797687788"/>
         <Vertex lat="34.060868509" lon="131.797697622"/>
         <Vertex lat="34.060264244" lon="131.797914522"/>
-        <Vertex lat="34.058475186" lon="131.798509638"/>
+        <Vertex lat="34.058479053" lon="131.798508370"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{0582f2bf-350c-5aff-b17b-1af67d1ec051}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.063423576" lon="131.796705048"/>
+        <Vertex lat="34.063425508" lon="131.796704414"/>
         <Vertex lat="34.066781137" lon="131.795590041"/>
         <Vertex lat="34.066799014" lon="131.795586432"/>
         <Vertex lat="34.066819942" lon="131.795596054"/>
@@ -5733,7 +5733,7 @@
         <Vertex lat="34.064122670" lon="131.796637616"/>
         <Vertex lat="34.064109654" lon="131.796662434"/>
         <Vertex lat="34.064098676" lon="131.796696120"/>
-        <Vertex lat="34.063468686" lon="131.796903594"/>
+        <Vertex lat="34.063470619" lon="131.796902960"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{a713dfce-07f5-5325-adad-64af39098a8b}"/>
