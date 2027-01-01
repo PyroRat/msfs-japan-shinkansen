@@ -42,6 +42,13 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 - Shinagawa (`infra/shinagawa*.py`) has its own station, throat and sign models. Its cross-section is not symmetric: our two main tracks stand where track 21 of the real station is, tracks 22 to 24 lie east of them. One polygon removes the photogrammetry of the whole station, `place.py` leaves out the usual strips there. Its edge (`AREA`, `WEST`) is read from the aerial photo and stays 2 m away from houses that remain, the level ground (`FLAT`) lies inside it. `lamps()` moves the platform lights of the module below the ceiling: after a change put them into `drive/run/n700s_bahnhof.txt` (`route3.py` does it) and into the module (`route_patch.py`).
 - Heights of the Shinagawa buildings and of the Keikyu ramp are estimated from pictures.
 
+### Stations of the Tohoku line (decided by the project owner)
+
+- The Tohoku Shinkansen (trains E5/H5, first section Tokyo - Ueno - Omiya) gets no generic `TKD_Station_*` pieces. Every station is a model of its own, simplified, with about the detail of Shinagawa: Shinkansen building, conventional tracks and platforms, concourses, cut-out of the photogrammetry. Later the stations down to Hakata are to be rebuilt the same way.
+- So write what the second station needs again (`Mesh`, `write`, map data, plan coordinates) as shared code, taken out of `infra/shinagawa*.py`, and do not copy it. The models of Shinagawa must come out unchanged.
+- Map data: Overture Maps on S3 (`infra/shinagawa_osm.py`), and `api.openstreetmap.org/api/0.6/map?bbox=` for building parts, steps and levels. Overpass did not answer from the cloud session.
+- Omiya: Shinkansen tracks 13 to 18, three island platforms on level 3; tracks 19 to 22 of the Saikyo line are underground. Ueno: the Shinkansen lies four levels underground (`layer=-4`), in a tunnel from about Akihabara to Nippori.
+
 ## SimObjects
 
 - The N700S of version 1.5.0 is a bought model by kimuj5090. Never add its meshes, its textures, anything converted from them or a finished release ZIP to this repository or to a GitHub release: its licence forbids it.
