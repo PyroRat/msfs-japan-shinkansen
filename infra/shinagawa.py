@@ -1,19 +1,10 @@
 """Shinagawa station: the Shinkansen building over the tracks and the whole station of the conventional lines and Keikyu beside it.
 python shinagawa_models.py OUT writes the models, place.py takes positions, the area without photogrammetry and the levelled ground from here."""
 import json,os,pickle,numpy as np,shapely
-from shapely.ops import linemerge
+from plan import Plan
 HERE=os.path.dirname(os.path.abspath(__file__)); L=pickle.load(open(HERE+'/line.pkl','rb')); q=L['q']; M=111195.; LA,LO=35.1,137.6; C0=float(np.cos(np.radians(LA)))
 C=next(x['c'] for x in L['stn'] if x['name']=='Shinagawa'); MOD=17; HALFLEN=MOD*12.5; NT=4                         # NT: pieces of 50 m where the side tracks join
-i0=int(C/10); LO1,LA1=L['g'][i0]; e2=.00669438; _w=1-e2*np.sin(np.radians(LA1))**2                           # true metres around the station, x north, y west
-MN=np.pi/180*6378137*(1-e2)/_w**1.5; ME=np.pi/180*6378137/_w**.5*np.cos(np.radians(LA1))
-G2T=lambda g:np.c_[(np.asarray(g)[:,1]-LA1)*MN,-(np.asarray(g)[:,0]-LO1)*ME]; T2G=lambda t:np.c_[LO1-np.asarray(t)[:,1]/ME,LA1+np.asarray(t)[:,0]/MN]
-K=slice(i0-90,i0+91); CT=G2T(L['g'][K]); QS=q[K]; _t=np.gradient(CT,axis=0); _t/=np.linalg.norm(_t,axis=1)[:,None]; LF=np.c_[-_t[:,1],_t[:,0]]; LINE=shapely.LineString(CT); ARC=np.r_[0,np.cumsum(np.hypot(*np.diff(CT,axis=0).T))]
-def W(s,y):
-    """plan -> true metres"""
-    s,y=np.broadcast_arrays(np.asarray(s,float),np.asarray(y,float)); f=lambda a:np.interp(s,QS,a); return np.stack([f(CT[:,0])+f(LF[:,0])*y,f(CT[:,1])+f(LF[:,1])*y],-1)
-def P(t):
-    """true metres -> plan"""
-    t=np.atleast_2d(t); a=np.array([LINE.project(shapely.Point(x)) for x in t]); s=np.interp(a,ARC,QS); return np.c_[s,((t-W(s,0))*np.c_[np.interp(s,QS,LF[:,0]),np.interp(s,QS,LF[:,1])]).sum(1)]
+i0=int(C/10); K=slice(i0-90,i0+91); PLAN=Plan(L['g'][K],q[K],90); G2T,T2G,W,P=PLAN.G2T,PLAN.T2G,PLAN.W,PLAN.P             # plan coordinates, see plan.py
 Z=float(np.interp(C,q,L['z']))                                                          # rail top of the Shinkansen
 GND,JR=3.0,3.72                                                                       # ground, rail top of the conventional lines
 # cross-section of the Shinkansen platforms: trains stop at the two inner tracks as everywhere, tracks 22 to 24 lie east of them as in reality; west there is no room for a side track

@@ -45,7 +45,8 @@ These facts cost us many test flights with MSFS 2024 (versions around 1.9.37). W
 ### Stations of the Tohoku line (decided by the project owner)
 
 - The Tohoku Shinkansen (trains E5/H5, first section Tokyo - Ueno - Omiya) gets no generic `TKD_Station_*` pieces. Every station is a model of its own, simplified, with about the detail of Shinagawa: Shinkansen building, conventional tracks and platforms, concourses, cut-out of the photogrammetry. Later the stations down to Hakata are to be rebuilt the same way.
-- So write what the second station needs again (`Mesh`, `write`, map data, plan coordinates) as shared code, taken out of `infra/shinagawa*.py`, and do not copy it. The models of Shinagawa must come out unchanged.
+- Shared code: `infra/plan.py` (plan coordinates), `infra/station.py` (`Mesh`, `Yard` for tracks and platforms from map data, `write`), `painter` in `infra/shinagawa_tex.py` (one tile layout for all stations). After a change there the models of Shinagawa must come out byte for byte as before.
+- Omiya is built (`infra/omiya*.py`, models `TKD_Omiya_*`, atlas `OMY_*`, `scene/omiya.xml`). It has its own axis from map data, independent of any line: the line has to be fitted to its tracks (`SHIN` in `omiya.py`, rail top `Z` 25.5 m). `Z` and the heights of all buildings are estimated from shadows on the aerial photo. `omiya_models.py` stops if something stands in the way of a train. Build: `omiya_tex.py`, `omiya_models.py`, `omiya.py`, `glow.py`, `pruef.py`.
 - Map data: Overture Maps on S3 (`infra/shinagawa_osm.py`), and `api.openstreetmap.org/api/0.6/map?bbox=` for building parts, steps and levels. Overpass did not answer from the cloud session.
 - Omiya: Shinkansen tracks 13 to 18, three island platforms on level 3; tracks 19 to 22 of the Saikyo line are underground. Ueno: the Shinkansen lies four levels underground (`layer=-4`), in a tunnel from about Akihabara to Nippori.
 

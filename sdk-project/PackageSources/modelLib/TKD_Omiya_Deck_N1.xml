@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{b641f004-81dc-55da-9b3c-8b6f73205f81}">
+    <LODS>
+        <LOD minSize="24" ModelFile="TKD_Omiya_Deck_N1_LOD00.gltf"/>
+        <LOD minSize="6" ModelFile="TKD_Omiya_Deck_N1_LOD01.gltf"/>
+        <LOD minSize="2.5" ModelFile="TKD_Omiya_Deck_N1_LOD02.gltf"/>
+        <LOD minSize="0.3" ModelFile="TKD_Omiya_Deck_N1_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

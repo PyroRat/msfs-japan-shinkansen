@@ -79,6 +79,13 @@ The first run downloads elevation tiles from the Geospatial Information Authorit
 
 Copy the content of `ml/sgw` to `sdk-project/PackageSources/modelLib` and `tex/SGW_*` to its folder `texture`.
 
+**Omiya.** The first station of the Tohoku Shinkansen stands on its own, no line leads there yet. From `infra/`:
+
+    python omiya_osm.py                               # map data anew (optional)
+    python omiya_tex.py tex                           # textures (optional, needs a Japanese font)
+    python omiya_models.py ml/omy
+    python omiya.py ../sdk-project/PackageSources/scene
+
 **Scenery.** Open `sdk-project/Japan-Shinkansen_Project.xml` in the developer mode of MSFS 2024 and choose "Build and Mount".
 
 **WASM module.** Needs clang 18, lld 18, Node.js, the MSFS 2024 SDK and the C++ headers of wasi-sdk 13:

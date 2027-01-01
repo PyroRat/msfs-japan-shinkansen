@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{aa8290fc-b122-58fc-a79d-31ba5f8c2ede}">
+    <LODS>
+        <LOD minSize="24" ModelFile="TKD_Omiya_Hall_S_LOD00.gltf"/>
+        <LOD minSize="6" ModelFile="TKD_Omiya_Hall_S_LOD01.gltf"/>
+        <LOD minSize="2" ModelFile="TKD_Omiya_Hall_S_LOD02.gltf"/>
+        <LOD minSize="0.3" ModelFile="TKD_Omiya_Hall_S_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

@@ -1,47 +1,10 @@
 """Models of Shinagawa station with four LODs.   usage: shinagawa_models.py OUT   (positions and plan coordinates: shinagawa.py, textures: shinagawa_tex.py)"""
-import sys,os,re,json,types,numpy as np,shapely
-import imodels as I, iatlas, shinagawa as S, shinagawa_tex as X
+import sys,os,json,numpy as np,shapely
+import imodels as I, shinagawa as S
+from station import Mesh,Yard,lin,bil,write,always,W0
 from shapely.ops import linemerge
-B=I.B; OUT=sys.argv[1]; Z,GND,JR=S.Z,S.GND,S.JR; PH=1.10                                # platforms of the conventional lines are 1.10 m high
+OUT=sys.argv[1]; Z,GND,JR=S.Z,S.GND,S.JR; PH=1.10                                # platforms of the conventional lines are 1.10 m high
 D=json.load(open(S.HERE+'/data/shinagawa.json',encoding='utf-8'))
-class Mesh:
-    """collects faces in plan coordinates (s, y, height) and turns them into metres around the origin of the part"""
-    def __init__(o,org,d): o.m=B.M(); o.o=np.r_[S.W([org[0]],[org[1]])[0],org[2]]; o.d=d
-    def t(o,p): p=np.asarray(p,float); return np.c_[S.W(p[:,0],p[:,1]),p[:,2]]-o.o
-    def face(o,p,tile,out,uv=((0,0),(1,0),(1,1),(0,1)),tri=None):
-        p=np.asarray(p,float); c=p.mean(0); w=o.t(np.vstack([p,c,c+np.asarray(out,float)*.5])); h=w[-1]-w[-2]; w=w[:-2]; n=np.cross(w[1]-w[0],w[2]-w[0])
-        if np.linalg.norm(n)<1e-6: n=np.cross(w[2]-w[0],w[3]-w[0]) if len(w)>3 else h
-        n=n/max(np.linalg.norm(n),1e-9); n=n if n@h>=0 else -n
-        if n@h<1e-6: n=h/np.linalg.norm(h)
-        o.m.add(w,[n]*len(w),[X.tile_uv(tile,*a) for a in uv],tri or [[0,k,k+1] for k in range(1,len(w)-1)])
-    def strip(o,ss,y0,z0,y1,z1,tile,out,vr=(0,1),ur=(0,1)):
-        """band along the line; y and z are constants or one value for every s; every section gets the whole tile"""
-        a=[np.broadcast_to(np.asarray(v,float),(len(ss),)) for v in(y0,z0,y1,z1)]
-        for k in range(len(ss)-1): o.face([(ss[k],a[0][k],a[1][k]),(ss[k+1],a[0][k+1],a[1][k+1]),(ss[k+1],a[2][k+1],a[3][k+1]),(ss[k],a[2][k],a[3][k])],tile,out,[(ur[0],vr[0]),(ur[1],vr[0]),(ur[1],vr[1]),(ur[0],vr[1])])
-    def wall(o,a,b,z0,z1,tile,panel,out,vr=(0,1)):
-        """upright wall from a to b (s, y), repeated about every panel metres"""
-        a,b=np.asarray(a,float),np.asarray(b,float); n=max(1,int(round(np.hypot(*(b-a))/panel))); 
-        for k in range(n): p,r=a+(b-a)*k/n,a+(b-a)*(k+1)/n; o.face([(*p,z1),(*r,z1),(*r,z0),(*p,z0)],tile,out,[(0,vr[0]),(1,vr[0]),(1,vr[1]),(0,vr[1])])
-    def patch(o,c,tile,out,nu=1,nv=1):
-        """four corners (s, y, z), nu x nv tiles"""
-        c=np.asarray(c,float); f=lambda u,v:(c[0]*(1-u)+c[1]*u)*(1-v)+(c[3]*(1-u)+c[2]*u)*v
-        for i in range(nu):
-            for j in range(nv): o.face([f(i/nu,j/nv),f((i+1)/nu,j/nv),f((i+1)/nu,(j+1)/nv),f(i/nu,(j+1)/nv)],tile,out)
-    def box(o,s0,s1,y0,y1,z0,z1,tile,skip='-z',top=None):
-        c=[(s0,y0),(s1,y0),(s1,y1),(s0,y1)]
-        for (a,b),w,k in(((c[0],c[1]),(0,-1,0),'-y'),((c[3],c[2]),(0,1,0),'+y'),((c[0],c[3]),(-1,0,0),'-s'),((c[1],c[2]),(1,0,0),'+s')):
-            if k not in skip: o.wall(a,b,z0,z1,tile,1e9,w)
-        if '+z' not in skip: o.patch([(*p,z1) for p in c],top or tile,(0,0,1))
-        if '-z' not in skip: o.patch([(*p,z0) for p in c],top or tile,(0,0,-1))
-    def prism(o,c,z0,z1,tile,panel,roof=None,rn=(1,1),bottom=None,vr=(0,1),skip=()):
-        """building on four corners"""
-        g=np.mean(c,0)
-        for k in range(4):
-            if k in skip: continue
-            a,b=np.array(c[k],float),np.array(c[(k+1)%4],float); w=np.array([-(b-a)[1],(b-a)[0]]); w=w if w@((a+b)/2-g)>0 else -w; o.wall(a,b,z0,z1,tile,panel,(*w/np.linalg.norm(w),0),vr)
-        if roof: o.patch([(*p,z1) for p in c],roof,(0,0,1),*rn)
-        if bottom: o.patch([(*p,z0) for p in c],bottom,(0,0,-1),*(rn if o.d>1 else (1,1)))
-lin=lambda a,b,step:np.linspace(a,b,max(1,int(round((b-a)/step)))+1)
 J=lambda *p:[(6700+.28*a,(45-.28*b)*.9934) for a,b in p]                                 # positions read from the aerial picture that was laid along the line, .28 m per pixel
 # ---------------------------------------------------------------- plan of the conventional lines
 def plan(g): return S.P(S.G2T(np.array(g)))
@@ -50,38 +13,12 @@ def lines(k,reg):
     g=linemerge([shapely.LineString(plan(a)) for a in D[k] if len(a)>1]).intersection(reg); g=[a for a in getattr(g,'geoms',[g]) if a.geom_type=='LineString' and a.length>4]; return [a.simplify(.04) for a in g]
 KK=shapely.Polygon([(6762,-222),(6762,-189),(6850,-187),(6905,-166),(6990,-150),(7110,-150),(7238,-120),(7238,-160),(7100,-200),(6900,-195)])
 JRT,KKT=lines('jr',FIELD),lines('keikyu',KK)
-def levels(T):
-    """tracks that touch get different heights, a few millimetres apart, so that points do not flicker"""
-    b=[a.buffer(1.6) for a in T]; c=[]
-    for i in range(len(T)): u={c[j] for j in range(i) if b[i].intersects(b[j])}; c.append(next(k for k in range(99) if k not in u))
-    return c
-JRC,KKC=levels(JRT),levels(KKT)
 PF=[]
 for x in D['platforms']:
     g=shapely.Polygon(plan(x['p'])).buffer(0); s=g.centroid.x
     if not 6700<s<7250: continue
     kk=g.centroid.y<-145 and x['ref'] in('1','2;3'); PF.append((x['ref'],kk,g))
-near=lambda s,T,y:min([abs(p.y-y) for a in T for p in getattr(a.intersection(shapely.LineString([(s,-240),(s,20)])),'geoms',[a.intersection(shapely.LineString([(s,-240),(s,20)]))]) if p.geom_type=='Point'] or [99])
-def cross(T,s):
-    r=[]
-    for a in T:
-        i=a.intersection(shapely.LineString([(s,-240),(s,20)])); r+=[p.y for p in getattr(i,'geoms',[i]) if p.geom_type=='Point']
-    return sorted(r)
-def edges(g,T,step=12.5):
-    """platform as a band: s, left and right edge, kept clear of the tracks beside it"""
-    a,_,b,_=g.bounds; ss=lin(a+.3,b-.3,step); o=[]
-    for s in ss:
-        i=g.intersection(shapely.LineString([(s,-240),(s,20)])); 
-        if i.is_empty: continue
-        lo,hi=i.bounds[1],i.bounds[3]; m=(lo+hi)/2; t=cross(T,s); up=[y for y in t if y>m]; dn=[y for y in t if y<m]
-        if up: hi=min(hi,up[0]-1.55)
-        if dn: lo=max(lo,dn[-1]+1.55)
-        hi=min(hi,-10.6 if s<7055 else -8.)
-        if hi-lo>.8: o.append((s,lo,hi))
-    return np.array(o)
-PE=[(r,k,g,edges(g,KKT if k else JRT)) for r,k,g in PF]
-SOLID=[g.buffer(-1.) for _,k,g in PF if not k]
-def on_platform(s,y): return any(g.contains(shapely.Point(s,y)) for g in SOLID)
+JRY=Yard(JRT,[(r,g) for r,k,g in PF if not k],limit=lambda s:-10.6 if s<7055 else -8.); KKY=Yard(KKT,[(r,g) for r,k,g in PF if k],limit=JRY.limit,roof='grey'); on_platform=JRY.on_platform
 # ---------------------------------------------------------------- pieces of the Shinkansen part, x along the line, repeated or bent, painted with the atlas of the line
 c=S.SEC; WT=7.15                                                                        # ceiling above the rails
 def station(d):
@@ -187,84 +124,12 @@ def hall_s(o):
     base(o,6968,S.S1); upper(o,6968,7044,29.6,'ribbon',ends='s'); portal(o,S.S1,1); o.patch([(7043.8,UW,TOP),(S.S1,UW,TOP),(S.S1,UE,TOP),(7043.8,UE,TOP)],'roofw',(0,0,1),1,2)
 DIRW=True
 # ---------------------------------------------------------------- tracks and platforms of the conventional lines
-BED=shapely.union_all([a.buffer(2.5) for a in JRT]+[g.buffer(.3) for _,k,g in PF if not k]).buffer(5).buffer(-5).intersection(FIELD)
-BED=shapely.union_all([g for g in getattr(BED,'geoms',[BED]) if g.area>60]); BED=shapely.union_all([shapely.Polygon(g.exterior) for g in getattr(BED,'geoms',[BED])])
-def ribbon(o,T,Cc,s0,s1,z,rail=True,h=lambda s:0*np.asarray(s,float)):
-    step=(50,25,6.25,6.25)[o.d]
-    for a,k in zip(T,Cc):
-        g=a.intersection(shapely.box(s0,-240,s1,20))
-        for g in getattr(g,'geoms',[g]):
-            if g.geom_type!='LineString' or g.length<1: continue
-            n=max(1,int(round(g.length/step))); u=np.linspace(0,1,n+1); p=np.array([g.interpolate(x,normalized=True).coords[0] for x in u]); t=np.gradient(p,axis=0) if n>1 else np.repeat(p[1:]-p[:1],2,0); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; zz=z+h(p[:,0]); w=1.525
-            pt=lambda q,dz:np.c_[p+l*q,zz+dz]; A,E=pt(w,-.18+.012*k),pt(-w,-.18+.012*k)
-            for i in range(n): o.face([A[i],A[i+1],E[i+1],E[i]],'track',(0,0,1))
-            if o.d>=3 and rail:
-                n2=max(1,int(round(g.length/12.5))); I2=np.linspace(0,n,n2+1).round().astype(int)
-                for q in(.534,-.534):
-                    H0,H1,G0,G1=pt(q+.033,0),pt(q-.033,0),pt(q+.033,-.17),pt(q-.033,-.17)
-                    for i,j in zip(I2[:-1],I2[1:]): sg=np.r_[l[i],0]; o.face([H0[i],H0[j],H1[j],H1[i]],'rail',(0,0,1)); o.face([H0[i],H0[j],G0[j],G0[i]],'rail',sg); o.face([H1[i],H1[j],G1[j],G1[i]],'rail',-sg)
-            if o.d>=3:
-                I2=np.linspace(0,n,max(1,int(round(g.length/25)))+1).round().astype(int); V=pt(0,5.1),pt(0,5.13)
-                for i,j in zip(I2[:-1],I2[1:]):
-                    for sg in(1,-1): o.face([V[0][i],V[0][j],V[1][j],V[1][i]],'black',np.r_[l[i]*sg,0])
+JRY.lay(FIELD)
+HA,HB=J((808,485),(905,462),(945,695),(858,712)),J((912,460),(1155,410),(1190,630),(965,692)); HC=J((1156,385),(1385,340),(1418,590),(1181,632)); JRY.cover=[shapely.Polygon(a) for a in(HA,HB,HC)]; columns=lambda o,c,z1:JRY.columns(o,c,JR+PH,z1)
 def field(o,s0,s1):
-    z=JR-.22; g0=(50,25,12.5,12.5)[o.d]; ns=max(1,int(round((s1-s0)/g0))); ss=np.linspace(s0,s1,ns+1)
-    for a,b in zip(ss[:-1],ss[1:]):
-        for y in np.arange(-168,-6,g0):
-            r=BED.intersection(shapely.box(a,y,b,y+g0))
-            for r in getattr(r,'geoms',[r]):
-                if r.geom_type!='Polygon' or r.area<.05: continue
-                for t in shapely.constrained_delaunay_triangles(r).geoms: q=np.array(t.exterior.coords)[:3]; o.face(np.c_[q,np.full(3,z)],'ballast',(0,0,1),[((u-a)/(b-a),(v-y)/g0) for u,v in q])
-    E=BED.simplify(.15)
-    for g in getattr(E,'geoms',[E]):
-        q=np.array(shapely.geometry.polygon.orient(g).exterior.coords)
-        for a,b in zip(q[:-1],q[1:]):
-            m=(a+b)/2
-            if s0<=m[0]<s1 and np.hypot(*(b-a))>.2: o.wall(a,b,GND-1.5,z,'ballast',25,((b-a)[1],-(b-a)[0],0))
-    ribbon(o,JRT,JRC,s0,s1,JR)
-    if o.d>=1:                                                                        # overhead line portals in the open yard
-        for s in np.arange(6705,7290,45.):
-            if not s0<=s<s1 or 6915<s<7105: continue
-            y=cross(JRT,s); gaps=[(a+b)/2 for a,b in zip(y[:-1],y[1:]) if b-a>5.4]; col=[y[0]-3]; e=min(y[-1]+2.6,-9.5 if s<7070 else -6.6)
-            for g in gaps+[e]:
-                if g==e or min([x for x in gaps+[e] if x>g],default=e)-col[-1]>42: col.append(g)
-            for g in col: o.box(s-.2,s+.2,g-.2,g+.2,GND,JR+8,'metal',skip='+z-z')
-            o.box(s-.25,s+.25,col[0],col[-1],JR+7.2,JR+7.8,'metal',skip='-y+y')
-HA,HB=J((808,485),(905,462),(945,695),(858,712)),J((912,460),(1155,410),(1190,630),(965,692)); HC=J((1156,385),(1385,340),(1418,590),(1181,632)); COVER=[shapely.Polygon(a) for a in(HA,HB,HC)]
-def platforms(o,s0,s1,kk=False,z=JR,ph=PH,h=lambda s:0*np.asarray(s,float)):
-    for r,k,g,e in PE:
-        if k!=kk or len(e)<2: continue
-        full=e; e=e[(e[:,0]>=s0-13)&(e[:,0]<=s1+13)]; f=lambda s:(np.interp(s,full[:,0],full[:,1]),np.interp(s,full[:,0],full[:,2])); a,b=max(s0,full[0,0]),min(s1,full[-1,0])
-        if b-a<2: continue
-        ss=lin(a,b,12.5 if o.d>=2 else 25 if o.d==1 else 50); y0,y1=f(ss); zz=z+ph+h(ss); w=np.minimum(2.,(y1-y0)*.45); u=(0,0,1)
-        if o.d>=1: o.strip(ss,y0,zz,y0+w,zz,'plat',u,(0,.25)); o.strip(ss,y0+w,zz,y1-w,zz,'plat',u,(.26,.74)); o.strip(ss,y1-w,zz,y1,zz,'plat',u,(.75,1))
-        else: o.strip(ss,y0,zz,y1,zz,'plat',u)
-        o.strip(ss,y0,zz,y0,zz-ph-.4,'conc',(0,-1,0),(0,.1)); o.strip(ss,y1,zz,y1,zz-ph-.4,'conc',(0,1,0),(0,.1))
-        for s,q in((a,-1),(b,1)):
-            if s in(full[0,0],full[-1,0]): i=0 if q<0 else -1; o.wall((s,y0[i]),(s,y1[i]),zz[i]-ph-.4,zz[i],'conc',8,(q,0,0),(0,.1))
-        # roof, open above the last metres of the platform; under the halls their floor is the roof
-        ca,cb=max(a,full[0,0]+9),min(b,full[-1,0]-12)
-        if cb-ca<4: continue
-        cs=lin(ca,cb,12.5 if o.d>=2 else 25); y0,y1=f(cs); ym=(y0+y1)/2; zt=z+ph+3.45+h(cs)
-        for i in range(len(cs)-1):
-            if y1[i]-y0[i]<2.2 or any(v.contains(shapely.Point((cs[i]+cs[i+1])/2,(ym[i]+ym[i+1])/2)) for v in COVER): continue
-            j=slice(i,i+2); S2=cs[j]; t='grey' if kk else 'roofw'
-            o.strip(S2,y0[j]-.1,zt[j]+.55,ym[j],zt[j]+.25,t,u,(0,.5)); o.strip(S2,ym[j],zt[j]+.25,y1[j]+.1,zt[j]+.55,t,u,(.5,1))
-            if o.d>=1:
-                o.strip(S2,y0[j]-.1,zt[j]+.2,y1[j]+.1,zt[j]+.2,'soffit',(0,0,-1)); o.strip(S2,y0[j]-.1,zt[j]+.55,y0[j]-.1,zt[j]+.2,'white',(0,-1,0)); o.strip(S2,y1[j]+.1,zt[j]+.55,y1[j]+.1,zt[j]+.2,'white',(0,1,0))
-                wd=y1[i]-y0[i]
-                for yy in((ym[i],) if wd<11 else (y0[i]+wd*.28,y0[i]+wd*.72)): o.box(cs[i]+3,cs[i]+3.3,yy-.15,yy+.15,zt[i]-3.45,zt[i]+.2,'white',skip='+z-z')
-                if o.d>=2 and i%4==2 and wd>3.4:
-                    for q in(1,-1): x=cs[i]+7+q*.05; w2=1.5; p=[(x,ym[i]-w2,zt[i]-.35),(x,ym[i]+w2,zt[i]-.35),(x,ym[i]+w2,zt[i]-.8),(x,ym[i]-w2,zt[i]-.8)]; o.face(p,'signs',(q,0,0),[(0,0),(1,0),(1,1),(0,1)] if q>0 else [(1,0),(0,0),(0,1),(1,1)])
-                    if wd>5: o.box(cs[i]+8.5,cs[i]+11.5,ym[i]-.9,ym[i]+.9,zt[i]-3.45,zt[i]-1.2,'blue')
+    JRY.field(o,s0,s1,JR,GND,-168,-6); JRY.ribbon(o,s0,s1,JR)
+    if o.d>=1: JRY.gantries(o,[s for s in np.arange(6705,7290,45.) if s0<=s<s1 and not 6915<s<7105],JR,GND,lambda s:-9.5 if s<7070 else -6.6)
 # ---------------------------------------------------------------- halls over the platforms
-def columns(o,c,z1,step=11.):
-    if o.d<1: return
-    g=shapely.Polygon(c); a,b,e,f=g.bounds
-    for s in np.arange(a+3,e,step):
-        for y in np.arange(b+1.5,f,2.2):
-            if g.contains(shapely.Point(s,y)) and on_platform(s,y) and not on_platform(s,y-2.2): o.box(s-.35,s+.35,y+.65,y+1.35,JR+PH,z1,'white',skip='+z-z')
-def bil(c,u,v): c=np.array(c,float); return (c[0]*(1-u)+c[1]*u)*(1-v)+(c[3]*(1-u)+c[2]*u)*v
 FL=9.6                                                                                # underside of the concourse
 def concourse(o):
     n=(1,2,3,3)[o.d]
@@ -322,15 +187,15 @@ KZ=10.4; ramp=lambda s:-np.clip((6860-np.asarray(s,float))*.03,0,6.4)
 def keikyu(o):
     a,b=6762.,7238.; ss=lin(a,b,12.5 if o.d>=1 else 50); E=[]
     for s in ss:
-        y=cross(KKT,min(max(s,a+.5),b-.5)); E.append((min(y)-2.3,max(y)+2.3))
-        for _,k,_,e in PE:
-            if k and e[0,0]-3<s<e[-1,0]+3: E[-1]=(min(E[-1][0],np.interp(s,e[:,0],e[:,1])-.3),max(E[-1][1],np.interp(s,e[:,0],e[:,2])+.3))
+        y=KKY.cross(min(max(s,a+.5),b-.5)); E.append((min(y)-2.3,max(y)+2.3))
+        for _,_,e in KKY.P:
+            if len(e) and e[0,0]-3<s<e[-1,0]+3: E[-1]=(min(E[-1][0],np.interp(s,e[:,0],e[:,1])-.3),max(E[-1][1],np.interp(s,e[:,0],e[:,2])+.3))
     E=np.array(E); z=KZ-.24+ramp(ss); o.strip(ss,E[:,0],z,E[:,1],z,'conc',(0,0,1),(.2,.8))
     for i in range(len(ss)-1):                                                         # arches towards the street beside the station
         if 7000<ss[i]<7125: o.strip(ss[i:i+2],E[i:i+2,0]-.12,z[i:i+2]+.9,E[i:i+2,0]-.12,GND,'arcade',(0,-1,0),ur=(0,.5) if o.d>=1 else (0,1))
     for y,w in((E[:,0],-1),(E[:,1],1)): o.strip(ss,y,z+1.2,y,GND-1.5,'conc',(0,w,0)); o.strip(ss,y-w*.2,z+1.2,y-w*.2,z,'conc',(0,-w,0),(0,.2)); o.strip(ss,y,z+1.2,y-w*.2,z+1.2,'grey',(0,0,1))
     for s,w,i in((a,-1,0),(b,1,-1)): o.wall((s,E[i,0]),(s,E[i,1]),GND-1.5,z[i],'conc',12,(w,0,0))
-    ribbon(o,KKT,KKC,a,b,KZ,h=ramp); platforms(o,6990,b,True,KZ,PH,ramp)
+    KKY.ribbon(o,a,b,KZ,h=ramp); KKY.platforms(o,6990,b,KZ,PH,ramp)
 KH=[(J((1205,655),(1352,628),(1395,800),(1218,858)),20.5,'roofw'),(J((1122,732),(1206,704),(1218,858),(1168,868)),19.,'roofw'),(J((1352,640),(1430,632),(1490,768),(1395,800)),18.6,'roofw'),(J((1352,614),(1420,600),(1429,632),(1354,640)),17.2,'brown')]
 def keikyu_hall(o):
     for c,h,t in KH:
@@ -347,22 +212,12 @@ def takanawa(o):
     a,b=np.array(c[3]),np.array(c[2]); e=(b-a)/np.hypot(*(b-a)); m=(a+b)/2; p,r=m-e*13,m+e*13; o.face([(p[0],p[1]+.3,17.6),(r[0],r[1]+.3,17.6),(r[0],r[1]+.3,14.4),(p[0],p[1]+.3,14.4)],'sign',(0,-1,0)); o.face([(p[0],p[1]+.4,17.6),(r[0],r[1]+.4,17.6),(r[0],r[1]+.4,14.4),(p[0],p[1]+.4,14.4)],'grey',(0,1,0))
     s=np.array([a,b]); w=np.array([-e[1],e[0]]); w=w if w[1]<0 else -w; k=[a,b,b+w*4,a+w*4]; o.prism(k,7.9,8.6,'blue',30,'grey',(1,1),'soffit')                          # canopy over the entrance
 FN=dict(Hall_N=hall_n,Hall_M1=hall_m1,Hall_M2=hall_m2,Hall_C=hall_c,Hall_S=hall_s,Field_1=lambda o:field(o,6692,6830),Field_2=lambda o:field(o,6830,6970),Field_3=lambda o:field(o,6970,7120),Field_4=lambda o:field(o,7120,7290),
- Platforms_N=lambda o:platforms(o,6692,6925),Platforms_M=lambda o:platforms(o,6925,7050),Platforms_S=lambda o:platforms(o,7050,7290),Concourse=concourse,East=east,South=south,Passages=passages,Offices=offices,Keikyu=keikyu,Keikyu_Hall=keikyu_hall,Takanawa=takanawa)
-def write(path,name,mesh,far):
-    B.gltf(path,name,mesh,far); g=json.load(open(path+'.gltf')); lit=not far and not re.search('Field',name); m=g['materials'][0]
-    for i in g['images']: i['uri']=i['uri'].replace('N700S_','SGW_')
-    m['name']=m['name'].replace('N700S_Body','SGW')+('' if lit or far else '_Dark'); m['emissiveFactor']=[400,400,400] if lit else [0,0,0]; lit or m.pop('emissiveTexture',None); g['asset']['generator']='N700S line builder'; json.dump(g,open(path+'.gltf','w'),separators=(',',':'))
-W0=I.write
-def always(path,name,mesh,far):
-    """the platforms lie inside a building: their lamps burn by day too, so without the day and night switch"""
-    W0(path,name,mesh,far); g=json.load(open(path+'.gltf')); e='ASOBO_material_day_night_switch'; g['materials'][0]['extensions'].pop(e); g['extensionsUsed'].remove(e); g['materials'][0]['name']+='_Day'
-    if not g['materials'][0]['extensions']: g['materials'][0].pop('extensions')
-    json.dump(g,open(path+'.gltf','w'),separators=(',',':'))
+ Platforms_N=lambda o:JRY.platforms(o,6692,6925,JR,PH),Platforms_M=lambda o:JRY.platforms(o,6925,7050,JR,PH),Platforms_S=lambda o:JRY.platforms(o,7050,7290,JR,PH),Concourse=concourse,East=east,South=south,Passages=passages,Offices=offices,Keikyu=keikyu,Keikyu_Hall=keikyu_hall,Takanawa=takanawa)
 def one(j):
     if j[0]=='line': I.write=always if 'Station' in j[1] or 'Sign' in j[1] else W0; n,f=j[1],LINEPARTS[j[1]]; I.export(n,f,[40,15,5,.5] if 'Throat' not in n else [34,12,3.5,.5])
     else:
-        I.write=write; n='TKD_Shinagawa_'+j[1]
-        def f(d): o=Mesh(S.PART[j[1]],d); FN[j[1]](o); return o.m
+        I.write=lambda *a:write(*a,'SGW','Field'); n='TKD_Shinagawa_'+j[1]
+        def f(d): o=Mesh(S.PLAN,S.PART[j[1]],d); FN[j[1]](o); return o.m
         I.export(n,f,[24,6,1.8,.3])
     return I.REP[-4:]
 LINEPARTS={'TKD_Station_Shinagawa':station,'TKD_Sign_Shinagawa':sign,**{f'TKD_Throat_Shinagawa_{n}{k}':(lambda d,s=s,k=k:throat(s,k,d)) for n,s in(('N',-1),('S',1)) for k in range(S.NT)}}

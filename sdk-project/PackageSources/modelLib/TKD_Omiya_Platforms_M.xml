@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{8e80284d-1f13-5780-bd05-614e2da5f5cb}">
+    <LODS>
+        <LOD minSize="24" ModelFile="TKD_Omiya_Platforms_M_LOD00.gltf"/>
+        <LOD minSize="6" ModelFile="TKD_Omiya_Platforms_M_LOD01.gltf"/>
+        <LOD minSize="2" ModelFile="TKD_Omiya_Platforms_M_LOD02.gltf"/>
+        <LOD minSize="0.3" ModelFile="TKD_Omiya_Platforms_M_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>
