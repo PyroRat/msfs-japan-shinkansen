@@ -1,0 +1,9 @@
+Sound of the Japan Shinkansen add-on
+
+N700S, platform doors and voices in the stations: made by formula for this project (klang/original)
+Melody of the closing platform gates: "A Maiden's Prayer" by Tekla Badarzewska (1856, public domain), played by formula for this project
+Wheel beats of the trains: "train_comes_to_halt.aif" by Heigh-hoo, https://freesound.org/s/17209, CC0 (cut out and filtered)
+Doors and air of the trains, cut, filtered and layered (all CC0): "Tilt Train Door Open 2B" by Yoyodaman234, https://freesound.org/s/349140; "Transport_Subway_Door_Open_n_Close" by Kristoffer_Andersson, https://freesound.org/s/590144; "Door beetwen wagons - presurized" by ValentinPetiteau, https://freesound.org/s/656608; "Pneumatic door close 1" by Sandermotions, https://freesound.org/s/275443
+E5 and H5, standing and running noise: "KoriyamaShinkansen.wav" by polymorpheva, https://freesound.org/s/122189, CC0; video of Fukushima Station, Tohoku and Yamagata Shinkansen, 2020-02-21, by @tamaina, Wikimedia Commons, CC BY 3.0
+Announcements: AI voices made with ElevenLabs (https://elevenlabs.io), Japanese and English. Not a copy of the announcer of a real station
+CC BY 3.0: https://creativecommons.org/licenses/by/3.0/

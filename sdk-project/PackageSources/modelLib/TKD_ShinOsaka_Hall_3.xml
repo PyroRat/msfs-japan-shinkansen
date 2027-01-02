@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{4cef3e1e-6c75-5f30-af74-46c401a23937}">
+    <LODS>
+        <LOD minSize="24" ModelFile="TKD_ShinOsaka_Hall_3_LOD00.gltf"/>
+        <LOD minSize="7" ModelFile="TKD_ShinOsaka_Hall_3_LOD01.gltf"/>
+        <LOD minSize="3" ModelFile="TKD_ShinOsaka_Hall_3_LOD02.gltf"/>
+        <LOD minSize="0.3" ModelFile="TKD_ShinOsaka_Hall_3_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

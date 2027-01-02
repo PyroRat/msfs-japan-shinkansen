@@ -77,11 +77,14 @@ if D:
     KEEP=shapely.unary_union(HOUSE)
     DECK=shapely.make_valid(tidy(_raw.buffer(2.5,join_style='mitre'),0).difference(EAST.buffer(-.5)).difference(KEEP.difference(shapely.unary_union([tb(k,2.0) for k in TR]))).intersection(band(U0,U1)))
     DECK=shapely.unary_union([p for p in getattr(DECK,'geoms',[DECK]) if p.geom_type=='Polygon' and p.area>15])
+def approach(w,e,f0=-440.,f1=-150.):
+    """Tohoku tracks north of the station: our deck and `w` metres more in the west (then the real JR tracks follow), `e` in the east"""
+    import tokyo; d=tokyo.DECK[0]; f=np.arange(f0,f1+.1,5.); return shapely.Polygon(np.vstack([tokyo.pts(f,d[3](f)-w),tokyo.pts(f,d[4](f)+e)[::-1]])).buffer(0)
 def cutouts(room,air=2.):
     """(cut in the photogrammetry, area without trees and houses of the simulator) as lists of lon/lat polygons. The cut stays `air` metres away from every house that remains, else its wall is pulled down"""
-    al=shapely.unary_union([DECK.buffer(room),EAST.buffer(room)]).buffer(3).buffer(-3); cut=al.difference(KEEP.buffer(air)); wide=al.buffer(1.2); R=[[],[]]
+    al=shapely.unary_union([DECK.buffer(room),EAST.buffer(room),approach(2.5,4.4),approach(3.,4.4,-152.,-7.)]).buffer(3).buffer(-3); cut=al.difference(KEEP.buffer(air)); wide=al.buffer(1.2); R=[[],[]]
     for j,g in enumerate((cut,wide)):
-        for a in np.arange(-520,700,90.):
+        for a in np.arange(-790,700,90.):                                                  # the Tohoku tracks reach to -710
             h=g.intersection(band(a-.3,a+90.3,500))
             for p in getattr(h,'geoms',[h]):
                 if p.geom_type!='Polygon' or p.area<4: continue

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo>
+	<LODS>
+		<LOD minSize="45" ModelFile="E5_Door_Car03_LOD00.gltf"/>
+		<LOD minSize="23" ModelFile="E5_Door_Car03_LOD01.gltf"/>
+		<LOD minSize="9" ModelFile="E5_Door_Car03_LOD02.gltf"/>
+		<LOD minSize="2.5" ModelFile="E5_Door_Car03_LOD03.gltf"/>
+		<LOD minSize="0" ModelFile="E5_Door_Car03_LOD04.gltf"/>
+	</LODS>
+</ModelInfo>

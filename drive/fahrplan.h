@@ -1,56 +1,85 @@
-// Timetable: Nozomi, Hikari and Kodama with their stopping patterns. Every 20 departures the pattern repeats. Slower trains wait on the side tracks until faster ones have passed.
-static const double ACC=.65,BRK=.6,VLOOP=20,THROAT=150,SIDEWAY=4.6;     // SIDEWAY: distance of the side track from the main track
-enum{EVERY=1,LOOP=2}; static const int SLOTS=20,TYPES=5;
-static const int DYTYPE=TYPES; static const char* TYPE_NAME[TYPES+1]={"Nozomi","Hikari","Hikari","Hikari","Kodama","Doctor Yellow"};
-static const char* CALLS[TYPES]={"","Odawara Gifu-Hashima Maibara Himeji Fukuyama Shin-Yamaguchi","Toyohashi Gifu-Hashima Maibara Nishi-Akashi Himeji Shin-Kurashiki Fukuyama Shin-Iwakuni Tokuyama Shin-Shimonoseki","Shizuoka Hamamatsu Himeji Aioi Fukuyama Mihara Tokuyama Shin-Yamaguchi","*"};      // besides the stations where every train stops
-static char FOLGE[2][SLOTS+1]={"034.0004.132044..000","003040..14324.4000.0"};
-static const int RUECK=5;                                                    // so many repetitions of the pattern are looked at: the slowest train is under way for more than six hours, one pattern lasts two
-static double LEAD[2]={-120,-120};                                             // a Kodama leaves this many seconds before its regular departure, close behind the train in front
-struct Lauf{vector<double> t;vector<float> v;};
-struct Call{int st;double arr,dep;};
-struct Plan{ int dir=0,type=0; const Track*q=0; const Lauf*l=0; vector<Call> c; vector<double> tau,stay;           // tau: arrival at, or passage of, every station; stay: seconds at the platform, -1 when passing
-    bool runs()const{return !c.empty();}        // a dot in the pattern: no train
-    double total()const{return c.back().arr;}
-    double nodeS(int i)const{return q->st[c[i].st].node*(double)q->step;}
-    double run(int i,double s)const{return q->ip(l->t,s)-l->t[q->st[c[i].st].node];}                              // running time from call i to the place s
-    double sAt(double x)const{ if(x<=c[0].dep)return nodeS(0); if(x>=total())return nodeS((int)c.size()-1); int i=0; while(i+1<(int)c.size()&&c[i+1].dep<=x)i++; if(x>=c[i+1].arr)return nodeS(i+1); double y=l->t[q->st[c[i].st].node]+x-c[i].dep;
-        int n=int(upper_bound(l->t.begin()+q->first,l->t.begin()+q->last+1,y)-l->t.begin())-1; n=min(n,q->last-1); double dt=y-l->t[n],a=((double)l->v[n+1]*l->v[n+1]-(double)l->v[n]*l->v[n])/(2*q->step); return n*q->step+min((double)q->step,l->v[n]*dt+.5*a*dt*dt); }
+// Timetable: the real trains of a weekday and of a Saturday or Sunday with their platforms, from run/n700s_fahrplan.txt (written by fahrplan/bauen.py, the format is explained there).
+// Between two stops a train follows the speed limits of the route, stretched in time so that it passes every station at the second the timetable gives.
+static const double ACC=.65,BRK=.6,VLOOP=20,THROAT=150,DAY=86400;
+enum{EVERY=1,LOOP=2};                                       // flags of a station: every train stops, and side tracks with platforms outside (the other large stations have a platform between side track and main track)
+enum{NOZOMI,HIKARI,KODAMA,MIZUHO,SAKURA,TSUBAME,HAYABUSA,YAMABIKO,NASUNO,EMPTY,DYTYPE}; static const char* TYPE_NAME[]={"Nozomi","Hikari","Kodama","Mizuho","Sakura","Tsubame","Hayabusa","Yamabiko","Nasuno","Leerfahrt","Doctor Yellow"};      // EMPTY: runs without passengers between a platform and the open line
+// tracks 0 and 1: Tokaido and Sanyo, to Hakata and to Tokyo; tracks 2 and 3: Tohoku, to Omiya and to Tokyo
+static bool tohoku(int d){return d>=2;} static const char* dirName(int d){ static const char* N[4]={"nach Hakata","nach Tokio","nach Omiya","von Omiya nach Tokio"}; return N[d&3]; }
+static const int MAINTRACKS=2; static int mainTracks(){return min(MAINTRACKS,(int)trk.size());}                 // lights know only the Tokaido and Sanyo line
+struct Leg{int a,b;vector<double> t;vector<float> v;};      // fastest run from node a to node b: time and speed at every node
+struct Way{int dir,gl,first;vector<int> la,lo;vector<float> z;}; static vector<Way> ways;                                 // the first or last kilometres of a track when the train uses another platform of Tokyo than the one the route leads to
+// A stop. gl: platform number of the real station, 0 = unknown. tk: track of the scenery: 1 side track, 2 main track to Hakata or Omiya, 3 main track, 4 side track to Tokyo, 5 track 24 of Shinagawa, 14 to 23 platforms of Tokyo, 30 to 37 platforms 20 to 27 of Shin-Osaka, 40 to 45 platforms 11 to 16 of Hakata. off: metres to the left of the main track. right: the platform is on the right-hand side
+static bool tokyoGl(int tk){return tk>=14&&tk<=23;}
+// Shin-Osaka: metres to the left of the middle of the line towards Hakata (TRACK in infra/shinosaka.py). Tracks 20 to 24 leave the running track to Hakata, 25 to 27 the one to Tokyo, within 300 m; a train from the other running track changes over behind that. Then Hakata (TRACK in infra/hakata.py): tracks 15 and 16 leave the running track from Tokyo, 11 to 14 the one to Tokyo
+static const double SOS[16]={45,38.5,23.2,19,2.15,-2.15,-16,-21,0,0,-28.2,-15.75,-11.25,-2.15,2.15,11.25};
+static bool ownPlace(int tk){return (tk>=30&&tk<38)||(tk>=40&&tk<46);} static bool leavesDn(int tk){return tk<40?tk<35:tk>43;} static int runs(int tk,bool up){return tk<40?34+up:44-up;}      // stations with all their tracks: does the track leave the running track away from Tokyo; the running track itself
+static double sosSide(int tk,bool up,double d){ auto sm=[](double x){x=min(1.,max(0.,x));return x*x*(3-2*x);}; const double m=leavesDn(tk)?2.15:-2.15,own=up?-2.15:2.15,o=(SOS[tk-30]-m)*(1-sm(d/300))+(m-own)*(1-sm((d-315)/120)); return (up?-o:o)*1.0018; }      // 1.0018: the earth of this module is a sphere, the scenery lies on the real one
+struct Call{int st;double arr,dep;int gl,tk;double off;bool right;};
+struct Run{const Leg*l;vector<double> x,y,m;                 // from one stop to the next: real time x at the running time y of the leg, m: slope there
+    double at(double u,size_t i)const{ double h=x[i+1]-x[i],s=(u-x[i])/h; return y[i]*(1+2*s)*(1-s)*(1-s)+h*m[i]*s*(1-s)*(1-s)+y[i+1]*s*s*(3-2*s)+h*m[i+1]*s*s*(s-1); }
+    double to(double u)const{ if(u<=x[0])return y[0]; if(u>=x.back())return y.back(); return at(u,min(x.size()-2,size_t(upper_bound(x.begin(),x.end(),u)-x.begin())-1)); }
+    double from(double v)const{ if(v<=y[0])return x[0]; if(v>=y.back())return x.back(); size_t i=min(y.size()-2,size_t(upper_bound(y.begin(),y.end(),v)-y.begin())-1); double a=x[i],b=x[i+1]; for(int k=0;k<40;k++){double c=(a+b)/2;(at(c,i)<v?a:b)=c;} return (a+b)/2; }
+    void smooth(){ size_t k=x.size(); vector<double> g; for(size_t i=0;i+1<k;i++)g.push_back((y[i+1]-y[i])/(x[i+1]-x[i])); m.assign(k,0); for(size_t i=0;i<k;i++)m[i]=!i?g[0]:i+1==k?g[k-2]:2*g[i-1]*g[i]/(g[i-1]+g[i]); } };      // never backwards, no step in the speed
+struct Plan{ int dir=0,type=0,no=0,svc=0; bool h5=false; double start=0; const Track*q=0; const Way*w=0; vector<Call> c,off; vector<Run> g; vector<double> tau,stay; int nd=-1,ni=-1,pd=-1,pi=-1;
+    // tau: seconds from the start of the run to the arrival at, or passage of, every station; stay: seconds at the platform, -1 when passing, -2 when the train does not come there; nd, ni: the same train set goes on as; pd, pi: it came as; svc: kind shown on the cars; off: the stops beside the main track
+    bool runs()const{return !c.empty();}
+    double total()const{return max(c.back().dep,g.back().x.back());}                                                       // time until the train leaves the scene, or the next run takes over the train set
+    double stopS(const Call&x)const{return q->st[x.st].node*(double)q->step;}
+    bool covers(double s)const{return s>=g.front().l->a*(double)q->step&&s<=g.back().l->b*(double)q->step;}
+    vector<pair<double,double>> shift;      // stop, metres: see apart()
+    double sAt(double x)const{ double s=legS(x); const double r=s; for(auto&a:shift){ double u=fabs(r-a.first)/1500; if(u<1)s+=a.second*(1-u*u*(3-2*u)); } return s; }
+    double legS(double x)const{ size_t i=0; while(i+1<g.size()&&g[i+1].x[0]<=x)i++; auto&r=g[i]; auto&l=*r.l; if(x<=r.x[0])return l.a*(double)q->step; if(x>=r.x.back())return l.b*(double)q->step; double y=r.to(x);
+        int n=max(0,min((int)l.t.size()-2,int(upper_bound(l.t.begin(),l.t.end(),y)-l.t.begin())-1)); double dt=y-l.t[n],a=((double)l.v[n+1]*l.v[n+1]-(double)l.v[n]*l.v[n])/(2*q->step); return (l.a+n)*(double)q->step+max(0.,min((double)q->step,l.v[n]*dt+.5*a*dt*dt)); }
     double vAt(double x)const{return (sAt(x+.1)-sAt(x-.1))/.2;}
-    double tauAt(double s)const{ int i=0; while(i+2<(int)c.size()&&nodeS(i+1)<s)i++; return c[i].dep+run(i,max(s,nodeS(i))); }
-    double side(double s)const{ for(auto&x:c){auto&h=q->st[x.st]; if(!(h.flags&LOOP))continue; double d=max(h.lo-s,s-h.hi); if(d<THROAT){d=max(0.,d)/THROAT; return SIDEWAY*(1-d*d*(3-2*d));}} return 0; }
+    double tauAt(double s)const{ size_t i=0; while(i+1<g.size()&&g[i].l->b*(double)q->step<s)i++; auto&l=*g[i].l; double n=min(max(s/q->step-l.a,0.),(double)(l.b-l.a)); int k=min((int)n,l.b-l.a-1); double d=(n-k)*q->step,v=l.v[k],a=((double)l.v[k+1]*l.v[k+1]-v*v)/(2*q->step); return g[i].from(l.t[k]+(d<=0?0:2*d/max(.01,v+sqrt(max(0.,v*v+2*a*d))))); }
+    double side(double s)const{ double o=0; for(auto&x:off){ auto&h=q->st[x.st]; const double T=x.tk==5?195:THROAT; double d=max(h.lo-s,s-h.hi); if(x.tk>=30){if(d<435)o+=sosSide(x.tk,dir==1,max(0.,d));continue;} if(d<T){d=max(0.,d)/T;o+=x.off*(1-d*d*(3-2*d));} } return o; }      // metres to the left of the main track
+    double lane(double s)const{ if(w){int n=(int)(s/q->step);if(n>=w->first&&n<w->first+(int)w->la.size())return 5.*w->gl;} else if(tokyoGl(c.front().tk)&&s<2000)return 5.*c.front().tk; else if(tokyoGl(c.back().tk)&&q->st[c.back().st].node*(double)q->step-s<2000)return 5.*c.back().tk; return side(s); }      // trains with different values do not meet
+    template<class T> double ip(const vector<T>&a,const vector<T>*b,double s)const{ if(!b)return q->ip(a,s); double x=min(max(s/q->step,0.),q->n-1.001); int i=(int)x; x-=i; auto v=[&](int j){int k=j-w->first;return (double)(k>=0&&k<(int)b->size()?(*b)[k]:a[j]);}; return v(i)*(1-x)+v(i+1)*x; }
+    double lat(double s)const{return ip(q->la,w?&w->la:0,s)*1e-7;} double lon(double s)const{return ip(q->lo,w?&w->lo:0,s)*1e-7;} double alt(double s)const{return ip(q->z,w?&w->z:0,s);}
 };
-static vector<Lauf> lauf[2]; static vector<Plan> plans[2]; static Lauf dyLauf[2]; static Plan dyPlan[2]; static double longest=0,planWorst=0; static int planTight=0;
-static double dep(int d,long long k){double H=cfg["takt_minuten"]*60;return k*H+(d?H/2:0);}
-static const Plan& planOf(int d,long long k){ return plans[d][(size_t)(((k%SLOTS)+SLOTS)%SLOTS)]; }
-static bool callsAt(int type,const Stop&s){ if(s.flags&EVERY)return true; string c=CALLS[type]; return c=="*"||(" "+c+" ").find(" "+string(s.name)+" ")!=string::npos; }
-static void drive(const Track&q,int type,Lauf&l){                      // speed limits of the route plus the own stops, then acceleration and braking
-    l.v=q.v; l.t.assign(q.n,0); for(auto&s:q.st)if(callsAt(type,s)){ if(s.flags&LOOP){int a=max(0,(int)((s.lo-THROAT)/q.step)),b=min(q.n-1,(int)((s.hi+THROAT+NCAR*CARLEN)/q.step)); for(int i=a;i<=b;i++)l.v[i]=min(l.v[i],(float)VLOOP);} l.v[s.node]=0; }
-    for(int i=1;i<q.n;i++){double u=l.v[i-1];l.v[i]=min(l.v[i],(float)sqrt(u*u+2*max(ACC*(1-pow(u/95,1.5)),.12)*q.step));} for(int i=q.n-2;i>=0;i--){double u=l.v[i+1];l.v[i]=min(l.v[i],(float)sqrt(u*u+2*BRK*q.step));}
-    for(int i=q.first+1;i<q.n;i++)l.t[i]=l.t[i-1]+2*q.step/max(.5,(double)l.v[i]+l.v[i-1]); }
-static void finish(Plan&p){ auto&q=*p.q; p.tau.assign(q.st.size(),0);p.stay.assign(q.st.size(),-1); for(size_t i=0;i<q.st.size();i++)p.tau[i]=p.tauAt(q.st[i].node*(double)q.step); for(auto&x:p.c){p.tau[x.st]=x.arr;p.stay[x.st]=x.dep-x.arr;} }
-// may the train x run from call i to call i+1 .. j without meeting an earlier planned train y (time shift m)? gap in seconds
-static bool freeRun(const Plan&x,int i,int j,const Plan&y,double m,double gap){ int order=0; int a=x.c[i].st,b=x.c[j].st; auto&q=*x.q;
-    for(int s=a;s<=b;s++){ double xa,xd; int ci=-1; for(int k=i;k<=j;k++)if(x.c[k].st==s)ci=k; if(ci>=0){xa=ci==i?x.c[ci].dep:x.c[ci].arr;xd=ci==j?x.c[ci].arr:x.c[ci].dep;} else xa=xd=x.c[i].dep+0; if(ci<0){ int k=i; while(x.c[k+1].st<s)k++; xa=xd=x.c[k].dep+x.run(k,q.st[s].node*(double)q.step); }
-        double ya=y.tau[s]+m,yd=ya+max(0.,y.stay[s]); int o=yd+gap<=xa?1:ya>=xd+gap?-1:0; if(!o||(order&&o!=order))return false; order=o; } return true; }
-static double longestOf(int type){ double m=0; for(auto&p:plans[0])if(p.runs()&&p.type==type)m=max(m,p.total()/60); return m; }
-// Doctor Yellow: runs through without a stop in the slot of a Nozomi. It passes every station in the middle of the time the Nozomi would stand there, so it keeps its distance to the trains around it.
-static void planDY(int d){ auto&q=trk[d]; const Plan*n=0; for(auto&p:plans[d])if(p.type==0&&p.runs()){n=&p;break;} if(!n)return; Lauf&l=dyLauf[d]; l.v=q.v;
-    for(auto&c:n->c){ int a=q.st[c.st].node; if(a==q.first||a==q.last)continue;                                          // the speeds of the route already hold the stops of all trains, so open them up: 110 km/h, less in tight curves
-        for(int side=-1;side<=1;side+=2)for(int i=a+(side>0);i>q.first&&i<q.last;i+=side){ const int w=max(1,(int)(100/q.step)); int u=max(q.first,i-w),o=min(q.last,i+w); double cs=cos(q.la[i]*1e-7*RAD),x1=(q.lo[i]-q.lo[u])*cs,y1=q.la[i]-q.la[u],x2=(q.lo[o]-q.lo[i])*cs,y2=q.la[o]-q.la[i],bend=fabs(atan2(x1*y2-y1*x2,x1*x2+y1*y2))/((o-u)*(double)q.step/2),cap=min(110/3.6,sqrt(1.2/max(bend,1e-5))); if(l.v[i]>=110/3.6)break; l.v[i]=max(l.v[i],(float)cap); } }
-    l.v[q.first]=l.v[q.last]=0;
-    for(int i=1;i<q.n;i++){double u=l.v[i-1];l.v[i]=min(l.v[i],(float)sqrt(u*u+2*max(ACC*(1-pow(u/95,1.5)),.12)*q.step));} for(int i=q.n-2;i>=0;i--){double u=l.v[i+1];l.v[i]=min(l.v[i],(float)sqrt(u*u+2*BRK*q.step));}
-    vector<double> t(q.n,0.),S,D,m; auto sum=[&](){for(int i=q.first+1;i<q.n;i++)t[i]=t[i-1]+2*q.step/max(.5,(double)l.v[i]+l.v[i-1]);}; sum();
-    for(size_t i=0;i<n->c.size();i++){ int a=q.st[n->c[i].st].node; double at=!i?n->c[i].dep:i+1==n->c.size()?n->c[i].arr:(n->c[i].arr+n->c[i].dep)/2; S.push_back(a*(double)q.step); D.push_back(at-t[a]); }       // time to lose up to this place
-    size_t k=S.size(); m.assign(k,0); vector<double> g; for(size_t i=0;i+1<k;i++)g.push_back(max(0.,(D[i+1]-D[i])/(S[i+1]-S[i]))); for(size_t i=0;i<k;i++)m[i]=!i?g[0]:i+1==k?g[k-2]:g[i-1]*g[i]>0?2*g[i-1]*g[i]/(g[i-1]+g[i]):0;   // smooth and never faster than the line allows
-    for(size_t i=0;i+1<k;i++)for(int j=(int)(S[i]/q.step);j<(int)(S[i+1]/q.step);j++){ double h=S[i+1]-S[i],x=(j*(double)q.step-S[i])/h,s=max(0.,6*x*(1-x)*g[i]+(1-x)*(1-3*x)*m[i]+x*(3*x-2)*m[i+1]); if(l.v[j]>.01)l.v[j]=(float)(1/(1/l.v[j]+s)); }
-    sum(); l.t.assign(t.begin(),t.end()); Plan&p=dyPlan[d]; p=Plan(); p.dir=d;p.type=DYTYPE;p.q=&q;p.l=&l; double D0=n->c[0].dep-n->c[0].arr; p.c={{n->c[0].st,-D0,0},{n->c.back().st,l.t[q.last],l.t[q.last]+D0}}; finish(p); }
-static void buildPlans(){ double H=cfg["takt_minuten"]*60,D=cfg["halt_sekunden"]; longest=0; int tight=0; double most=0;
-    for(int d=0;d<(int)trk.size();d++){ auto&q=trk[d]; lauf[d].resize(TYPES); for(int t=0;t<TYPES;t++)drive(q,t,lauf[d][t]); plans[d].assign(SLOTS,Plan()); vector<int> done;
-        for(int round=0;round<3;round++)for(int k=0;k<SLOTS;k++){ int ty=FOLGE[d][k]-'0'; if(ty<0)continue; if((ty==0?0:ty==4?2:1)!=round)continue; Plan&p=plans[d][k]; p.dir=d;p.type=ty;p.q=&q;p.l=&lauf[d][ty];
-            for(int s=0;s<(int)q.st.size();s++)if(callsAt(ty,q.st[s]))p.c.push_back({s,0,0}); p.c[0].dep=ty==4?LEAD[d]:0;p.c[0].arr=p.c[0].dep-D; int n=(int)p.c.size();
-            auto chain=[&](int i,int j){for(int a=i;a<j;a++){p.c[a+1].arr=p.c[a].dep+p.run(a,p.nodeS(a+1));p.c[a+1].dep=p.c[a+1].arr+D;}};
-            for(int i=0;i<n-1;){ int j=i+1; while(j<n-1&&!(q.st[p.c[j].st].flags&LOOP))j++; bool wait=q.st[p.c[i].st].flags&LOOP; double first=p.c[i].dep; bool ok=false;
-                if(round&&wait)for(double gap:{60.,45.}){ for(double w=0;w<=1500&&!ok;w+=5){ p.c[i].dep=first+w; chain(i,j); ok=true; for(int o:done){ double e=(o-k)*H; for(int r=-RUECK;r<=RUECK&&ok;r++)ok=freeRun(p,i,j,plans[d][o],e+r*SLOTS*H,gap); if(!ok)break; } } if(ok){if(gap<60)tight++;break;} }
-                if(!ok){ p.c[i].dep=first; chain(i,j); if(round&&wait){tight+=100;note("Fahrplan: %s %d ab %s ohne freie Strecke\n",TYPE_NAME[ty],k,q.st[p.c[i].st].name);} } i=j; }
-            finish(p); for(auto&x:p.c)most=max(most,x.dep-x.arr); longest=max(longest,p.total()); done.push_back(k); } }
-    note("Fahrplan: Nozomi %.0f, Hikari %.0f, Kodama %.0f min, laengster Aufenthalt %.0f min, knappe Abstaende %d\n",plans[0][0].total()/60,longestOf(1),longestOf(4),most/60,tight); planWorst=most; planTight=tight; for(int d=0;d<(int)trk.size();d++)planDY(d); }
+static vector<Plan> plans[2][4]; static long long SLOTS=1; static double longest=0;                                   // [0 Monday to Friday, 1 Saturday and Sunday][track], sorted by the start; SLOTS: numbers per day, the last ones are free
+// Trains are counted through: number k = day * SLOTS + place in the list of the day. Time 0 is a Monday, 0:00 in Japan.
+static long long dayOf(long long k){return k>=0?k/SLOTS:-((SLOTS-1-k)/SLOTS);} static int weekend(long long day){return ((day%7)+7)%7>=5;}
+static const Plan& planOf(int d,long long k){ static const Plan none; long long a=dayOf(k); auto&v=plans[weekend(a)][d]; size_t i=(size_t)(k-a*SLOTS); return i<v.size()?v[i]:none; }
+static double dep(int d,long long k){ long long a=dayOf(k); auto&v=plans[weekend(a)][d]; size_t i=(size_t)(k-a*SLOTS); return a*DAY+(v.empty()?0:v[min(i,v.size()-1)].start); }      // start of the run
+static long long kFrom(int d,double t){ long long a=(long long)floor(t/DAY); auto&v=plans[weekend(a)][d]; return a*SLOTS+(upper_bound(v.begin(),v.end(),t-a*DAY,[](double x,const Plan&p){return x<p.start;})-v.begin())-1; }      // last train that has started at the time t; the ones before it follow with smaller numbers
+static vector<float> base[4]; static map<vector<int>,Leg> legs;
+// speed limits without the stops that every train makes: the route already holds them, so open them up, 110 km/h and less in tight curves
+static void openUp(int d){ auto&q=trk[d]; auto&v=base[d]; v=q.v; auto cap=[&](int i){ const int w=max(1,(int)(100/q.step)); int u=max(0,i-w),o=min(q.n-1,i+w); double cs=cos(q.la[i]*1e-7*RAD),x1=(q.lo[i]-q.lo[u])*cs,y1=q.la[i]-q.la[u],x2=(q.lo[o]-q.lo[i])*cs,y2=q.la[o]-q.la[i],bend=fabs(atan2(x1*y2-y1*x2,x1*x2+y1*y2))/((o-u)*(double)q.step/2); return (float)min(110/3.6,sqrt(1.2/max(bend,1e-5))); };
+    for(size_t j=1;j+1<q.st.size();j++)if(q.st[j].flags&EVERY)for(int s=-1;s<=1;s+=2)for(int i=q.st[j].node+(s>0);i>0&&i<q.n-1&&v[i]<110/3.6f;i+=s)v[i]=max(v[i],cap(i));
+    for(int e:{q.first,q.last})for(int i=max(0,e-320);i<min(q.n,e+320);i++)v[i]=max(v[i],cap(i)); }
+static const int MORE[5]={0,0,55,15,30};                     // nodes that a slow way is longer than the usual side track
+// la, lb: 1 the train uses a side track there, 2 another platform of Tokyo, 3 the swing to a side track of Shin-Osaka, 4 with the crossing behind it; sa, sb: it stands there
+static const Leg* legOf(int d,int a,int b,int la,int lb,bool sa,bool sb){ auto f=legs.insert({{d,a,b,la,lb,sa,sb},Leg()}); Leg&l=f.first->second; if(!f.second)return &l; const double h=trk[d].step; l.a=a;l.b=b;l.v.assign(base[d].begin()+a,base[d].begin()+b+1); auto&v=l.v; const int n=(int)v.size(),m=(int)((THROAT+50)/h);
+    if(la)for(int i=0;i<min(n,m+(tohoku(d)?25:40)+MORE[la]);i++)v[i]=min(v[i],(float)VLOOP); if(lb)for(int i=max(0,n-(m+41+MORE[lb]));i<n;i++)v[i]=min(v[i],(float)VLOOP); if(sa)v[0]=0; if(sb)v[n-1]=0;
+    for(int i=1;i<n;i++){double u=v[i-1];v[i]=min(v[i],(float)sqrt(u*u+2*max(ACC*(1-pow(u/95,1.5)),.12)*h));} for(int i=n-2;i>=0;i--){double u=v[i+1];v[i]=min(v[i],(float)sqrt(u*u+2*BRK*h));}
+    l.t.assign(n,0); for(int i=1;i<n;i++)l.t[i]=l.t[i-1]+2*h/max(.5,(double)v[i]+v[i-1]); return &l; }
+static int slowIn(const Call&x,int d){ return ownPlace(x.tk)?(x.tk==runs(x.tk,d==1)?0:leavesDn(x.tk)==(d==0)?3:4):x.tk>=14?(x.tk==17||x.tk==18||x.tk==21||x.tk==22?0:2):x.tk!=2&&x.tk!=3; }
+static void place(int d,Call&x){ auto&s=trk[d].st[x.st]; static const double L[6]={0,15.75,2.15,-2.15,-15.75,23.7}; x.off=0; const bool up=d==1;
+    if(ownPlace(x.tk)){x.off=sosSide(x.tk,up,0);x.right=(x.tk%2==0)==up;} else if(x.tk>=14)x.right=(x.tk%2==0)!=(d==0||d==3); else if(tohoku(d)||x.tk<1||x.tk>5)x.right=false; else if(s.flags&LOOP){x.off=x.tk==1||x.tk==4?4.6:0;x.right=false;} else {x.off=(up?-L[x.tk]:L[x.tk])-2.15;x.right=(x.tk==2||x.tk==4)==up;} }
+// The two running tracks of a station stop their trains up to 12 m apart. Gates stand where the trains of the direction stop that has the platform on its left. A train of the other direction at the same platform stops at the same place: so many metres further on, spread over the 1500 m before and behind it
+static double apart(int d,int st){ auto&q=trk[d]; auto&o=trk[d^1]; const double L=(NCAR-1)*CARLEN/2,m=q.st[st].node*(double)q.step-L,e=o.st[o.st.size()-1-st].node*(double)o.step-L,la=o.lat(e),lo=o.lon(e); double s=m;
+    for(int i=0;i<4;i++){ double c=cos(la*RAD),x=(q.lon(s+2)-q.lon(s-2))*c,y=q.lat(s+2)-q.lat(s-2),h=hypot(x,y); s+=((lo-q.lon(s))*c*x+(la-q.lat(s))*y)/h*EARTH*RAD; } return s-m; }
+static const Way* wayOf(int d,int tk){ for(auto&w:ways)if(w.dir==d&&w.gl==tk)return &w; return 0; }
+static bool loadPlans(){ { auto f=openData("n700s_gleise.bin"); char m[4]; int n=0; if(f.read(m,4)&&!memcmp(m,"N7G1",4)&&f.read((char*)&n,4))for(int i=0;i<n;i++){ Way w; int k; f.read((char*)&w.dir,4);f.read((char*)&w.gl,4);f.read((char*)&w.first,4);f.read((char*)&k,4); if(!f||k<1||k>100000)return false; w.la.resize(k);w.lo.resize(k);w.z.resize(k); f.read((char*)w.la.data(),k*4);f.read((char*)w.lo.data(),k*4);f.read((char*)w.z.data(),k*4); ways.push_back(w); } }
+    for(int d=0;d<(int)trk.size();d++)openUp(d); auto f=openData("n700s_fahrplan.txt"); string line; struct Pt{int node;double arr,dep;int call;}; vector<Pt> pt; vector<vector<pair<int,double>>> mid;
+    while(getline(f,line)){ const char*s=line.c_str(); int w,d,ty,no,n=0; if(sscanf(s,"T %d %d %d %d%n",&w,&d,&ty,&no,&n)!=4||w<0||w>1||d<0||d>=(int)trk.size()||ty<0||ty>EMPTY)continue; auto&q=trk[d]; Plan p; p.dir=d;p.type=p.svc=ty;p.no=no;p.q=&q; pt.clear();mid.assign(1,{}); p.tau.assign(q.st.size(),0);p.stay.assign(q.st.size(),-2); vector<pair<int,double>> seen; bool good=true;
+        for(s+=n;*s;){ while(*s==' ')s++; if(!*s)break; if(*s=='>'||*s=='<'){ bool nx=*s++=='>'; char*e; int a=(int)strtol(s,&e,10),b=*e==':'?(int)strtol(e+1,&e,10):-1; (nx?p.nd:p.pd)=a;(nx?p.ni:p.pi)=b; s=e; continue; }
+            double v[5]; int k=0; while(k<5){ char*e; v[k++]=strtod(s,&e); if(e==s){good=false;break;} s=e; if(*s!=':')break; s++; } if(!good)break; int st=(int)v[0]; if(st>=(int)q.st.size()){good=false;break;}
+            if(st<0&&k==3){pt.push_back({(int)v[1],v[2],v[2],-1});mid.push_back({});} else if(k==2){mid.back().push_back({q.st[st].node,v[1]});seen.push_back({st,v[1]});} else if(k==5){ Call c={st,v[1],v[2],(int)v[3],(int)v[4],0,false}; place(d,c); if(tokyoGl(c.tk)&&!p.w)p.w=wayOf(d,c.tk); pt.push_back({q.st[st].node,c.arr,c.dep,(int)p.c.size()});p.c.push_back(c);mid.push_back({}); } else {good=false;break;} }
+        if(!good||pt.size()<2||p.c.empty()){note("Fahrplan: Zeile nicht lesbar: %.60s\n",line.c_str());p=Plan();p.start=plans[w][d].empty()?0:plans[w][d].back().start;plans[w][d].push_back(p);continue;}      // keep the count, other lines refer to it
+        const double t0=p.start=pt[0].arr; for(auto&c:p.c){c.arr-=t0;c.dep-=t0;p.tau[c.st]=c.arr;p.stay[c.st]=c.dep-c.arr;} for(auto&x:seen){p.tau[x.first]=x.second-t0;p.stay[x.first]=-1;}
+        for(size_t i=0;i+1<pt.size();i++){ auto&a=pt[i],&b=pt[i+1]; auto sl=[&](const Pt&x){return x.call<0?0:ty==EMPTY?2:slowIn(p.c[x.call],d);}; Run r; r.l=legOf(d,a.node,b.node,sl(a),sl(b),a.call>=0,b.call>=0); r.x={a.dep-t0};r.y={0}; for(auto&k:mid[i+1])if(k.second-t0>r.x.back()+1&&k.second<b.arr-1&&k.first>a.node&&k.first<b.node){r.x.push_back(k.second-t0);r.y.push_back(r.l->t[k.first-a.node]);} r.x.push_back(max(r.x.back()+1,b.arr-t0));r.y.push_back(r.l->t.back()); r.smooth(); p.g.push_back(r); }
+        for(auto&x:p.c){ if(x.off||x.tk>=30)p.off.push_back(x); if(x.right&&x.tk<14+1000*ownPlace(x.tk)&&d<2)p.shift.push_back({p.stopS(x),apart(d,x.st)}); } longest=max(longest,p.total()); plans[w][d].push_back(p); }
+    for(auto&W:plans)for(int d=0;d<(int)trk.size();d++){ SLOTS=max(SLOTS,(long long)W[d].size()+1);
+        auto at=[&](int a,int i)->Plan*{return a>=0&&a<4&&i>=0&&i<(int)W[a].size()&&W[a][i].runs()?&W[a][i]:0;};
+        for(auto&p:W[d]){ if(!p.runs())continue; Plan*n=at(p.nd,p.ni),*b=at(p.pd,p.pi); if(!n)p.nd=-1; if(!b)p.pd=-1; if(p.type==EMPTY)p.svc=n?n->type:b?b->type:NOZOMI;
+            if(tohoku(d)&&!b){ bool h=false; for(Plan*x=&p;x;x=at(x->nd,x->ni))if(x->type==HAYABUSA){h=x->no%5==2;break;} for(Plan*x=&p;x;x=at(x->nd,x->ni))x->h5=h; } } }      // a set stays an E5 or H5 all day, about every fifth one is an H5
+    note("Fahrplan: %d und %d Fahrten nach Hakata, %d und %d nach Tokio, %d und %d nach Omiya, %d Streckenstuecke\n",(int)plans[0][0].size(),(int)plans[1][0].size(),(int)plans[0][1].size(),(int)plans[1][1].size(),trk.size()>2?(int)plans[0][2].size():0,trk.size()>2?(int)plans[1][2].size():0,(int)legs.size()); return !plans[0][0].empty()&&!plans[1][0].empty(); }
+// Doctor Yellow: runs through without a stop in the slot of a Nozomi from Tokyo to Hakata or back. It passes every station in the middle of the time the Nozomi would stand there, so it keeps its distance to the trains around it.
+static bool wholeLine(const Plan&p){ return p.runs()&&p.type==NOZOMI&&p.c.front().st==0&&p.c.back().st+1==(int)p.q->st.size(); }
+static const Plan& asDY(const Plan&n){ static map<const Plan*,Plan> m; Plan&p=m[&n]; if(p.runs())return p; p=n; p.type=DYTYPE; p.c.clear(); p.g.clear();
+    for(size_t i=0;i<n.c.size();i++)if(!i||i+1==n.c.size()||n.c[i].tk>=30)p.c.push_back(n.c[i]);      // at Shin-Osaka it stands as long as the Nozomi: too many others cross its way there
+    const double h=n.q->step; const int near=(int)(1500/h); for(size_t c=0;c+1<p.c.size();c++){ auto&A=p.c[c],&B=p.c[c+1]; const bool first=!c,last=c+2==p.c.size(); const int a=first?n.g.front().l->a:n.q->st[A.st].node,b=last?n.g.back().l->b:n.q->st[B.st].node;
+        Run r; r.l=legOf(n.dir,a,b,slowIn(A,n.dir),slowIn(B,n.dir),true,true); r.x={A.dep};r.y={0}; auto keep=[&](int k,double t){if(t>r.x.back()+1&&t<B.arr-1&&r.l->t[k-a]>r.y.back()){r.x.push_back(t);r.y.push_back(r.l->t[k-a]);}}; keep(a+near,n.tauAt((a+near)*h));      // over the points of both ends as fast as the Nozomi: others wait for it there
+        for(int i=A.st+1;i<B.st;i++){ double t=n.tau[i]+max(0.,n.stay[i])/2; keep(n.q->st[i].node,t); p.tau[i]=t;p.stay[i]=-1; } keep(b-near,n.tauAt((b-near)*h)); r.x.push_back(B.arr);r.y.push_back(r.l->t.back()); r.smooth(); p.g.push_back(r); if(!last)p.stay[B.st]=-1; } return p; }

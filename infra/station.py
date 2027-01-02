@@ -50,8 +50,8 @@ def levels(T):
     return c
 class Yard:
     """tracks (lines in plan coordinates) and platforms (reference, polygon) of one level. yr: range of y that is searched, limit(s): platforms end there on the left, gap: from the middle of a track to the edge of a platform, cover: areas where another building is the roof of the platforms"""
-    def __init__(y,tracks,platforms,yr=(-240,20),limit=None,cover=(),roof='roofw',gap=1.55):
-        y.T,y.C,y.yr,y.limit,y.cover,y.roof,y.gap=tracks,levels(tracks),yr,limit,list(cover),roof,gap; y.P=[(r,g,y.edges(g)) for r,g in platforms]; y.solid=[g.buffer(-1.) for _,g in platforms]; y.bed=None
+    def __init__(y,tracks,platforms,yr=(-240,20),limit=None,cover=(),roof='roofw',gap=1.55,snap=0.):
+        y.T,y.C,y.yr,y.limit,y.cover,y.roof,y.gap,y.snap=tracks,levels(tracks),yr,limit,list(cover),roof,gap,snap; y.P=[(r,g,y.edges(g)) for r,g in platforms]; y.solid=[g.buffer(-1.) for _,g in platforms]; y.bed=None
     def cross(y,s):
         r=[]
         for a in y.T:
@@ -64,8 +64,8 @@ class Yard:
             i=g.intersection(shapely.LineString([(s,y.yr[0]),(s,y.yr[1])])); 
             if i.is_empty: continue
             lo,hi=i.bounds[1],i.bounds[3]; m=(lo+hi)/2; t=y.cross(s); up=[v for v in t if v>m]; dn=[v for v in t if v<m]
-            if up: hi=min(hi,up[0]-y.gap)
-            if dn: lo=max(lo,dn[-1]+y.gap)
+            if up: hi=up[0]-y.gap if up[0]-y.gap-hi<y.snap else hi                       # snap: a gap to the track up to this much too wide is closed
+            if dn: lo=dn[-1]+y.gap if lo-dn[-1]-y.gap<y.snap else lo
             if y.limit: hi=min(hi,y.limit(s))
             if hi-lo>.8: o.append((s,lo,hi))
         return np.array(o)
@@ -158,4 +158,8 @@ def daylight(path):
     if e in x: x.pop(e); g['extensionsUsed'].remove(e); m['name']+='_Day'
     if not x: m.pop('extensions',None)
     json.dump(g,open(path+'.gltf','w'),separators=(',',':'))
+def lights(path,pos,intensity,cone=150,col=(1.,.96,.9)):
+    """street lights of the simulator inside a model, shining down; they burn at night only. pos: metres around the origin of the model, axes as in Mesh.t"""
+    import asobo as A
+    g=json.load(open(path+'.gltf')); n=path.replace('\\','/').split('/')[-1]; A.add_lights(g,[A.light(f'{n}_Light_{k}',(p[1],p[2],p[0]),(0,-1,0),list(col),intensity,cone) for k,p in enumerate(pos)]); json.dump(g,open(path+'.gltf','w'),separators=(',',':'))
 def always(path,name,mesh,far): W0(path,name,mesh,far); daylight(path)

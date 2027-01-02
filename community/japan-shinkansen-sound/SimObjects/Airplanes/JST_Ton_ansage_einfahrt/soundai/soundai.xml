@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SoundInfo Version="0.1">
+  <WwisePackages><MainPackage Name="JST_ansage_einfahrt_AI" /></WwisePackages>
+  <AlwaysPlaySounds>
+    <Sound WwiseData="true" WwiseEvent="ansage_einfahrt" PositionX="0" PositionY="0" PositionZ="0"></Sound>
+  </AlwaysPlaySounds>
+</SoundInfo>

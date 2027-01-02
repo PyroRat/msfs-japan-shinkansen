@@ -16,8 +16,11 @@ for d in(0,1):
     for i in range(len(v)-2,-1,-1): v[i]=min(v[i],np.sqrt(v[i+1]**2+2*.6*STEP))
     w=np.hypot(np.diff(g[:,0])*np.cos(np.radians(g[:-1,1])),np.diff(g[:,1]))*111195.; J=[slice(n-20,n+20) for n in N[1:-1]]; print('track',d,len(z),'nodes, seams',N[1:-1],'spacing there',[(w[j].min().round(2),w[j].max().round(2)) for j in J],'height steps',[abs(np.diff(z))[j].max().round(3) for j in J],'all',w.min().round(2),w.max().round(2)); assert 9.7<w.min() and w.max()<10.3
     T.append((g,z,v,tun,S))
+# tracks 3 and 4: Tohoku Shinkansen, to Omiya and to Tokyo. They run on into both stations, every train stops everywhere
+for k in pickle.load(open('tohoku_line.pkl','rb'))['tr']:
+    v=k['v'].astype(float); S=[(a,n,1,float(lo*STEP),float(hi*STEP)) for (a,n),(lo,hi) in zip(k['stops'],k['plat'])]; T.append((k['g'],k['z'],v,k['tun'],S))
 with open('../drive/run/n700s_route.bin','wb') as f:
-    f.write(b'N7R4'+struct.pack('<i',2))
+    f.write(b'N7R4'+struct.pack('<i',len(T)))
     for g,z,v,tun,S in T:
         f.write(struct.pack('<ifi',len(z),STEP,len(S)))
         for a,n,b,lo,hi in S: f.write(struct.pack('<24siiff',(a.encode(),len(a)<24 or 1/0)[0],n,int(b),lo,hi))
@@ -35,4 +38,6 @@ def thin(i,j):
     if j-i<2: return []
     d=Q[j]-Q[i]; e=abs((Q[i+1:j,0]-Q[i,0])*d[1]-(Q[i+1:j,1]-Q[i,1])*d[0])/max(np.hypot(*d),1e-9); m=int(e.argmax())+i+1; return thin(i,m)+[m]+thin(m,j) if e.max()>12 else []
 r=lambda p:[round(float(p[1]),5),round(float(p[0]),5)]; i=next(i for i,x in enumerate(R['s']) if x[0]=='Shin-Osaka'); end=R['s'][i][1:]; R['p']=R['p'][:R['p'].index(end)+1]+[r(G[m]) for m in thin(0,len(G)-1)+[len(G)-1]]; R['s']=R['s'][:i+1]+[[n,*r(g[m])] for n,m,*_ in S[k+1:]]
-open(F,'w',newline='\n').write(json.dumps(R,separators=(',',':'))); print('map',len(R['p']),'points',len(R['s']),'stations')
+# the Tohoku line is a line of its own ('q'), its stations follow after Hakata
+g,_,_,_,S=T[2]; a,b=S[0][1],S[-1][1]; G=g[a:b+1]; Q=np.c_[(G[:,0]-G[0,0])*np.cos(np.radians(35.8)),G[:,1]-G[0,1]]*sec.M; R['q']=[r(G[m]) for m in [0]+thin(0,len(G)-1)+[len(G)-1]]; R['s']+=[[n,*r(g[m])] for n,m,*_ in S[1:]]
+open(F,'w',newline='\n').write(json.dumps(R,separators=(',',':'))); print('map',len(R['p']),'+',len(R['q']),'points',len(R['s']),'stations')

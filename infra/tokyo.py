@@ -130,9 +130,6 @@ def build(d,f0,f1,lv,im):
         rib(m,L(l,he),L(c,hm),tile,(0,0,1),(0,.5)); rib(m,L(c,hm),L(r,he),tile,(0,0,1),(.5,1)); rib(m,L(l,zr-.1),L(r,zr-.1),'soffit',(0,0,-1)); rib(m,L(l,he),L(l,zr-.1),'white',Yw); rib(m,L(r,he),L(r,zr-.1),'white',Ye)
         for x,s in((p0,-1),(p1,1)):                                                    # end faces, roof and platform
             if f0-.01<=x<=f1+.01 and abs((a if s<0 else b)-x)<.01: g=[x]; rib(m,[*L(W(g,0),PH),*L(E(g,0),PH)],[*L(W(g,0),-.26),*L(E(g,0),-.26)],'conc',(s,0,0),ur=(0,.5)); y=[*L(W(g,.15),he),*L((W(g,.15)+E(g,.15))/2,hm),*L(E(g,.15),he)]; rib(m,y,[(q[0],q[1],zr-.1) for q in y],'white',(s,0,0))
-        gates=[(k,s) for k,s in((ka,1),(kb,-1)) if op=='C' and k not in(17,18)]             # the gates at tracks 17 and 18 open, they are pieces of their own (TKD_Gate_*)
-        for k,s in gates:
-            g=grid(a,b,2.5 if lv>=2 else 12.5 if lv==1 else 25.); u,v=beside(k,g,s*(EDGE+.15)),beside(k,g,s*(EDGE+.33)); rib(m,L(u,PH+GT),L(u,PH),'gate',(0,-s,0)); rib(m,L(v,PH+GT),L(v,PH),'gate',(0,s,0)); lv>=1 and rib(m,L(u,PH+GT),L(v,PH+GT),'white',(0,0,1))
         def local(x): c=L(N([x]),0)[0]; t=L(N([x+2]),0)[0]-L(N([x-2]),0)[0]; t/=np.linalg.norm(t); return c,t,np.array([-t[1],t[0],0])
         def obox(x,hx,hy,z0,z1,tile,top=None,faces='tn'):
             c,t,n=local(x); Q=lambda i,j,z:c+t*hx*i+n*hy*j+[0,0,z]

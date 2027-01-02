@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FSData version="9.0">
+    <SceneryObject instanceId="{00f2d846-0824-5128-9550-095406f9fa65}" lat="35.685477857" lon="139.769807554" alt="10.800" pitch="0" bank="0" heading="197.2340" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
+        <LibraryObject name="{87299d94-e0fc-5750-b756-6aa5efdbc8b4}" scale="1.0"/>
+    </SceneryObject>
+</FSData>

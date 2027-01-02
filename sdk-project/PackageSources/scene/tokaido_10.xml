@@ -96,99 +96,6 @@
     <SceneryObject instanceId="{37588888-d6a8-5d65-bf6f-9c78e26852dc}" lat="34.984850081" lon="135.762841230" alt="34.989" pitch="0" bank="0" heading="81.7840" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{a0910e8d-482a-5c6f-a50c-3640fed5eb36}" scale="1.0"/>
     </SceneryObject>
-    <SceneryObject instanceId="{15fefd3d-8eda-5b68-b401-f387f4182c28}" lat="34.734233772" lon="135.502011137" alt="9.190" pitch="0" bank="0" heading="246.2370" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{a7098b3a-7fbb-5cb4-8bfd-33d455b315a1}" lat="34.734233772" lon="135.502011137" alt="9.190" pitch="0" bank="0" heading="246.2370" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{c09d1c66-424d-5a8b-b891-a21b2f6d5c07}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{51086506-9524-5086-8da3-443a78300470}" lat="34.734144778" lon="135.501758786" alt="9.185" pitch="0" bank="0" heading="247.0706" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{db0a08fc-2172-5fe6-a2dc-4e21ab8c8ee3}" lat="34.734058194" lon="135.501505182" alt="9.180" pitch="0" bank="0" heading="247.6012" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{2e1cd82f-0395-5604-b556-8f88e40304db}" lat="34.734058194" lon="135.501505182" alt="9.180" pitch="0" bank="0" heading="247.6012" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{c09d1c66-424d-5a8b-b891-a21b2f6d5c07}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{9eb9b297-0ea3-5539-8d1e-22689e60a54f}" lat="34.733973084" lon="135.501250830" alt="9.175" pitch="0" bank="0" heading="247.8752" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{8aa2e83f-2100-5e9a-9909-d14b787ed9cd}" lat="34.733888590" lon="135.500996171" alt="9.170" pitch="0" bank="0" heading="247.9583" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{3d86b55a-e9c7-528e-9b7b-c691deae9d5c}" lat="34.733888590" lon="135.500996171" alt="9.170" pitch="0" bank="0" heading="247.9583" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{c09d1c66-424d-5a8b-b891-a21b2f6d5c07}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{4b69b55a-66dd-5a1b-8d59-63dec3309fb9}" lat="34.733804198" lon="135.500741461" alt="9.165" pitch="0" bank="0" heading="247.9423" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{df97d2db-31bc-5bbb-8f40-486a61f07cb1}" lat="34.733719698" lon="135.500486806" alt="9.160" pitch="0" bank="0" heading="247.9050" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{acb0a08a-60b9-561b-b3c3-b4de8fb1535b}" lat="34.733719698" lon="135.500486806" alt="9.160" pitch="0" bank="0" heading="247.9050" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{c09d1c66-424d-5a8b-b891-a21b2f6d5c07}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{e653af32-491e-5e08-b948-6c5595eb62a8}" lat="34.733635082" lon="135.500232207" alt="9.155" pitch="0" bank="0" heading="247.8818" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{cf252112-6b48-52ba-892f-a39393ef7ed9}" lat="34.733550412" lon="135.499977636" alt="9.150" pitch="0" bank="0" heading="247.8733" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{3e82316a-c187-5527-87fe-fffb6ebfd9ea}" lat="34.733550412" lon="135.499977636" alt="9.150" pitch="0" bank="0" heading="247.8733" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{c09d1c66-424d-5a8b-b891-a21b2f6d5c07}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{660774ac-4b6e-53d9-a1e7-fefe35e2faf2}" lat="34.733465723" lon="135.499723073" alt="9.145" pitch="0" bank="0" heading="247.8712" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{88401629-c7fd-5653-b791-368febb384e7}" lat="34.733381031" lon="135.499468512" alt="9.140" pitch="0" bank="0" heading="247.8709" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{daf2645b-9450-530d-90b6-aa21ca5473bc}" lat="34.733381031" lon="135.499468512" alt="9.140" pitch="0" bank="0" heading="247.8709" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{c09d1c66-424d-5a8b-b891-a21b2f6d5c07}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{04f056f3-3405-5c0c-bf0e-d6bdea05f9ca}" lat="34.733296340" lon="135.499213951" alt="9.135" pitch="0" bank="0" heading="247.8719" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{0311f97c-56f4-5a5a-b0f0-10aa61986aeb}" lat="34.733211662" lon="135.498959383" alt="9.130" pitch="0" bank="0" heading="247.8796" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{9d33a073-57c9-58b2-8d5e-bf1e3b5627a0}" lat="34.733211662" lon="135.498959383" alt="9.130" pitch="0" bank="0" heading="247.8796" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{c09d1c66-424d-5a8b-b891-a21b2f6d5c07}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{f2657f0c-59d5-5465-a408-84a0a81eab5a}" lat="34.733127059" lon="135.498704778" alt="9.125" pitch="0" bank="0" heading="247.9172" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{a1d3cdc6-4a3d-58bb-85ac-3d781f09576e}" lat="34.733042736" lon="135.498450035" alt="9.120" pitch="0" bank="0" heading="248.0485" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{00d56dd8-a9b1-525d-ae1b-dc5ff9c49e30}" lat="34.733042736" lon="135.498450035" alt="9.120" pitch="0" bank="0" heading="248.0485" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{c09d1c66-424d-5a8b-b891-a21b2f6d5c07}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{19655da5-30f5-588c-8570-5f45fc492d65}" lat="34.732959221" lon="135.498194895" alt="9.115" pitch="0" bank="0" heading="248.3634" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{d41f9e3f-a3ea-5e3f-8e48-3ccb5a5fc8ae}" lat="34.732877233" lon="135.497939018" alt="9.110" pitch="0" bank="0" heading="248.8962" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2690317c-a7f2-5d0f-9ff8-0a874a4206aa}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{02c5d2cc-3c20-5d4b-ad45-477219056a1b}" lat="34.732877233" lon="135.497939018" alt="9.110" pitch="0" bank="0" heading="248.8962" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{c09d1c66-424d-5a8b-b891-a21b2f6d5c07}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{5de30e68-ec86-53ad-a23e-6c48ce7ef31d}" lat="34.732758651" lon="135.497553146" alt="9.102" pitch="0" bank="0" heading="249.7432" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{f67356c9-7066-5644-83d8-cecdd81dc3e3}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{e42ce2fa-0e5e-5d6f-a290-f8e767b6a392}" lat="34.732604506" lon="135.497036845" alt="9.093" pitch="0" bank="0" heading="249.9943" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{6c29ab97-da16-5f75-b052-fe08929401de}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{18637826-1dd3-571c-8c8f-c6d20b052f3e}" lat="34.734374809" lon="135.502385520" alt="9.197" pitch="0" bank="0" heading="64.5784" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{f67356c9-7066-5644-83d8-cecdd81dc3e3}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{7909afdf-590a-51be-86bf-31b0744e4488}" lat="34.734574811" lon="135.502877696" alt="9.209" pitch="0" bank="0" heading="62.7180" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{6c29ab97-da16-5f75-b052-fe08929401de}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{ce0b81f8-0a5c-54a7-98f5-740da5a88b10}" lat="34.734783938" lon="135.503364233" alt="9.237" pitch="0" bank="0" heading="61.9961" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{a0910e8d-482a-5c6f-a50c-3640fed5eb36}" scale="1.0"/>
-    </SceneryObject>
     <SceneryObject instanceId="{f996bf17-511a-517c-8560-6e2ffd441a21}" lat="34.984563085" lon="135.757085065" alt="34.863" pitch="0" bank="0" heading="268.8189" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{0383a404-ac4c-5893-9576-45e1d6ec8b6f}" scale="1.0"/>
     </SceneryObject>
@@ -247,66 +154,6 @@
         <LibraryObject name="{b875a6f7-b527-543b-a06d-1dc9a5b430e4}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{3cabf2f5-0a12-5941-98f8-311e7f1de6b4}" lat="34.984683099" lon="135.761440249" alt="34.942" pitch="0" bank="0" heading="264.4001" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{a46740be-646a-59f2-97cc-b6129c538a7e}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{1d7849d8-0275-5b48-8a36-de94ac4fa70d}" lat="34.732897177" lon="135.498066892" alt="9.112" pitch="0" bank="0" heading="248.6220" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{0383a404-ac4c-5893-9576-45e1d6ec8b6f}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{00751bb5-39f0-5181-b73f-98a916c202bf}" lat="34.732979975" lon="135.498322379" alt="9.117" pitch="0" bank="0" heading="248.1878" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{c1276663-58c9-5498-9dd8-d46b63a4cfb2}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{eb350eda-4df6-5915-a612-5b644a36492f}" lat="34.733063938" lon="135.498577300" alt="9.122" pitch="0" bank="0" heading="247.9672" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{a8d15cfa-3643-5f96-b8ee-0c440feac819}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{1529fca2-7430-5a2d-aaa7-04283f14605e}" lat="34.733148432" lon="135.498831959" alt="9.127" pitch="0" bank="0" heading="247.8929" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{223badc9-0cfe-56b2-8a32-8b9b6601e8ca}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{bed949d1-cf72-5ba1-b767-788ad25dd69c}" lat="34.733233083" lon="135.499086540" alt="9.132" pitch="0" bank="0" heading="247.8741" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{bf3e8a8c-e48f-5918-a631-baab1c9289b6}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{814505b4-a6c3-5b2c-998c-16709ceb5b25}" lat="34.733317770" lon="135.499341104" alt="9.137" pitch="0" bank="0" heading="247.8712" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{8f0c44b6-a455-5c73-b2f1-75d35d318380}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{5c2284dc-b5bc-5d51-8f64-c4c07af10a79}" lat="34.733402462" lon="135.499595664" alt="9.142" pitch="0" bank="0" heading="247.8709" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{1a86f134-76e4-585d-9e51-91cebfbe4d23}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{10d77a27-efee-57a5-8638-a8a042324801}" lat="34.733487153" lon="135.499850226" alt="9.147" pitch="0" bank="0" heading="247.8717" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{ea0efa43-3bce-5d70-ac4d-c15d2508edd4}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{5bffaf1c-879a-52a6-be23-94ce69e8e22c}" lat="34.733571836" lon="135.500104791" alt="9.152" pitch="0" bank="0" heading="247.8758" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{a828d806-0c7f-5c14-b8ea-72cea3e77d9f}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{6f73ceed-9556-5e85-81ec-5fdfecfd2e5a}" lat="34.733656486" lon="135.500359373" alt="9.157" pitch="0" bank="0" heading="247.8902" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{9b1590ac-c159-55df-a8c4-fa070a9ad328}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{0061026c-1a8a-553c-84b2-8bb2bf74e172}" lat="34.733741055" lon="135.500613994" alt="9.162" pitch="0" bank="0" heading="247.9214" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2c3f20ab-7ad1-57e5-a2fd-f8870c0524b8}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{1c7eda28-9ee6-54e8-ad81-7aa18595a848}" lat="34.733825496" lon="135.500868680" alt="9.167" pitch="0" bank="0" heading="247.9566" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{7bb4a939-dbbd-54de-a3db-9058cb49c8f9}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{67e13333-6001-5fea-a695-a3a79c806270}" lat="34.733909892" lon="135.501123387" alt="9.172" pitch="0" bank="0" heading="247.9405" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2e647b5e-2b73-5591-a9f4-a4373c356df6}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{e136b1b3-880c-5cc5-bf2f-77725f733691}" lat="34.733994604" lon="135.501377938" alt="9.177" pitch="0" bank="0" heading="247.7773" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{35c5b78a-ccee-56a3-8409-d252c9bcf709}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{6d3c6723-4e51-58e2-a3d7-4cc213380b99}" lat="34.734080275" lon="135.501632007" alt="9.182" pitch="0" bank="0" heading="247.3963" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{1b66789c-ca4d-50b9-b0ac-f0ab1162b7c3}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{5e0a98e1-c163-5839-92fd-df86892d60b8}" lat="34.734167881" lon="135.501885085" alt="9.187" pitch="0" bank="0" heading="246.7244" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{ee83dd2a-24a8-524f-83de-f922bb9ab9b2}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{4c3cb8ff-2881-527c-b0a2-be2a84d06b06}" lat="34.732854736" lon="135.497933743" alt="9.110" pitch="0" bank="0" heading="248.9274" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{b875a6f7-b527-543b-a06d-1dc9a5b430e4}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{fce93441-12a1-5a1e-8598-56613698b453}" lat="34.732828963" lon="135.497851642" alt="9.108" pitch="0" bank="0" heading="249.1295" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{93800003-3bad-5cca-adcd-80dfd94caf34}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{3d65641c-2454-5b2f-9729-8e58a08fd5c4}" lat="34.734214289" lon="135.502016241" alt="9.190" pitch="0" bank="0" heading="246.2617" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{b875a6f7-b527-543b-a06d-1dc9a5b430e4}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{73b6d7ee-f414-5c74-bbce-45825ac85915}" lat="34.734245288" lon="135.502101646" alt="9.191" pitch="0" bank="0" heading="245.9163" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{a46740be-646a-59f2-97cc-b6129c538a7e}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{11fe8f87-ef2e-5436-92be-c15f4f490e85}" lat="34.984706156" lon="135.761224260" alt="34.938" pitch="0" bank="0" heading="85.2895" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
@@ -368,66 +215,6 @@
     </SceneryObject>
     <SceneryObject instanceId="{91e9207c-6803-5597-9cf3-decff7ab0377}" lat="34.984598211" lon="135.756862769" alt="34.859" pitch="0" bank="0" heading="88.9755" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{6a5eac91-1cdc-59ee-9509-6bd7a7898c49}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{f0e51e2c-5ab2-58e9-9c16-bdf8324a300e}" lat="34.734215887" lon="135.501901962" alt="9.188" pitch="0" bank="0" heading="66.6123" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{0383a404-ac4c-5893-9576-45e1d6ec8b6f}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{0b0c6441-ed17-514c-80a6-e1e52f6f6967}" lat="34.734127991" lon="135.501649034" alt="9.183" pitch="0" bank="0" heading="67.3202" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{c1276663-58c9-5498-9dd8-d46b63a4cfb2}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{595265fd-ac59-5f2c-9afd-494c58995aff}" lat="34.734042097" lon="135.501395077" alt="9.178" pitch="0" bank="0" heading="67.7449" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{a8d15cfa-3643-5f96-b8ee-0c440feac819}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{4e0211c0-39e2-565c-813f-2a7e17c01c47}" lat="34.733957317" lon="135.501140560" alt="9.173" pitch="0" bank="0" heading="67.9285" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{223badc9-0cfe-56b2-8a32-8b9b6601e8ca}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{54c35a86-3c83-5fe4-89b6-a9e2ea4b8065}" lat="34.733872909" lon="135.500885859" alt="9.168" pitch="0" bank="0" heading="67.9607" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{bf3e8a8c-e48f-5918-a631-baab1c9289b6}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{f54bbf1a-184d-59b1-98f5-33e496c7812c}" lat="34.733788483" lon="135.500631166" alt="9.163" pitch="0" bank="0" heading="67.9268" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{8f0c44b6-a455-5c73-b2f1-75d35d318380}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{7457a9e0-e892-5222-95c1-43f69c02320c}" lat="34.733703932" lon="135.500376535" alt="9.158" pitch="0" bank="0" heading="67.8930" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{1a86f134-76e4-585d-9e51-91cebfbe4d23}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{526185a6-755a-56fc-bd5c-c0a2130e8e61}" lat="34.733619287" lon="135.500121951" alt="9.153" pitch="0" bank="0" heading="67.8770" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{ea0efa43-3bce-5d70-ac4d-c15d2508edd4}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{102e10c3-21e2-5c64-93cb-fce27fbe4f5e}" lat="34.733534607" lon="135.499867384" alt="9.148" pitch="0" bank="0" heading="67.8719" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{a828d806-0c7f-5c14-b8ea-72cea3e77d9f}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{3d422152-34cc-5683-9a47-801da0c0b64d}" lat="34.733449916" lon="135.499612823" alt="9.143" pitch="0" bank="0" heading="67.8709" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{9b1590ac-c159-55df-a8c4-fa070a9ad328}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{01188f19-fb13-508a-b569-f83426c6d9e9}" lat="34.733365224" lon="135.499358262" alt="9.138" pitch="0" bank="0" heading="67.8710" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2c3f20ab-7ad1-57e5-a2fd-f8870c0524b8}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{7cbdfda7-001e-5300-95e3-72560cec6431}" lat="34.733280536" lon="135.499103700" alt="9.133" pitch="0" bank="0" heading="67.8733" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{7bb4a939-dbbd-54de-a3db-9058cb49c8f9}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{261d7606-b875-5db1-8af4-b644150c1296}" lat="34.733195874" lon="135.498849124" alt="9.128" pitch="0" bank="0" heading="67.8873" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{2e647b5e-2b73-5591-a9f4-a4373c356df6}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{bca88e92-413b-541c-bf94-452704a088ab}" lat="34.733111347" lon="135.498594481" alt="9.123" pitch="0" bank="0" heading="67.9513" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{35c5b78a-ccee-56a3-8409-d252c9bcf709}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{a02652c9-cb69-5b18-8aaf-ed06ff251a22}" lat="34.733027257" lon="135.498339623" alt="9.118" pitch="0" bank="0" heading="68.1405" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{1b66789c-ca4d-50b9-b0ac-f0ab1162b7c3}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{7a1da9e5-c10d-5557-99c0-7144ecb09d0d}" lat="34.732944271" lon="135.498084226" alt="9.113" pitch="0" bank="0" heading="68.5502" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{ee83dd2a-24a8-524f-83de-f922bb9ab9b2}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{2e256939-6f27-5f16-8b65-4719997d133f}" lat="34.734262571" lon="135.502032970" alt="9.190" pitch="0" bank="0" heading="66.1224" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{b875a6f7-b527-543b-a06d-1dc9a5b430e4}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{9c1eee8d-5c54-54b0-8b6b-dc691af5ee90}" lat="34.734288133" lon="135.502103287" alt="9.192" pitch="0" bank="0" heading="65.8258" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{80a47713-7241-55cd-aa8d-08a089548295}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{1de93387-15b4-592b-beea-4d0559f6779b}" lat="34.732901654" lon="135.497951161" alt="9.110" pitch="0" bank="0" heading="68.8430" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{b875a6f7-b527-543b-a06d-1dc9a5b430e4}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{92f3a90f-ce45-5280-9278-7d15c8873d2b}" lat="34.732870988" lon="135.497853694" alt="9.108" pitch="0" bank="0" heading="69.0815" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{ddaf8a5f-3767-5af6-b80b-b13b30e730a1}" scale="1.0"/>
     </SceneryObject>
     <SceneryObject instanceId="{70ac9c59-10f9-5596-8662-56bffbad48ea}" lat="34.972809310" lon="135.887354415" alt="114.352" pitch="0" bank="0" heading="279.8568" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{efff6368-21c4-5b22-a993-c04bf347a85a}" scale="1.0"/>
@@ -3741,27 +3528,6 @@
     <SceneryObject instanceId="{a13e8adc-2106-5fdb-b432-7d7550bea3c9}" lat="34.736258397" lon="135.506824993" alt="10.411" pitch="0" bank="0" heading="61.3065" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
         <LibraryObject name="{5ea616ee-876b-5800-8816-52b8b7617df3}" scale="1.0"/>
     </SceneryObject>
-    <SceneryObject instanceId="{b9a8a1da-303a-5ecf-9336-ea5ca23d6924}" lat="34.736044595" lon="135.506341495" alt="10.337" pitch="0" bank="0" heading="61.8069" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{e9d3b034-5cd4-5231-84ac-6b0f84ca9006}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{3ea7e5b6-08ba-56db-a269-f17701215101}" lat="34.735832624" lon="135.505856788" alt="10.134" pitch="0" bank="0" heading="61.9537" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{7c067508-acc2-594f-a241-0a07bc4348e5}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{e2abd343-4e1b-5d49-b4ee-9197ac58c154}" lat="34.735623003" lon="135.505370564" alt="9.883" pitch="0" bank="0" heading="62.5676" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{7c067508-acc2-594f-a241-0a07bc4348e5}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{7a4ab428-3e97-5cd6-bbd1-ce039785bbe6}" lat="34.735419315" lon="135.504880597" alt="9.663" pitch="0" bank="0" heading="63.5160" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{e9d3b034-5cd4-5231-84ac-6b0f84ca9006}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{38ecff92-d0d4-5e07-9762-7c5bbc92ffe5}" lat="34.735219191" lon="135.504388426" alt="9.473" pitch="0" bank="0" heading="63.4551" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{e9d3b034-5cd4-5231-84ac-6b0f84ca9006}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{7b3e9331-5b30-564c-833e-936eae7231af}" lat="34.735014938" lon="135.503898812" alt="9.323" pitch="0" bank="0" heading="62.4842" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{e9d3b034-5cd4-5231-84ac-6b0f84ca9006}" scale="1.0"/>
-    </SceneryObject>
-    <SceneryObject instanceId="{889ae8f3-e304-5eda-b375-c29d1af8098e}" lat="34.734941323" lon="135.503726434" alt="9.264" pitch="0" bank="0" heading="62.1681" altitudeIsAgl="FALSE" snapToGround="FALSE" imageComplexity="VERY_SPARSE">
-        <LibraryObject name="{ffd642d7-9973-5ead-9bd5-748bba4e6060}" scale="0.985"/>
-    </SceneryObject>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{8c2baaf1-eb81-534f-a8bc-bcb39f024980}"/>
         <Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
@@ -6588,147 +6354,53 @@
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
         <Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
         <Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
-        <Vertex lat="34.741838260" lon="135.513548066"/>
-        <Vertex lat="34.741565696" lon="135.513257585"/>
-        <Vertex lat="34.741292028" lon="135.512968834"/>
-        <Vertex lat="34.741017707" lon="135.512680781"/>
-        <Vertex lat="34.740742858" lon="135.512393296"/>
+        <Vertex lat="34.741017692" lon="135.512680765"/>
+        <Vertex lat="34.740742844" lon="135.512393281"/>
         <Vertex lat="34.740467939" lon="135.512105710"/>
-        <Vertex lat="34.740193192" lon="135.511817878"/>
-        <Vertex lat="34.739918508" lon="135.511530095"/>
-        <Vertex lat="34.739643584" lon="135.511242683"/>
-        <Vertex lat="34.739368542" lon="135.510955355"/>
-        <Vertex lat="34.739093499" lon="135.510668002"/>
-        <Vertex lat="34.738818448" lon="135.510380649"/>
-        <Vertex lat="34.738543420" lon="135.510093206"/>
-        <Vertex lat="34.738268499" lon="135.509805442"/>
-        <Vertex lat="34.737993971" lon="135.509516698"/>
-        <Vertex lat="34.737720526" lon="135.509225400"/>
-        <Vertex lat="34.737449994" lon="135.508927757"/>
-        <Vertex lat="34.737187506" lon="135.508616238"/>
-        <Vertex lat="34.736940698" lon="135.508283742"/>
-        <Vertex lat="34.736714642" lon="135.507929421"/>
-        <Vertex lat="34.736510115" lon="135.507557177"/>
-        <Vertex lat="34.736323541" lon="135.507173333"/>
-        <Vertex lat="34.736147662" lon="135.506784468"/>
-        <Vertex lat="34.735975899" lon="135.506394451"/>
-        <Vertex lat="34.735805136" lon="135.506004259"/>
-        <Vertex lat="34.735635067" lon="135.505613223"/>
-        <Vertex lat="34.735467872" lon="135.505219680"/>
-        <Vertex lat="34.735305435" lon="135.504823434"/>
-        <Vertex lat="34.735145025" lon="135.504427304"/>
-        <Vertex lat="34.734981725" lon="135.504034003"/>
-        <Vertex lat="34.734813697" lon="135.503643125"/>
-        <Vertex lat="34.734956999" lon="135.503551097"/>
-        <Vertex lat="34.735125556" lon="135.503943216"/>
-        <Vertex lat="34.735289743" lon="135.504338649"/>
-        <Vertex lat="34.735450338" lon="135.504735233"/>
-        <Vertex lat="34.735612071" lon="135.505129769"/>
-        <Vertex lat="34.735778368" lon="135.505521194"/>
-        <Vertex lat="34.735947975" lon="135.505911161"/>
-        <Vertex lat="34.736118538" lon="135.506300899"/>
-        <Vertex lat="34.736289770" lon="135.506689716"/>
-        <Vertex lat="34.736463982" lon="135.507074935"/>
-        <Vertex lat="34.736646950" lon="135.507451463"/>
-        <Vertex lat="34.736845747" lon="135.507813364"/>
-        <Vertex lat="34.737064553" lon="135.508156342"/>
-        <Vertex lat="34.737303885" lon="135.508478711"/>
-        <Vertex lat="34.737560541" lon="135.508783219"/>
-        <Vertex lat="34.737827857" lon="135.509077286"/>
-        <Vertex lat="34.738099945" lon="135.509367131"/>
-        <Vertex lat="34.738373940" lon="135.509655313"/>
-        <Vertex lat="34.738648668" lon="135.509942875"/>
-        <Vertex lat="34.738923638" lon="135.510230258"/>
-        <Vertex lat="34.739198679" lon="135.510517599"/>
-        <Vertex lat="34.739473719" lon="135.510804951"/>
-        <Vertex lat="34.739748780" lon="135.511092299"/>
-        <Vertex lat="34.740023792" lon="135.511379802"/>
-        <Vertex lat="34.740298541" lon="135.511667653"/>
+        <Vertex lat="34.740193193" lon="135.511817879"/>
+        <Vertex lat="34.739918473" lon="135.511530058"/>
+        <Vertex lat="34.739643548" lon="135.511242646"/>
+        <Vertex lat="34.739368585" lon="135.510955401"/>
+        <Vertex lat="34.739093468" lon="135.510667969"/>
+        <Vertex lat="34.738818460" lon="135.510380662"/>
+        <Vertex lat="34.738543442" lon="135.510093229"/>
+        <Vertex lat="34.738268489" lon="135.509805431"/>
+        <Vertex lat="34.737993946" lon="135.509516671"/>
+        <Vertex lat="34.737720483" lon="135.509225353"/>
+        <Vertex lat="34.737449894" lon="135.508927641"/>
+        <Vertex lat="34.737187367" lon="135.508616055"/>
+        <Vertex lat="34.736940551" lon="135.508283517"/>
+        <Vertex lat="34.736714485" lon="135.507929144"/>
+        <Vertex lat="34.736509964" lon="135.507556877"/>
+        <Vertex lat="34.736323479" lon="135.507173196"/>
+        <Vertex lat="34.736147656" lon="135.506784454"/>
+        <Vertex lat="34.736079309" lon="135.506629886"/>
+        <Vertex lat="34.736222391" lon="135.506537335"/>
+        <Vertex lat="34.736289778" lon="135.506689734"/>
+        <Vertex lat="34.736464050" lon="135.507075085"/>
+        <Vertex lat="34.736647109" lon="135.507451780"/>
+        <Vertex lat="34.736845914" lon="135.507813658"/>
+        <Vertex lat="34.737064710" lon="135.508156582"/>
+        <Vertex lat="34.737304030" lon="135.508478901"/>
+        <Vertex lat="34.737560643" lon="135.508783338"/>
+        <Vertex lat="34.737827902" lon="135.509077335"/>
+        <Vertex lat="34.738099971" lon="135.509367159"/>
+        <Vertex lat="34.738373951" lon="135.509655326"/>
+        <Vertex lat="34.738648646" lon="135.509942853"/>
+        <Vertex lat="34.738923626" lon="135.510230246"/>
+        <Vertex lat="34.739198711" lon="135.510517632"/>
+        <Vertex lat="34.739473676" lon="135.510804905"/>
+        <Vertex lat="34.739748815" lon="135.511092335"/>
+        <Vertex lat="34.740023827" lon="135.511379838"/>
+        <Vertex lat="34.740298540" lon="135.511667652"/>
         <Vertex lat="34.740573240" lon="135.511955436"/>
-        <Vertex lat="34.740848112" lon="135.512242971"/>
-        <Vertex lat="34.741123077" lon="135.512530577"/>
-        <Vertex lat="34.741397662" lon="135.512818908"/>
-        <Vertex lat="34.741671778" lon="135.513108133"/>
-        <Vertex lat="34.741944645" lon="135.513398936"/>
-    </Polygon>
-    <Polygon altitude="0">
-        <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{3d9c7a9b-92a2-544b-9971-21f364e05276}"/>
-        <Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
-        <Attribute name="ExcludeOSMBuildings" guid="{F3C2635D-9F2F-458F-8663-90B3837BED09}" type="UINT8" value="1"/>
-        <Attribute name="ExcludeMSBuildings" guid="{F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5}" type="UINT8" value="1"/>
-        <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
-        <Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
-        <Vertex lat="34.734822337" lon="135.503663019"/>
-        <Vertex lat="34.734742041" lon="135.503478669"/>
-        <Vertex lat="34.734661681" lon="135.503294206"/>
-        <Vertex lat="34.734569121" lon="135.503117258"/>
-        <Vertex lat="34.734469557" lon="135.502944117"/>
-        <Vertex lat="34.734370966" lon="135.502769322"/>
-        <Vertex lat="34.734276443" lon="135.502590776"/>
-        <Vertex lat="34.734189213" lon="135.502406828"/>
-        <Vertex lat="34.734112950" lon="135.502217984"/>
-        <Vertex lat="34.734438256" lon="135.502035502"/>
-        <Vertex lat="34.734504537" lon="135.502226281"/>
-        <Vertex lat="34.734564695" lon="135.502419183"/>
-        <Vertex lat="34.734622045" lon="135.502614818"/>
-        <Vertex lat="34.734678921" lon="135.502811994"/>
-        <Vertex lat="34.734737446" lon="135.503009172"/>
-        <Vertex lat="34.734804671" lon="135.503201454"/>
-        <Vertex lat="34.734884928" lon="135.503385683"/>
-        <Vertex lat="34.734965227" lon="135.503570039"/>
-    </Polygon>
-    <Polygon altitude="0">
-        <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{265af006-0b19-5b0d-97c7-5c9ce1edfaed}"/>
-        <Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
-        <Attribute name="ExcludeOSMBuildings" guid="{F3C2635D-9F2F-458F-8663-90B3837BED09}" type="UINT8" value="1"/>
-        <Attribute name="ExcludeMSBuildings" guid="{F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5}" type="UINT8" value="1"/>
-        <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
-        <Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
-        <Vertex lat="34.734118905" lon="135.502233982"/>
-        <Vertex lat="34.733965129" lon="135.501801642"/>
-        <Vertex lat="34.733817886" lon="135.501365186"/>
-        <Vertex lat="34.733673464" lon="135.500929594"/>
-        <Vertex lat="34.733529184" lon="135.500494740"/>
-        <Vertex lat="34.733384624" lon="135.500060016"/>
-        <Vertex lat="34.733239979" lon="135.499625242"/>
-        <Vertex lat="34.733095317" lon="135.499190421"/>
-        <Vertex lat="34.732950660" lon="135.498755251"/>
-        <Vertex lat="34.732806674" lon="135.498318407"/>
-        <Vertex lat="34.732666963" lon="135.497879845"/>
-        <Vertex lat="34.733000502" lon="135.497721111"/>
-        <Vertex lat="34.733139448" lon="135.498157295"/>
-        <Vertex lat="34.733282462" lon="135.498591170"/>
-        <Vertex lat="34.733426902" lon="135.499025684"/>
-        <Vertex lat="34.733571544" lon="135.499460446"/>
-        <Vertex lat="34.733716201" lon="135.499895254"/>
-        <Vertex lat="34.733860825" lon="135.500330171"/>
-        <Vertex lat="34.734005173" lon="135.500765234"/>
-        <Vertex lat="34.734149202" lon="135.501199647"/>
-        <Vertex lat="34.734294721" lon="135.501631035"/>
-        <Vertex lat="34.734447154" lon="135.502059550"/>
-    </Polygon>
-    <Polygon altitude="0">
-        <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{d8dcc330-d39f-574f-b0a0-955a38f8894b}"/>
-        <Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
-        <Attribute name="ExcludeOSMBuildings" guid="{F3C2635D-9F2F-458F-8663-90B3837BED09}" type="UINT8" value="1"/>
-        <Attribute name="ExcludeMSBuildings" guid="{F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5}" type="UINT8" value="1"/>
-        <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
-        <Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
-        <Vertex lat="34.732672532" lon="135.497897862"/>
-        <Vertex lat="34.732613128" lon="135.497684763"/>
-        <Vertex lat="34.732564343" lon="135.497466554"/>
-        <Vertex lat="34.732522469" lon="135.497246228"/>
-        <Vertex lat="34.732483228" lon="135.497025401"/>
-        <Vertex lat="34.732442331" lon="135.496805161"/>
-        <Vertex lat="34.732606212" lon="135.496731646"/>
-        <Vertex lat="34.732691735" lon="135.496932425"/>
-        <Vertex lat="34.732777584" lon="135.497133210"/>
-        <Vertex lat="34.732860681" lon="135.497334549"/>
-        <Vertex lat="34.732938205" lon="135.497537407"/>
-        <Vertex lat="34.733007663" lon="135.497744217"/>
+        <Vertex lat="34.740848126" lon="135.512242986"/>
+        <Vertex lat="34.741123092" lon="135.512530593"/>
+        <Vertex lat="34.741397671" lon="135.512818918"/>
+        <Vertex lat="34.741551986" lon="135.512981833"/>
+        <Vertex lat="34.741550714" lon="135.512983602"/>
+        <Vertex lat="34.741445158" lon="135.513130499"/>
+        <Vertex lat="34.741292018" lon="135.512968823"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{2389b0df-de28-5963-9968-c78dcca92e0b}"/>
@@ -11057,166 +10729,68 @@
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{61f40ae0-8e14-5470-b225-c1dfbaf07b46}"/>
         <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.737119812" lon="135.508537741"/>
-        <Vertex lat="34.736970944" lon="135.508336030"/>
-        <Vertex lat="34.736831500" lon="135.508128318"/>
-        <Vertex lat="34.736809624" lon="135.508121319"/>
-        <Vertex lat="34.736786674" lon="135.508086009"/>
-        <Vertex lat="34.736786723" lon="135.508057647"/>
-        <Vertex lat="34.736721203" lon="135.507949861"/>
-        <Vertex lat="34.736703360" lon="135.507938514"/>
-        <Vertex lat="34.736682054" lon="135.507901834"/>
-        <Vertex lat="34.736678601" lon="135.507877297"/>
-        <Vertex lat="34.736657800" lon="135.507840863"/>
-        <Vertex lat="34.736621532" lon="135.507844253"/>
-        <Vertex lat="34.736486208" lon="135.507603449"/>
-        <Vertex lat="34.736363314" lon="135.507355047"/>
-        <Vertex lat="34.736384563" lon="135.507313986"/>
-        <Vertex lat="34.736366394" lon="135.507275728"/>
-        <Vertex lat="34.736308416" lon="135.507291010"/>
-        <Vertex lat="34.736299233" lon="135.507271673"/>
-        <Vertex lat="34.736295145" lon="135.507197775"/>
-        <Vertex lat="34.736286150" lon="135.507178452"/>
-        <Vertex lat="34.736303346" lon="135.507141063"/>
-        <Vertex lat="34.736129142" lon="135.506754294"/>
-        <Vertex lat="34.735831290" lon="135.506075766"/>
-        <Vertex lat="34.735453860" lon="135.505198243"/>
-        <Vertex lat="34.735356575" lon="135.504961747"/>
-        <Vertex lat="34.735378348" lon="135.504923942"/>
-        <Vertex lat="34.735000181" lon="135.504001000"/>
-        <Vertex lat="34.734849819" lon="135.503651277"/>
-        <Vertex lat="34.734825509" lon="135.503642191"/>
-        <Vertex lat="34.734647991" lon="135.503234596"/>
-        <Vertex lat="34.734441574" lon="135.502873364"/>
-        <Vertex lat="34.734729174" lon="135.502693213"/>
-        <Vertex lat="34.734839549" lon="135.503036069"/>
-        <Vertex lat="34.734823208" lon="135.503071501"/>
-        <Vertex lat="34.734835578" lon="135.503113058"/>
-        <Vertex lat="34.734834205" lon="135.503138744"/>
-        <Vertex lat="34.734878754" lon="135.503283814"/>
-        <Vertex lat="34.734893256" lon="135.503299268"/>
-        <Vertex lat="34.734961220" lon="135.503529132"/>
-        <Vertex lat="34.734973537" lon="135.503546070"/>
-        <Vertex lat="34.734981801" lon="135.503565641"/>
-        <Vertex lat="34.735006331" lon="135.503649469"/>
-        <Vertex lat="34.735053985" lon="135.503643627"/>
-        <Vertex lat="34.735184691" lon="135.504008549"/>
-        <Vertex lat="34.735196558" lon="135.504100290"/>
-        <Vertex lat="34.735229203" lon="135.504178994"/>
-        <Vertex lat="34.735259266" lon="135.504185179"/>
-        <Vertex lat="34.735312862" lon="135.504300519"/>
-        <Vertex lat="34.735318736" lon="135.504321620"/>
-        <Vertex lat="34.735308790" lon="135.504352339"/>
-        <Vertex lat="34.735348103" lon="135.504475999"/>
-        <Vertex lat="34.735360670" lon="135.504542066"/>
-        <Vertex lat="34.735368641" lon="135.504561799"/>
-        <Vertex lat="34.735363241" lon="135.504614094"/>
-        <Vertex lat="34.735369610" lon="135.504634768"/>
-        <Vertex lat="34.735433347" lon="135.504792379"/>
-        <Vertex lat="34.735460164" lon="135.504800634"/>
-        <Vertex lat="34.735470777" lon="135.504818691"/>
-        <Vertex lat="34.735478607" lon="135.504862941"/>
-        <Vertex lat="34.735494617" lon="135.504902254"/>
-        <Vertex lat="34.735525515" lon="135.504907899"/>
-        <Vertex lat="34.735533550" lon="135.504927480"/>
-        <Vertex lat="34.735612711" lon="135.504903460"/>
-        <Vertex lat="34.735630133" lon="135.504941763"/>
-        <Vertex lat="34.735624363" lon="135.504969726"/>
-        <Vertex lat="34.735639883" lon="135.505009029"/>
-        <Vertex lat="34.735668357" lon="135.505016056"/>
-        <Vertex lat="34.735714493" lon="135.505109739"/>
-        <Vertex lat="34.735722597" lon="135.505129121"/>
-        <Vertex lat="34.735646938" lon="135.505201081"/>
-        <Vertex lat="34.735796263" lon="135.505550837"/>
-        <Vertex lat="34.735865591" lon="135.505530839"/>
-        <Vertex lat="34.735873957" lon="135.505550198"/>
-        <Vertex lat="34.735897551" lon="135.505559690"/>
-        <Vertex lat="34.735980890" lon="135.505679365"/>
-        <Vertex lat="34.735997525" lon="135.505867537"/>
-        <Vertex lat="34.736005991" lon="135.505886907"/>
-        <Vertex lat="34.735965049" lon="135.505938564"/>
-        <Vertex lat="34.736373860" lon="135.506866449"/>
-        <Vertex lat="34.736349226" lon="135.506908075"/>
-        <Vertex lat="34.736384693" lon="135.506984310"/>
-        <Vertex lat="34.736425948" lon="135.506981186"/>
-        <Vertex lat="34.736460977" lon="135.507057366"/>
-        <Vertex lat="34.736482290" lon="135.507067626"/>
-        <Vertex lat="34.736507238" lon="135.507125562"/>
-        <Vertex lat="34.736505236" lon="135.507152064"/>
-        <Vertex lat="34.736553450" lon="135.507143017"/>
-        <Vertex lat="34.736586232" lon="135.507220046"/>
-        <Vertex lat="34.736585463" lon="135.507245712"/>
-        <Vertex lat="34.736593519" lon="135.507265434"/>
-        <Vertex lat="34.736610402" lon="135.507278219"/>
-        <Vertex lat="34.736607952" lon="135.507330401"/>
-        <Vertex lat="34.736624112" lon="135.507394774"/>
-        <Vertex lat="34.736718718" lon="135.507578166"/>
-        <Vertex lat="34.736775821" lon="135.507557861"/>
-        <Vertex lat="34.736785548" lon="135.507575520"/>
-        <Vertex lat="34.736772405" lon="135.507611991"/>
-        <Vertex lat="34.736779347" lon="135.507632779"/>
-        <Vertex lat="34.736773483" lon="135.507663525"/>
-        <Vertex lat="34.736785470" lon="135.507705689"/>
-        <Vertex lat="34.736805856" lon="135.507741395"/>
-        <Vertex lat="34.736820043" lon="135.507755526"/>
-        <Vertex lat="34.736840342" lon="135.507764280"/>
-        <Vertex lat="34.736866993" lon="135.507847369"/>
-        <Vertex lat="34.736887916" lon="135.507882007"/>
-        <Vertex lat="34.736903303" lon="135.507894799"/>
-        <Vertex lat="34.736918277" lon="135.507935484"/>
-        <Vertex lat="34.736939720" lon="135.507969650"/>
-        <Vertex lat="34.736973998" lon="135.507964221"/>
-        <Vertex lat="34.736966106" lon="135.507999670"/>
-        <Vertex lat="34.737066159" lon="135.508150148"/>
-        <Vertex lat="34.737049968" lon="135.508195635"/>
-        <Vertex lat="34.737069780" lon="135.508232058"/>
-        <Vertex lat="34.737152466" lon="135.508346066"/>
-        <Vertex lat="34.737175023" lon="135.508350698"/>
-        <Vertex lat="34.737226888" lon="135.508414311"/>
-    </Polygon>
-    <Polygon altitude="0">
-        <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{ad8a7a7e-5588-5aab-92d2-9a8f194e5630}"/>
-        <Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
-        <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
-        <Vertex lat="34.734443652" lon="135.502878290"/>
-        <Vertex lat="34.734337641" lon="135.502684210"/>
-        <Vertex lat="34.734250766" lon="135.502513245"/>
-        <Vertex lat="34.734188241" lon="135.502376509"/>
-        <Vertex lat="34.734124158" lon="135.502216261"/>
-        <Vertex lat="34.733870802" lon="135.501480138"/>
-        <Vertex lat="34.732855537" lon="135.498423389"/>
-        <Vertex lat="34.732690237" lon="135.497908462"/>
-        <Vertex lat="34.732681283" lon="135.497888859"/>
-        <Vertex lat="34.732628242" lon="135.497700259"/>
-        <Vertex lat="34.732562244" lon="135.497400525"/>
-        <Vertex lat="34.732454131" lon="135.496811843"/>
-        <Vertex lat="34.732600662" lon="135.496745578"/>
-        <Vertex lat="34.732835835" lon="135.497302557"/>
-        <Vertex lat="34.732905666" lon="135.497481132"/>
-        <Vertex lat="34.732956089" lon="135.497621426"/>
-        <Vertex lat="34.733006269" lon="135.497621688"/>
-        <Vertex lat="34.733151486" lon="135.498066384"/>
-        <Vertex lat="34.733109613" lon="135.498110110"/>
-        <Vertex lat="34.733392044" lon="135.498964673"/>
-        <Vertex lat="34.733531178" lon="135.498966714"/>
-        <Vertex lat="34.733523065" lon="135.498994478"/>
-        <Vertex lat="34.733571672" lon="135.498994051"/>
-        <Vertex lat="34.733585470" lon="135.499034653"/>
-        <Vertex lat="34.733566427" lon="135.499067847"/>
-        <Vertex lat="34.733900151" lon="135.500088660"/>
-        <Vertex lat="34.733906593" lon="135.500132932"/>
-        <Vertex lat="34.733913522" lon="135.500153232"/>
-        <Vertex lat="34.733933703" lon="135.500190691"/>
-        <Vertex lat="34.733986884" lon="135.500354227"/>
-        <Vertex lat="34.734027852" lon="135.500357650"/>
-        <Vertex lat="34.734180864" lon="135.500827852"/>
-        <Vertex lat="34.734141756" lon="135.500870909"/>
-        <Vertex lat="34.734215817" lon="135.501094748"/>
-        <Vertex lat="34.734268362" lon="135.501092301"/>
-        <Vertex lat="34.734699947" lon="135.502391949"/>
-        <Vertex lat="34.734629796" lon="135.502458681"/>
-        <Vertex lat="34.734661692" lon="135.502487436"/>
-        <Vertex lat="34.734731203" lon="135.502698024"/>
+        <Vertex lat="34.736971385" lon="135.508336653"/>
+        <Vertex lat="34.736831528" lon="135.508128347"/>
+        <Vertex lat="34.736809428" lon="135.508120996"/>
+        <Vertex lat="34.736787126" lon="135.508086725"/>
+        <Vertex lat="34.736786919" lon="135.508057949"/>
+        <Vertex lat="34.736721211" lon="135.507949860"/>
+        <Vertex lat="34.736703171" lon="135.507938181"/>
+        <Vertex lat="34.736682443" lon="135.507902497"/>
+        <Vertex lat="34.736678781" lon="135.507877598"/>
+        <Vertex lat="34.736657641" lon="135.507840573"/>
+        <Vertex lat="34.736621082" lon="135.507843451"/>
+        <Vertex lat="34.736486181" lon="135.507603385"/>
+        <Vertex lat="34.736363535" lon="135.507355504"/>
+        <Vertex lat="34.736384635" lon="135.507314133"/>
+        <Vertex lat="34.736366303" lon="135.507275532"/>
+        <Vertex lat="34.736308130" lon="135.507290404"/>
+        <Vertex lat="34.736299501" lon="135.507272239"/>
+        <Vertex lat="34.736295074" lon="135.507197620"/>
+        <Vertex lat="34.736285984" lon="135.507178092"/>
+        <Vertex lat="34.736303461" lon="135.507141312"/>
+        <Vertex lat="34.736129160" lon="135.506754335"/>
+        <Vertex lat="34.736075324" lon="135.506632464"/>
+        <Vertex lat="34.736226400" lon="135.506534742"/>
+        <Vertex lat="34.736373946" lon="135.506866640"/>
+        <Vertex lat="34.736349250" lon="135.506908130"/>
+        <Vertex lat="34.736384745" lon="135.506984424"/>
+        <Vertex lat="34.736425990" lon="135.506981279"/>
+        <Vertex lat="34.736461104" lon="135.507057640"/>
+        <Vertex lat="34.736482357" lon="135.507067775"/>
+        <Vertex lat="34.736507065" lon="135.507125197"/>
+        <Vertex lat="34.736505412" lon="135.507152437"/>
+        <Vertex lat="34.736553598" lon="135.507143335"/>
+        <Vertex lat="34.736586492" lon="135.507220586"/>
+        <Vertex lat="34.736585572" lon="135.507245944"/>
+        <Vertex lat="34.736593499" lon="135.507265401"/>
+        <Vertex lat="34.736610246" lon="135.507277909"/>
+        <Vertex lat="34.736608220" lon="135.507330946"/>
+        <Vertex lat="34.736623984" lon="135.507394528"/>
+        <Vertex lat="34.736718563" lon="135.507577887"/>
+        <Vertex lat="34.736775342" lon="135.507556983"/>
+        <Vertex lat="34.736786095" lon="135.507576530"/>
+        <Vertex lat="34.736772637" lon="135.507612429"/>
+        <Vertex lat="34.736779366" lon="135.507632830"/>
+        <Vertex lat="34.736773331" lon="135.507663264"/>
+        <Vertex lat="34.736785792" lon="135.507706263"/>
+        <Vertex lat="34.736805857" lon="135.507741410"/>
+        <Vertex lat="34.736819877" lon="135.507755249"/>
+        <Vertex lat="34.736839962" lon="135.507763633"/>
+        <Vertex lat="34.736866828" lon="135.507847106"/>
+        <Vertex lat="34.736888276" lon="135.507882603"/>
+        <Vertex lat="34.736903502" lon="135.507895135"/>
+        <Vertex lat="34.736918114" lon="135.507935232"/>
+        <Vertex lat="34.736940073" lon="135.507970214"/>
+        <Vertex lat="34.736974236" lon="135.507964611"/>
+        <Vertex lat="34.736966091" lon="135.507999663"/>
+        <Vertex lat="34.737066358" lon="135.508150448"/>
+        <Vertex lat="34.737049962" lon="135.508195634"/>
+        <Vertex lat="34.737069562" lon="135.508231750"/>
+        <Vertex lat="34.737152566" lon="135.508346208"/>
+        <Vertex lat="34.737175014" lon="135.508350694"/>
+        <Vertex lat="34.737227012" lon="135.508414480"/>
+        <Vertex lat="34.737119654" lon="135.508537525"/>
     </Polygon>
     <Polygon altitude="0">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{c608b300-8e36-5090-b262-66b2bc6fba35}"/>
@@ -13743,68 +13317,53 @@
         <Attribute name="FlattenMode" guid="{065E9D4D-6984-4D2A-91FD-3C33C4F53B22}" type="UINT8" value="0"/>
         <Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
         <Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
-        <Vertex lat="34.741796888" lon="135.513606062"/>
-        <Vertex lat="34.741524441" lon="135.513315706"/>
-        <Vertex lat="34.741250949" lon="135.513027139"/>
-        <Vertex lat="34.740976730" lon="135.512739193"/>
-        <Vertex lat="34.740701926" lon="135.512451756"/>
+        <Vertex lat="34.740976703" lon="135.512739164"/>
+        <Vertex lat="34.740701900" lon="135.512451728"/>
         <Vertex lat="34.740426988" lon="135.512164150"/>
-        <Vertex lat="34.740152223" lon="135.511876299"/>
-        <Vertex lat="34.739877564" lon="135.511588542"/>
-        <Vertex lat="34.739602674" lon="135.511301166"/>
-        <Vertex lat="34.739327639" lon="135.511013846"/>
-        <Vertex lat="34.739052596" lon="135.510726491"/>
-        <Vertex lat="34.738777541" lon="135.510439135"/>
-        <Vertex lat="34.738502490" lon="135.510151668"/>
-        <Vertex lat="34.738227495" lon="135.509863826"/>
-        <Vertex lat="34.737952759" lon="135.509574863"/>
-        <Vertex lat="34.737678787" lon="135.509283000"/>
-        <Vertex lat="34.737407003" lon="135.508983966"/>
-        <Vertex lat="34.737142248" lon="135.508669721"/>
-        <Vertex lat="34.736892533" lon="135.508333287"/>
-        <Vertex lat="34.736663657" lon="135.507974554"/>
-        <Vertex lat="34.736456902" lon="135.507598289"/>
-        <Vertex lat="34.736268926" lon="135.507211598"/>
-        <Vertex lat="34.736092398" lon="135.506821317"/>
-        <Vertex lat="34.735920428" lon="135.506430833"/>
-        <Vertex lat="34.735749588" lon="135.506040464"/>
-        <Vertex lat="34.735579338" lon="135.505649012"/>
-        <Vertex lat="34.735411795" lon="135.505254645"/>
-        <Vertex lat="34.735249083" lon="135.504857735"/>
-        <Vertex lat="34.735088746" lon="135.504461781"/>
-        <Vertex lat="34.734925791" lon="135.504069309"/>
-        <Vertex lat="34.734757969" lon="135.503678914"/>
-        <Vertex lat="34.735012728" lon="135.503515308"/>
-        <Vertex lat="34.735181490" lon="135.503907910"/>
-        <Vertex lat="34.735346022" lon="135.504304171"/>
-        <Vertex lat="34.735506690" lon="135.504700933"/>
-        <Vertex lat="34.735668148" lon="135.505094804"/>
-        <Vertex lat="34.735834096" lon="135.505485405"/>
-        <Vertex lat="34.736003523" lon="135.505874956"/>
-        <Vertex lat="34.736174009" lon="135.506264518"/>
-        <Vertex lat="34.736345035" lon="135.506652867"/>
-        <Vertex lat="34.736518598" lon="135.507036670"/>
-        <Vertex lat="34.736700164" lon="135.507410352"/>
-        <Vertex lat="34.736896733" lon="135.507768231"/>
-        <Vertex lat="34.737112719" lon="135.508106798"/>
-        <Vertex lat="34.737349144" lon="135.508425228"/>
-        <Vertex lat="34.737603531" lon="135.508727010"/>
-        <Vertex lat="34.737869597" lon="135.509019686"/>
-        <Vertex lat="34.738141157" lon="135.509308966"/>
-        <Vertex lat="34.738414944" lon="135.509596930"/>
-        <Vertex lat="34.738689598" lon="135.509884413"/>
-        <Vertex lat="34.738964546" lon="135.510171773"/>
-        <Vertex lat="34.739239582" lon="135.510459109"/>
-        <Vertex lat="34.739514622" lon="135.510746460"/>
-        <Vertex lat="34.739789690" lon="135.511033816"/>
-        <Vertex lat="34.740064736" lon="135.511321355"/>
-        <Vertex lat="34.740339509" lon="135.511609232"/>
+        <Vertex lat="34.740152225" lon="135.511876301"/>
+        <Vertex lat="34.739877502" lon="135.511588477"/>
+        <Vertex lat="34.739602611" lon="135.511301100"/>
+        <Vertex lat="34.739327717" lon="135.511013927"/>
+        <Vertex lat="34.739052540" lon="135.510726433"/>
+        <Vertex lat="34.738777563" lon="135.510439158"/>
+        <Vertex lat="34.738502531" lon="135.510151710"/>
+        <Vertex lat="34.738227477" lon="135.509863807"/>
+        <Vertex lat="34.737952716" lon="135.509574817"/>
+        <Vertex lat="34.737678711" lon="135.509282918"/>
+        <Vertex lat="34.737406828" lon="135.508983762"/>
+        <Vertex lat="34.737142003" lon="135.508669399"/>
+        <Vertex lat="34.736892277" lon="135.508332895"/>
+        <Vertex lat="34.736663385" lon="135.507974073"/>
+        <Vertex lat="34.736456639" lon="135.507597765"/>
+        <Vertex lat="34.736268818" lon="135.507211364"/>
+        <Vertex lat="34.736092388" lon="135.506821294"/>
+        <Vertex lat="34.736023666" lon="135.506665878"/>
+        <Vertex lat="34.736278034" lon="135.506501343"/>
+        <Vertex lat="34.736345050" lon="135.506652903"/>
+        <Vertex lat="34.736518724" lon="135.507036945"/>
+        <Vertex lat="34.736700452" lon="135.507410926"/>
+        <Vertex lat="34.736897036" lon="135.507768764"/>
+        <Vertex lat="34.737113005" lon="135.508107233"/>
+        <Vertex lat="34.737349405" lon="135.508425570"/>
+        <Vertex lat="34.737603715" lon="135.508727223"/>
+        <Vertex lat="34.737869679" lon="135.509019774"/>
+        <Vertex lat="34.738141204" lon="135.509309016"/>
+        <Vertex lat="34.738414966" lon="135.509596952"/>
+        <Vertex lat="34.738689560" lon="135.509884373"/>
+        <Vertex lat="34.738964524" lon="135.510171751"/>
+        <Vertex lat="34.739239639" lon="135.510459169"/>
+        <Vertex lat="34.739514544" lon="135.510746379"/>
+        <Vertex lat="34.739789752" lon="135.511033881"/>
+        <Vertex lat="34.740064798" lon="135.511321419"/>
+        <Vertex lat="34.740339508" lon="135.511609230"/>
         <Vertex lat="34.740614191" lon="135.511896995"/>
-        <Vertex lat="34.740889044" lon="135.512184512"/>
-        <Vertex lat="34.741164054" lon="135.512472165"/>
-        <Vertex lat="34.741438741" lon="135.512760603"/>
-        <Vertex lat="34.741713032" lon="135.513050013"/>
-        <Vertex lat="34.741986017" lon="135.513340941"/>
+        <Vertex lat="34.740889069" lon="135.512184538"/>
+        <Vertex lat="34.741164080" lon="135.512472193"/>
+        <Vertex lat="34.741438758" lon="135.512760621"/>
+        <Vertex lat="34.741593530" lon="135.512924018"/>
+        <Vertex lat="34.741592258" lon="135.512925788"/>
+        <Vertex lat="34.741403614" lon="135.513188313"/>
+        <Vertex lat="34.741250930" lon="135.513027119"/>
     </Polygon>
     <Polygon altitude="113.53">
         <Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{7e3fbc31-02cc-50a8-879b-e3b240600692}"/>

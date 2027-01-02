@@ -58,13 +58,15 @@ for a,b in runs(tun):
             if sg*(s-(a+b)/2)>-15: break
             if G(s)>H(s)+3: return s
         return e
-    T.append([wall(a,1),wall(b,-1)])
+    T.append([a,b] if sec.NAME=='tohoku' else [wall(a,1),wall(b,-1)])
 fused=[T[0]]
 for t in T[1:]:
     if t[0]-fused[-1][1]<22+22+25: fused[-1][1]=t[1]                                   # too short a gap to be drawn as open track
     else: fused.append(t)
 LOW={}                                                                              # shallow tunnels below streets with photogrammetry: the streets themselves hide the train, so no earth cover, and a low portal (8 m deep) instead of the high one
-for i,(a,b) in enumerate(fused):
+if sec.NAME=='tohoku':                                                               # both tunnels lie below houses: low portals, and a closed box wherever the ground does not hide the train
+    for a,b in fused: LOW[a]=LOW[b]=1
+for i,(a,b) in enumerate(fused if sec.NAME!='tohoku' else []):
     ss=np.arange(a,b+.1,2.); d=np.array([G(x)-H(x) for x in ss])
     if photo.incity(sec.geo(at((a+b)/2)))[0] and d.max()<8 and d[len(d)//5:-len(d)//5].min()>4.5: u=ss[d>=5.2]; fused[i]=[float(u[0]),float(u[-1])]; LOW[fused[i][0]]=LOW[fused[i][1]]=1; print('low tunnel',fused[i])
 bl=lambda w:8 if w in LOW else 22                                                      # from the face to the black wall
@@ -73,8 +75,16 @@ def portal(w,sg):
     put(f'TKD_Tunnel_Portal{"Low" if w in LOW else ""}_{"N" if g<0 else "P"}{abs(g):02d}',at(f),H(f),chordv)
     return f
 for a,b in fused:
-    f0,f1=portal(a,1),portal(b,-1); k='lowportal' if a in LOW else 'portal'; occ.append((f0-12,f1+12)); spans+=[(f0-14,a+(3 if a in LOW else 0),k),(b-(3 if a in LOW else 0),f1+14,k)]
+    f0,f1=portal(a,1),portal(b,-1); k='lowportal' if a in LOW else 'portal'; occ.append((f0-12,f1+12)); spans+=[(f0-14,a+(3 if a in LOW else 0),k),(b-(1 if sec.NAME=='tohoku' and b<6000 else 3 if a in LOW else 0),f1+14,k)]
 ns=nb=0; TUBE=sec.NAME=='hakata'
+if sec.NAME=='tohoku':
+    nd=0
+    for a,b in fused:
+        # below Nippori the ground just covers the train: no box that would stand in the platforms, and the footbridges and roofs stay
+        n=int(np.ceil((b-a-1.2)/50)); S0=np.linspace(a+.6,b-50.6,n); low=[min(G(x)-H(x) for x in np.linspace(s0,s0+50,11))<(-99 if 4800<s0<5100 else 6.8) for s0 in S0]; print('box',a,b,'pieces',[round(float(s)) for s,l in zip(S0,low) if l][::4])
+        for s0,l in zip(S0,low):
+            if l: gr=int(np.clip(round((H(s0+50)-H(s0))/50*1000/6)*6,-24,24)); chord(f'TKD_Tunnel_Duct_{"N" if gr<0 else "P"}{abs(gr):02d}',s0,s0+50); spans.append((s0,s0+50,'duct')); nd+=1
+    print('box pieces',nd)
 for a,b in fused:                                                                     # (none on low tunnels) concrete shell wherever the hill does not hide the train
     if a in LOW: continue
     n=max(1,int(np.ceil((b-a-1.2)/50))); S0=[a+.6+(b-a-1.2-50)*(i/(n-1) if n>1 else .5) if b-a>=51.2 else (a+b)/2-25 for i in range(n)]            # the closed end of the cover stands behind the black wall of the portal (a, b), never in front of it: otherwise a grass wall fills the bore
@@ -88,7 +98,7 @@ for a,b in fused:                                                               
 print('shell pieces',ns,'tubes',nb)
 # --- open line between stations and tunnels
 ends=[f for w in fused for f in w]; ends=[x for a,b in fused for x in(a-bl(a)-12,b+bl(b)+12)]
-if not sec.C['join']: occ.append((0,L['stn'][0]['c']-L['stn'][0]['mod']*12.5))               # Tokyo: the line ends at the platforms, a tower stands right behind them
+if not sec.C['join'] and L['stn']: occ.append((0,L['stn'][0]['c']-L['stn'][0]['mod']*12.5))               # Tokyo: the line ends at the platforms, a tower stands right behind them
 occ.sort(); gaps=[];e=0.
 for a,b in occ:
     if a>e+1: gaps.append((e,a))
@@ -132,7 +142,7 @@ def so(k,o):
 At=lambda n,g,t,v:f'        <Attribute name="{n}" guid="{{{g}}}" type="{t}" value="{v}"/>\n'
 EX=lambda tin,rest:''.join(At(n,g,'UINT8',1) for n,g in(('ExcludeDetectedBuildings','5C1A2387-1F07-47DF-A569-962CF6258E55'),('ExcludeOSMBuildings','F3C2635D-9F2F-458F-8663-90B3837BED09'),('ExcludeMSBuildings','F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5'),('ExcludeTIN','18B58CBF-AE02-4A19-8AA9-3809E8E73400')) if (tin if n=='ExcludeTIN' else rest))+At('FlattenMode','065E9D4D-6984-4D2A-91FD-3C33C4F53B22','UINT8',0)+('' if not rest else At('VegetationScale','6A043F59-E6F2-4117-A2E4-D510E7317C29','UINT32',0)+At('VegetationDensity','41EFF715-C392-4B31-A457-50A504353A90','UINT32',0))
 GREEN=At('FlattenMode','065E9D4D-6984-4D2A-91FD-3C33C4F53B22','UINT8',0)+At('VegetationScale','6A043F59-E6F2-4117-A2E4-D510E7317C29','UINT32',0)+At('VegetationDensity','41EFF715-C392-4B31-A457-50A504353A90','UINT32',0)      # no trees
-W={'station':19.9,'throat':19.8,'portal':16.,'lowportal':16.,'Viaduct':9.,'Embankment':13.}
+W={'station':19.9,'throat':19.8,'portal':16.,'lowportal':16.,'duct':8.,'Viaduct':9.,'Embankment':13.}
 def poly(s0,s1,w):
     s0,s1=max(0,s0),min(END,s1); ss=np.linspace(s0,s1,max(2,int((s1-s0)/(18 if callable(w) else 40))+1)); w=np.array([w(x) for x in ss])[:,None] if callable(w) else w; P=np.array([at(x) for x in ss]); t=np.gradient(P,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; return np.vstack([P+l*w,(P-l*w)[::-1]])
 sp=sorted([s for s in spans if s[1]-s[0]>1]); merged=[]
@@ -154,8 +164,12 @@ for st in kobe:
 for st in L['stn']:                                                                     # Hakata: the third platform of the real station stands right beside ours under the same roofs
     if st['name']=='Hakata': ss=np.linspace(st['c']-st['mod']*12.5,st['c']+st['mod']*12.5,12); Q=np.array([at(x) for x in ss]); t=np.gradient(Q,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; polys.append(np.vstack([Q-l*19.,(Q-l*34.)[::-1]]))
 own=[P for P in polys[len(merged)-len([m for m in merged if kobe and m[2]=='station' and any(m[0]<st['c']<m[1] for st in kobe)]):]]      # hand-made ones (Shin-Kobe, Hakata) keep their full cut
-tin,over_=photo.cuts(spans,at,lambda a,b:(lambda f:lambda x:max(6.2,f(x)-1.2))(taper(a,b)),END,[(st['c']-202,st['c']+212) for st in kobe]+[sgw],deep); bridge=lambda s,m=0:any(a-m<s<b+m for a,b in over_)
+HALL=[(5139.,5222.)] if sec.NAME=='tohoku' else []                                      # the station building of Nippori and the road bridge stand above the line: nothing is cut there
+tin,over_=photo.cuts(spans,at,lambda a,b:(lambda f:lambda x:max(6.2,f(x)-1.2))(taper(a,b)),END,[(st['c']-202,st['c']+212) for st in kobe]+[sgw]+HALL,deep,(lambda x:H(x)-G(x)>4) if sec.NAME=='tohoku' else None); over_=over_+HALL; bridge=lambda s,m=0:any(a-m<s<b+m for a,b in over_)
 if sec.NAME=='tokaido': import tokyo_west; _c,_w=tokyo_west.cutouts(.3); sga=sec.loc(SG.T2G(SG.area())); tin+=[sec.loc(P) for P in _c]+[sga]; polys+=[sec.loc(P) for P in _w]+[sga]
+if sec.NAME=='tohoku':                                                                   # substation at Nishi-Nippori: steel frames across the line and up to the building; half of them would stay as curtains 15 m high
+    def side(s0,s1,wl,wr): ss=np.linspace(s0,s1,8); P=np.array([at(x) for x in ss]); t=np.gradient(P,axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; wl,wr=[np.linspace(*w,8)[:,None] for w in(wl,wr)]; return np.vstack([P+l*wl,(P-l*wr)[::-1]])
+    tin+=[side(5878,5952,(17.,13.5),(24.5,36.))]
 green=[poly(a-1,b+1,16.) for a,b,k in merged if k in('Viaduct','Embankment')]          # crowns of trees reach up to 8 m to the side
 pickle.dump(polys,open(sec.f('polys.pkl'),'wb'))
 # --- cuttings: the terrain mesh of the simulator is too coarse for them, so it is lowered to just below the track. FlattenMode 1 = on (the SDK documentation has it the wrong way round), altitude in m MSL
@@ -170,7 +184,10 @@ pit=lambda w:12 if any(abs(w-st['c'])<300 for st in kobe) else -3               
 fall={}
 for a,b in fused:
     if a in LOW:
-        for u,v in((a-20,a+2),(b-2,b+20)): fall[len(flats)]=2.; flat(u,v,6.2)
+        for u,v in((a-20,a+2),(b-2,b+20)):
+            if sec.NAME=='tohoku' and H((u+v)/2)-.8>G((u+v)/2):                            # the viaduct runs straight into the hill: lower only the hill, from the place where it reaches the rails to 12 m into the closed box
+                sg=1 if u<a<=v else -1; w=a if sg>0 else b; x=next((x for x in np.arange(w-sg*12,w+sg*12,sg*1.) if G(x)>H(x)-1.5),w); u,v=sorted((x-sg*1.,w+sg*12))
+            fall[len(flats)]=2.; flat(u,v,6.2)
     else: flat(a-22-12,a+pit(a),8.6); flat(b-pit(b),b+22+12,8.6)                             # portal: from the approach walls to the black wall in the tunnel
 need=over&np.isin(kind,['Embankment','Viaduct','station','throat']); need=need|(np.r_[False,need[:-1]]|np.r_[need[1:],False])&(kind=='Embankment'); i=0
 while i<len(cs):
@@ -209,7 +226,8 @@ if ic.any():
     print('photogrammetry cities:',ic.sum()/100,'km, terrain pieces dropped',nk)
 # where the track lies less than 4 m above the ground, the ground is held at the surveyed level or 0.8 m below the rail, whichever is lower. Cut photogrammetry lies on this ground, and the terrain of the simulator is up to 1.5 m off: without this the scanned ballast covered our track (km 33.4, km 65.5), and ground raised above the survey did the same (km 29.2). Everywhere, because the limits of the photogrammetry are not known
 gm=np.median([nt['ground'](gll(cp+cl*o)) for o in(-5,-2,2,5)],axis=0); water=np.array([[np.isnan(v) for v in nt['tiles'](15,lambda k:nt['gsi'](k,'dem5a',15),gll(cp+cl*o))] for o in(-5,0,5)]).all(0); water=water&(kind=='Viaduct')
-todo=np.isin(kind,['Embankment','Viaduct','station','throat'])&~water&(ch-gm<4)&((sec.NAME!='tokaido')|(cs>1300))&(ic|~need)&((sec.NAME!='hakata')|ic)       # Tokyo stands high enough above the streets
+HIGH=(sec.NAME=='tohoku')&(kind=='Viaduct')&(ch-gm>=4)&(ch-gm<17)&ic                      # the terrain of the simulator holds banks that the survey does not have, up to rail level (north of Nippori): down to the surveyed level, as on the Hakata section
+todo=np.isin(kind,['Embankment','Viaduct','station','throat'])&~water&((ch-gm<4)|HIGH)&((sec.NAME!='tokaido')|(cs>1300))&(ic|~need)&((sec.NAME!='hakata')|ic)       # Tokyo stands high enough above the streets
 todo&=~np.array([bridge(x) for x in cs])                                                  # FlattenMode pulls the photogrammetry down like ExcludeTIN: a bridge above it would be cut through (Hamamatsucho)
 todo&=~((cs>sgw[0])&(cs<sgw[1])); CUT=shapely.unary_union([shapely.make_valid(shapely.Polygon(P)) for P in tin])
 for a,b in fused:
@@ -218,23 +236,35 @@ i=nn=0
 while i<len(cs):
     if not todo[i]: i+=1; continue
     j=i
-    while j+1<len(cs) and todo[j+1] and kind[j+1]==kind[i] and j-i<29 and np.ptp(ch[i:j+2])<.45 and np.ptp(gm[i:j+2])<.6: j+=1
-    u,v=max(0,cs[i]-6.),min(END,cs[j]+6.); alt=min(H(u)-.8,H(v)-.8,H((u+v)/2)-.8,float(np.median(gm[i:j+1]))); F=shapely.make_valid(shapely.Polygon(poly(u,v,{'station':17.,'throat':6.}.get(kind[i],5.6)))).intersection(CUT)
+    while j+1<len(cs) and todo[j+1] and kind[j+1]==kind[i] and j-i<29 and HIGH[j+1]==HIGH[i] and ((np.ptp(ch[i:j+2])<.45 and np.ptp(gm[i:j+2])<.6) or (HIGH[i] and j-i<9 and np.ptp(gm[i:j+2])<1.)): j+=1
+    u,v=max(0,cs[i]-6.),min(END,cs[j]+6.); alt=min(H(u)-.8,H(v)-.8,H((u+v)/2)-.8,float(np.median(gm[i:j+1]))); F=shapely.make_valid(shapely.Polygon(poly(u,v,8.5 if HIGH[i] else {'station':17.,'throat':6.}.get(kind[i],5.6)))).intersection(CUT)
     F=F.intersection(shapely.union(CUT.intersection(F.buffer(9)).buffer(-2.),shapely.make_valid(shapely.Polygon(poly(u,v,4.)))))                       # with its run-out inside the cut, so that houses and bridges beside it are not pulled down
     for G_ in getattr(F,'geoms',[F]):
         if G_.geom_type=='Polygon' and G_.area>20: fall[len(flats)]=2.; flats.append((np.array(G_.simplify(.1).exterior.coords)[:-1],alt)); nn+=1
     i=j+1
 if sec.NAME=='tokaido':
     for P,h in SG.flats(): fall[len(flats)]=2.; flats.append((sec.loc(SG.T2G(P)),h))
+    for a in np.arange(-436.,-200.,40.):                                                  # Tohoku tracks north of Tokyo station: ground at the surveyed level, with its run-out inside the cut
+        P=sec.loc(tokyo_west.geo(np.array(tokyo_west.approach(.4,2.3,a,min(a+40.5,-196.)).exterior.coords)[:-1])); fall[len(flats)]=2.; flats.append((P,float(np.median(nt['ground'](gll(P))))))
 opn=np.isin(kind,['Embankment','Viaduct','station','throat'])&(ch-gm<4)&~water&~todo&~need; print('ground held at the survey',nn,'pieces',todo.sum()/100,'km, low track without',opn.sum()/100,'km')
 print('flattened',len(flats),'pieces,',round(need.sum()/100,1),'km', {k:int((need&(kind==k)).sum()*10) for k in('Embankment','Viaduct','station','throat')}); pickle.dump(flats,open(sec.f('flats.pkl'),'wb'))
 NF=sec.C['files']; X0,X1=min(o[1] for o in obj),max(o[1] for o in obj)+1; f=[[] for _ in range(NF)]; key=lambda x:NF-1-int((x-X0)/(X1-X0)*NF)
-for k,o in enumerate(obj): f[key(o[1])].append(so(k,o))
+SO,S_=None,at(END if sec.NAME!='sanyo' else 0)                                          # Shin-Osaka (on the seam of two sections) and Hakata are made for their places: nothing of ours stays between their ends
+if sec.NAME in('tokaido','sanyo'): import shinosaka as SO
+if sec.NAME=='hakata': import hakata as SO
+ours=lambda o:SO and abs(S_-np.array(o[1:3])).max()<1500 and SO.mine(*sec.geo(np.array(o[1:3])))
+def rest(P):
+    """what is left of a polygon outside these stations"""
+    if SO is None or abs(P.mean(0)-S_).max()>2500: return [P]
+    q=SO.outside(sec.geo(P),sec.loc); return [P] if q is None else q
+for k,o in enumerate(obj): ours(o) or f[key(o[1])].append(so(k,o))
 if sec.NAME=='tokaido':
     for n,lo,la,h in SG.placed(): x=sec.loc((lo,la)); f[key(x[0])].append(so('shinagawa/'+n,(n,float(x[0]),float(x[1]),h,0.)))
 handm={id(P) for P in own}
-for k,P,x,u in [(k,P,EX(id(P) in handm,True),'poly/') for k,P in enumerate(polys)]+[(k,P,EX(True,False),'tin/') for k,P in enumerate(tin)]+[(k,P,GREEN,'green/') for k,P in enumerate(green)]: f[key(P[:,0].mean())].append(f'    <Polygon altitude="0">\n'+At('UniqueGUID','359C73E8-06BE-4FB2-ABCB-EC942F7761D0','GUID','{'+str(uuid.uuid5(NS,sec.uid(u+str(k))))+'}')+x+''.join('        <Vertex lat="%.9f" lon="%.9f"/>\n'%geo(*v) for v in P)+'    </Polygon>\n')
-for k,(P,h) in enumerate(flats): f[key(P[:,0].mean())].append(f'    <Polygon altitude="{h:.2f}">\n'+At('UniqueGUID','359C73E8-06BE-4FB2-ABCB-EC942F7761D0','GUID','{'+str(uuid.uuid5(NS,sec.uid('flat/'+str(k))))+'}')+At('FlattenMode','065E9D4D-6984-4D2A-91FD-3C33C4F53B22','UINT8',1)+At('FlattenFalloff','5548FDB5-2267-4328-8E6F-FD0A45ADEC8F','FLOAT32','%.6f'%fall.get(k,8.))+''.join('        <Vertex lat="%.9f" lon="%.9f"/>\n'%geo(*v) for v in P)+'    </Polygon>\n')
+for k,Q,x,u in [(k,P,EX(id(P) in handm,True),'poly/') for k,P in enumerate(polys)]+[(k,P,EX(True,False),'tin/') for k,P in enumerate(tin)]+[(k,P,GREEN,'green/') for k,P in enumerate(green)]:
+    for m,P in enumerate(rest(Q)): f[key(P[:,0].mean())].append(f'    <Polygon altitude="0">\n'+At('UniqueGUID','359C73E8-06BE-4FB2-ABCB-EC942F7761D0','GUID','{'+str(uuid.uuid5(NS,sec.uid(u+str(k)+(f'/{m}' if m else ''))))+'}')+x+''.join('        <Vertex lat="%.9f" lon="%.9f"/>\n'%geo(*v) for v in P)+'    </Polygon>\n')
+for k,(Q,h) in enumerate(flats):
+    for m,P in enumerate(rest(Q)): f[key(P[:,0].mean())].append(f'    <Polygon altitude="{h:.2f}">\n'+At('UniqueGUID','359C73E8-06BE-4FB2-ABCB-EC942F7761D0','GUID','{'+str(uuid.uuid5(NS,sec.uid('flat/'+str(k)+(f'/{m}' if m else ''))))+'}')+At('FlattenMode','065E9D4D-6984-4D2A-91FD-3C33C4F53B22','UINT8',1)+At('FlattenFalloff','5548FDB5-2267-4328-8E6F-FD0A45ADEC8F','FLOAT32','%.6f'%fall.get(k,8.))+''.join('        <Vertex lat="%.9f" lon="%.9f"/>\n'%geo(*v) for v in P)+'    </Polygon>\n')
 if os.path.exists(sec.f('huegel.pkl')):                                                       # banks beside the viaducts, see huegel.py
     for P,h,(a,b) in pickle.load(open(sec.f('huegel.pkl'),'rb')):
         if photo.incity(sec.geo(P.mean(0)))[0]: continue                                       # with photogrammetry these are no lumps but the real railways

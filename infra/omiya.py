@@ -6,8 +6,8 @@ from shapely.ops import linemerge
 from plan import Plan
 HERE=os.path.dirname(os.path.abspath(__file__)); D=json.load(open(HERE+'/data/omiya.json',encoding='utf-8'))
 LO,LA,HDG=139.62324912857,35.90602891429,19.292                                                 # middle of the platform 15/16; the line runs 19.3 degrees west of north
-_m=111195.; _q=np.arange(-800.,801,100); _a=np.radians(HDG); _e=.00669438; _w=1-_e*np.sin(np.radians(LA))**2; _mn=np.pi/180*6378137*(1-_e)/_w**1.5; _me=np.pi/180*6378137/_w**.5*np.cos(np.radians(LA))
-PLAN=Plan(np.c_[LO-_q*np.sin(_a)/_me,LA+_q*np.cos(_a)/_mn],_q,8); W,T2G=PLAN.W,PLAN.T2G
+_m=111195.; _q=np.arange(-900.,801,100); _a=np.radians(HDG); _e=.00669438; _w=1-_e*np.sin(np.radians(LA))**2; _mn=np.pi/180*6378137*(1-_e)/_w**1.5; _me=np.pi/180*6378137/_w**.5*np.cos(np.radians(LA))
+PLAN=Plan(np.c_[LO-_q*np.sin(_a)/_me,LA+_q*np.cos(_a)/_mn],_q,9); W,T2G=PLAN.W,PLAN.T2G
 def plan(g): t=PLAN.G2T(np.array(g)); c,s=np.cos(_a),np.sin(_a); return np.c_[t[:,0]*c+t[:,1]*s,-t[:,0]*s+t[:,1]*c]
 GND,JR=13.2,13.5                                                                       # ground (survey) and rail top of the conventional lines
 Z=25.5                                                                                 # rail top of the Shinkansen, ESTIMATED: third floor; the shadows of viaduct and building on the aerial photo are 22 and 34 m long, which fits 13.5 and 21 m of height
@@ -21,14 +21,15 @@ S0,S1=-171.,195.; f=lambda a:(lambda s:np.interp(s,*np.array(a).T)); WE,EE=f(WES
 def smooth(a):
     """the map draws curves with points up to 50 m apart: round the corners, the ends stay"""
     n=max(2,int(a.length/5)); q=np.array([a.interpolate(k/n,normalized=True).coords[0] for k in range(n+1)]); k=7; e=np.vstack([2*q[0]-q[min(k,n):0:-1],q,2*q[-1]-q[-2:-min(k,n)-2:-1]]); w=np.hanning(2*min(k,n)+3)[1:-1]; w/=w.sum(); return shapely.LineString(np.c_[np.convolve(e[:,0],w,'valid'),np.convolve(e[:,1],w,'valid')]).simplify(.01)
-SHIN=[smooth(a) for a in lines('shin',shapely.box(-600,-130,480,60))]
+S2=-850.                                                                               # southern end of the viaduct: here the two running tracks are 4.8 m apart and the usual pieces of the line take over (tohoku_line.py)
+SHIN=[smooth(a) for a in lines('shin',shapely.box(S2-10,-200,480,60))]
 PF=[(x['ref'],x['level'],shapely.Polygon(plan(x['p'])).buffer(0)) for x in D['platforms']]
 SPF=[(r,g) for r,l,g in PF if l==3]; JPF=[(r,g) for r,l,g in PF if l<3]
 # deck of the viaduct beside the building: as wide as tracks and platforms need
 def _deck():
-    ss=np.arange(-600,481,10.); o=[]
+    ss=np.arange(S2,481,10.); o=[]
     for s in ss:
-        r=shapely.LineString([(s,-130),(s,60)]); y=[p.y for a in SHIN for p in G(a.intersection(r)) if p.geom_type=='Point']; b=[v for _,g in SPF for v in(lambda i:[] if i.is_empty else [i.bounds[1]+2.4,i.bounds[3]-2.4])(g.intersection(r))]; y+=b; o.append((min(y)-3.5,max(y)+3.5) if y else (np.nan,)*2)
+        r=shapely.LineString([(s,-200),(s,60)]); y=[p.y for a in SHIN for p in G(a.intersection(r)) if p.geom_type=='Point']; b=[v for _,g in SPF for v in(lambda i:[] if i.is_empty else [i.bounds[1]+2.4,i.bounds[3]-2.4])(g.intersection(r))]; y+=b; o.append((min(y)-3.5,max(y)+3.5) if y else (np.nan,)*2)
     o=np.array(o); k=np.isfinite(o[:,0]); ss,o=ss[k],o[k]; lo=np.array([o[max(0,i-1):i+2,0].min() for i in range(len(o))]); hi=np.array([o[max(0,i-1):i+2,1].max() for i in range(len(o))]); return ss,lo,hi
 DS,DL,DH=_deck(); DE,DW=lambda s:np.interp(s,DS,DL),lambda s:np.interp(s,DS,DH); DECK=shapely.Polygon(np.r_[np.c_[DS,DL],np.c_[DS,DH][::-1]])
 # ground of the conventional lines; the workshops in the north-west stay as they are
@@ -46,7 +47,9 @@ def area():
     return [W(*np.array(shapely.Polygon(g.exterior).simplify(.3).exterior.coords)[:-1].T) for g in G(a) if g.area>100]
 def flats(): g=FIELD.union(HALL).buffer(-3).simplify(.5); return [(W(*np.array(x.exterior.coords)[:-1].T),GND) for x in G(g)]
 # parts: name -> (s, y, height of the origin); one model each, no heading
-PART={'Hall_S':(-115,0,Z),'Hall_C':(0,0,Z),'Hall_N':(128,0,Z),'Inside_S':(-115,0,Z),'Inside_C':(0,0,Z),'Inside_N':(128,0,Z),**{f'Deck_S{k}':(-225-108*k,float(DE(-225-108*k)+DW(-225-108*k))/2,Z) for k in range(4)},**{f'Deck_N{k}':(243-0+95*k,0,Z) for k in range(3)},
+PARK=dict(Hall_S=(-158,-50),Hall_C=(-50,72),Hall_N=(72,153))                          # stretches of the car park; the cars stand in pieces of about 40 m, one model each
+CELLS=[(u,v) for a,b in PARK.values() for n in [round((b-a)/40)] for u,v in zip(np.linspace(a,b,n+1)[:-1],np.linspace(a,b,n+1)[1:])]
+PART={**{f'Cars_{k}':((a+b)/2,0,TOP) for k,(a,b) in enumerate(CELLS)},'Hall_S':(-115,0,Z),'Hall_C':(0,0,Z),'Hall_N':(128,0,Z),'Inside_S':(-115,0,Z),'Inside_C':(0,0,Z),'Inside_N':(128,0,Z),**{f'Deck_S{k}':(-225-108*k,float(DE(-225-108*k)+DW(-225-108*k))/2,Z) for k in range(7)},**{f'Deck_N{k}':(243-0+95*k,0,Z) for k in range(3)},
  'Field_1':(-250,-90,JR),'Field_2':(-90,-90,JR),'Field_3':(70,-95,JR),'Field_4':(225,-115,JR),'Platforms_S':(-120,-95,JR),'Platforms_M':(0,-95,JR),'Platforms_N':(150,-105,JR),
  'Block':(10,-78,JR),'Concourse_S':(-58,-77,JR),'Concourse_N':(56,-86,JR),'East':(-5,-145,JR),'Lumine':(68,-165,JR),'Ramp':(250,32,GND)}
 def placed():

@@ -12,13 +12,11 @@ G=(150,155,160); dk=(34,38,43)
 p.facade('podium',(190,194,197),[(k/10+.008,.44,k/10+.092,.64) for k in range(10)],lines=[(0,0,1,.07,(222,224,226)),(0,.33,1,.35,G),(0,.74,1,.76,G),(0,.94,1,1,(160,163,166))]+[(k/10,.07,k/10+.0015,1,(166,170,174)) for k in range(10)],lit=.8,warm=((232,238,250),(240,240,236))); new.append('podium')
 p.facade('ribbon',(176,175,170),[(k/8+.012,.10,k/8+.113,.36) for k in range(8)]+[(k/8+.015,.60,k/8+.11,.93) for k in range(8)],lines=[(0,.44,1,.54,(206,208,208)),(0,0,1,.04,(150,150,148))]+[(k/4-.006,.0,k/4+.006,1,(198,198,194)) for k in range(5)],lit=.6); new.append('ribbon')
 p.facade('taka',(214,210,202),[(k/4+.02,v,k/4+.23,v+.09) for k in range(4) for v in(.06,.24,.42,.60)]+[(k/4+.02,.80,k/4+.23,.97) for k in range(4)],lines=[(0,.72,1,.775,(150,44,52))]+[(0,v,1,v+.01,(178,174,166)) for v in(.19,.37,.55)],lit=.5); new.append('taka')
-# car park: two rows of bays with a lane between them
-x,y,w,h=T['north']; a=p.base('north',(112,116,120),4); r=np.full((h,w),215.); m=w/40; PAINT=np.array([(224,226,228),(206,208,210),(38,40,44),(60,66,74),(150,154,158),(40,58,92),(128,30,32),(96,92,86)],float)
+# car park: two rows of empty bays with a lane between them, the cars are models (omiya_models.py)
+x,y,w,h=T['north']; a=p.base('north',(112,116,120),4); r=np.full((h,w),215.); m=w/40
 for v0 in(.15,9.85):
     for k in range(16):
-        u=int((k*2.5)*m); q0,q1=int(v0*m),int((v0+5)*m); a[q0:q1,u:u+3]=200
-        if R.random()<.62:
-            c=PAINT[R.choice(8,p=(.26,.16,.18,.12,.12,.07,.04,.05))]; i0,i1,j0,j1=q0+int(.3*m),q0+int(4.7*m),u+int(.38*m),u+int(2.15*m); a[i0:i1+3,j0:j1+5]*=.62; a[i0:i1,j0:j1]=c; L=i1-i0; a[i0+int(L*.24):i0+int(L*.36),j0+3:j1-3]=dk; a[i0+int(L*.76):i0+int(L*.85),j0+4:j1-4]=dk; a[i0+int(L*.36):i0+int(L*.76),j0+1:j0+4]=dk; a[i0+int(L*.36):i0+int(L*.76),j1-4:j1-1]=dk; r[i0:i1,j0:j1]=70
+        u=int((k*2.5)*m); q0,q1=int(v0*m),int((v0+5)*m); a[q0:q1,u:u+3]=200; a[q0+int(.6*m):q1-int(.6*m),u+int(.5*m):u+int(2.*m)]*=.95                # worn by the cars
 for k in(8,28): a[int(7.4*m):int(7.6*m),int(k*m):int((k+3.4)*m)]=205
 a[:3]=170; a[-3:]=170; put('north',a,r)
 # sports court with white lines

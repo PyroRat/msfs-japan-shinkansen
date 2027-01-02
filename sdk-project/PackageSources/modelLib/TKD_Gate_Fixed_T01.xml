@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{3ef1cd8d-16af-5045-b8a9-0a0a3b830b89}">
+    <LODS>
+        <LOD minSize="25" ModelFile="TKD_Gate_Fixed_T01_LOD00.gltf"/>
+        <LOD minSize="8" ModelFile="TKD_Gate_Fixed_T01_LOD01.gltf"/>
+        <LOD minSize="3" ModelFile="TKD_Gate_Fixed_T01_LOD02.gltf"/>
+        <LOD minSize="1" ModelFile="TKD_Gate_Fixed_T01_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

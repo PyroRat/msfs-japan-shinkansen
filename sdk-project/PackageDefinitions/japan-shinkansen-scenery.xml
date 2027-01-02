@@ -1,64 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <AssetPackage Version="1.5.0">
-    <ItemSettings>
-        <ContentType>SCENERY</ContentType>
-        <Title>Japan Shinkansen</Title>
-        <Manufacturer/>
-        <Creator>Japan Shinkansen Project</Creator>
-    </ItemSettings>
-    <Flags>
-        <VisibleInStore>false</VisibleInStore>
-        <CanBeReferenced>true</CanBeReferenced>
-    </Flags>
-    <PackageOrderHint>CUSTOM_LOCAL_SCENERY</PackageOrderHint>
-    <AssetGroups>
-        <AssetGroup Name="ContentInfo">
-            <Type>ContentInfo</Type>
-            <Flags>
-                <FSXCompatibility>false</FSXCompatibility>
-            </Flags>
-            <AssetDir>PackageDefinitions\japan-shinkansen-scenery\ContentInfo\</AssetDir>
-            <OutputDir>ContentInfo\japan-shinkansen-scenery\</OutputDir>
-        </AssetGroup>
-        <AssetGroup Name="n700s">
-            <Type>SimObject</Type>
-            <Flags>
-                <FSXCompatibility>false</FSXCompatibility>
-            </Flags>
-            <AssetDir>PackageSources\SimObjects\Misc\N700S\</AssetDir>
-            <OutputDir>SimObjects\Misc\N700S\</OutputDir>
-        </AssetGroup>
-        <AssetGroup Name="n700s-gate">
-            <Type>SimObject</Type>
-            <Flags>
-                <FSXCompatibility>false</FSXCompatibility>
-            </Flags>
-            <AssetDir>PackageSources\SimObjects\Misc\N700S_Gate\</AssetDir>
-            <OutputDir>SimObjects\Misc\N700S_Gate\</OutputDir>
-        </AssetGroup>
-        <AssetGroup Name="n700s-test">
-            <Type>SimObject</Type>
-            <Flags>
-                <FSXCompatibility>false</FSXCompatibility>
-            </Flags>
-            <AssetDir>PackageSources\SimObjects\Misc\N700S_Test\</AssetDir>
-            <OutputDir>SimObjects\Misc\N700S_Test\</OutputDir>
-        </AssetGroup>
-        <AssetGroup Name="tokaido-modellib">
-            <Type>ModelLib</Type>
-            <Flags>
-                <FSXCompatibility>false</FSXCompatibility>
-            </Flags>
-            <AssetDir>PackageSources\modelLib\</AssetDir>
-            <OutputDir>scenery\japan-shinkansen\</OutputDir>
-        </AssetGroup>
-        <AssetGroup Name="tokaido-scene">
-            <Type>BGL</Type>
-            <Flags>
-                <FSXCompatibility>false</FSXCompatibility>
-            </Flags>
-            <AssetDir>PackageSources\scene\</AssetDir>
-            <OutputDir>scenery\japan-shinkansen\scene\</OutputDir>
-        </AssetGroup>
-    </AssetGroups>
+	<ItemSettings>
+		<ContentType>SCENERY</ContentType>
+		<Title>Japan Shinkansen</Title>
+		<Manufacturer/>
+		<Creator>Japan Shinkansen Project</Creator>
+	</ItemSettings>
+	<Flags>
+		<VisibleInStore>false</VisibleInStore>
+		<CanBeReferenced>true</CanBeReferenced>
+	</Flags>
+	<PackageOrderHint>CUSTOM_LOCAL_SCENERY</PackageOrderHint>
+	<AssetGroups>
+		<AssetGroup Name="ContentInfo">
+			<Type Version="0">ContentInfo</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageDefinitions\japan-shinkansen-scenery\ContentInfo\</AssetDir>
+			<OutputDir>ContentInfo\japan-shinkansen-scenery\</OutputDir>
+		</AssetGroup>
+		<AssetGroup Name="n700s">
+			<Type Version="1">SimObject</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\SimObjects\Misc\N700S\</AssetDir>
+			<OutputDir>SimObjects\Misc\N700S\</OutputDir>
+		</AssetGroup>
+		<AssetGroup Name="n700s-gate">
+			<Type Version="1">SimObject</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\SimObjects\Misc\N700S_Gate\</AssetDir>
+			<OutputDir>SimObjects\Misc\N700S_Gate\</OutputDir>
+		</AssetGroup>
+		<AssetGroup Name="n700s-test">
+			<Type Version="1">SimObject</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\SimObjects\Misc\N700S_Test\</AssetDir>
+			<OutputDir>SimObjects\Misc\N700S_Test\</OutputDir>
+		</AssetGroup>
+		<AssetGroup Name="tokaido-modellib">
+			<Type Version="1">ModelLib</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\modelLib\</AssetDir>
+			<OutputDir>scenery\japan-shinkansen\</OutputDir>
+		</AssetGroup>
+		<AssetGroup Name="tokaido-scene">
+			<Type Version="0">BGL</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\scene\</AssetDir>
+			<OutputDir>scenery\japan-shinkansen\scene\</OutputDir>
+		</AssetGroup>
+	</AssetGroups>
 </AssetPackage>
+

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo>
+	<LODS>
+		<LOD minSize="45" ModelFile="H5_Car07_LOD00.gltf"/>
+		<LOD minSize="23" ModelFile="H5_Car07_LOD01.gltf"/>
+		<LOD minSize="9" ModelFile="H5_Car07_LOD02.gltf"/>
+		<LOD minSize="2.5" ModelFile="H5_Car07_LOD03.gltf"/>
+		<LOD minSize="0" ModelFile="H5_Car07_LOD04.gltf"/>
+	</LODS>
+</ModelInfo>

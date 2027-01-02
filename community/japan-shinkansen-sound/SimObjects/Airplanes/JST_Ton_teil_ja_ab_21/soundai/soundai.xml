@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SoundInfo Version="0.1">
+  <WwisePackages><MainPackage Name="JST_teil_ja_ab_21_AI" /></WwisePackages>
+  <AlwaysPlaySounds>
+    <Sound WwiseData="true" WwiseEvent="teil_ja_ab_21" PositionX="0" PositionY="0" PositionZ="0"></Sound>
+  </AlwaysPlaySounds>
+</SoundInfo>

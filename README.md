@@ -1,6 +1,6 @@
 # Japan Shinkansen for Microsoft Flight Simulator 2024
 
-Sources of an add-on that brings the whole Tokaido Shinkansen line (Tokyo to Shin-Osaka, 515 km) and the whole Sanyo Shinkansen (Shin-Osaka to Hakata, another 554 km) to MSFS 2024: moving 16-car N700S trains, viaducts, tunnels, 35 stations with opening platform gates, night lighting and an EFB app with a live map and departure boards.
+Sources of an add-on that brings the whole Tokaido Shinkansen line (Tokyo to Shin-Osaka, 515 km) and the whole Sanyo Shinkansen (Shin-Osaka to Hakata, another 554 km) to MSFS 2024, and the first 30 km of the Tohoku Shinkansen (Tokyo - Ueno - Omiya) with 10-car E5 and H5 trains: moving 16-car N700S trains, viaducts, tunnels, 35 stations with opening platform gates, night lighting and an EFB app with a live map and departure boards.
 
 ## The N700S of version 1.5.0 is not in this repository
 
@@ -35,6 +35,11 @@ The pictures of trains and structures here are renderings of the models, not sim
 | `efb/` | EFB app in plain JavaScript, no build tools needed |
 | `sdk-project/` | Project for the MSFS 2024 SDK: open `Japan-Shinkansen_Project.xml` in developer mode |
 | `community/japan-shinkansen-trains/` | Finished moving models of version 1.1.0: train, doors, gates, lights (see above) |
+| `community/japan-shinkansen-tohoku-trains/` | Finished moving models of the E5 and H5 series for the Tohoku line |
+| `community/japan-shinkansen-sound/` | Finished sound package |
+| `community/japan-shinkansen-camera/` | One silent camera target per train for programs such as ChasePlane |
+| `fahrplan/` | Real timetable: reads, arranges and writes it for the module |
+| `klang/` | Sounds and the scripts that make the sound package |
 | `mkrelease.py`, `mkefb.py` | Put the finished packages together |
 | `AGENTS.md` | Conventions and hard-won facts about MSFS 2024, for people and coding agents |
 
@@ -79,7 +84,30 @@ The first run downloads elevation tiles from the Geospatial Information Authorit
 
 Copy the content of `ml/sgw` to `sdk-project/PackageSources/modelLib` and `tex/SGW_*` to its folder `texture`.
 
-**Omiya.** The first station of the Tohoku Shinkansen stands on its own, no line leads there yet. From `infra/`:
+**Tohoku line, Tokyo - Ueno - Omiya.** 30 km with two tracks of their own, in `infra/tohoku_*.py`. `infra/data/` holds the map data. After a change, from `infra/`:
+
+    export SECTION=tohoku                             # PowerShell: $env:SECTION='tohoku'
+    python tohoku_line.py                             # centre lines, heights, speeds, stops
+    python tohoku_near.py DIR                         # houses and roads beside the line, only with new Overpass answers in DIR
+    python urban.py
+    python place.py ../sdk-project/PackageSources/scene
+    python huegel.py
+    python place.py ../sdk-project/PackageSources/scene
+    python tohoku_cross.py ml/uen ../sdk-project/PackageSources/scene    # crossover north of Tokyo
+    python route3.py
+    python data.py pack tohoku
+
+Then build the WASM module again, it contains the route.
+
+**Ueno.** Only the part above the ground is modelled, the Shinkansen platforms lie deep below it. From `infra/`:
+
+    python ueno_tex.py tex                            # textures (optional, needs a Japanese font)
+    python ueno_models.py ml/uen
+    python ueno.py ../sdk-project/PackageSources/scene
+
+Copy the content of `ml/uen` to `sdk-project/PackageSources/modelLib` and `tex/UEN_*` to its folder `texture`.
+
+**Omiya.** The northern end of the Tohoku line. From `infra/`:
 
     python omiya_osm.py                               # map data anew (optional)
     python omiya_tex.py tex                           # textures (optional, needs a Japanese font)
@@ -94,6 +122,8 @@ Copy the content of `ml/sgw` to `sdk-project/PackageSources/modelLib` and `tex/S
 
 The optional modules are only read, to check that ours imports nothing the simulator does not offer.
 
+On Windows the compiler of the SDK is enough, in Git Bash: `bash drive/mkwasm_win.sh [other .wasm modules]`.
+
 **EFB app.** `python efb/bau.py` puts the line into `efb/ShinkansenMap.js`.
 
 **Train.** `community/japan-shinkansen-trains/` already contains the finished train of version 1.1.0. To make it again after a change in `train/`, without the SDK (also needs `texture2ddecoder`):
@@ -105,8 +135,8 @@ The optional modules are only read, to check that ours imports nothing the simul
 
 **Packages.**
 
-    python mkrelease.py sdk-project/Packages/japan-shinkansen-scenery path/to/trains out 1.5.0 modul/japan-shinkansen.wasm
-    python mkefb.py out 1.7.0
+    python mkrelease.py sdk-project/Packages/japan-shinkansen-scenery path/to/trains,community/japan-shinkansen-tohoku-trains,community/japan-shinkansen-sound,community/japan-shinkansen-camera out 2.0.0 modul/japan-shinkansen.wasm
+    python mkefb.py out 1.9.0
 
 `path/to/trains` is a folder with the `SimObjects` of 16 different cars. Copy the folders from `out` into your Community folder. Do not mount the SDK project at the same time, or the line is there twice.
 
@@ -115,8 +145,10 @@ The optional modules are only read, to check that ours imports nothing the simul
     node modul/pruef.mjs modul/japan-shinkansen.wasm 35.1709 136.8815 60
     node modul/efb_test.mjs modul/japan-shinkansen.wasm 35.1709 136.8815 60 9 state.json
     node modul/pruef.mjs modul/japan-shinkansen.wasm 34.8264 134.6907 60       # Himeji
+    node modul/tohoku_test.mjs modul/japan-shinkansen.wasm 35.9060 139.6232 1800 community/japan-shinkansen-tohoku-trains   # Omiya
+    node modul/ton_test.mjs modul/japan-shinkansen.wasm community/japan-shinkansen-sound 35.9064 139.6239 400 fahrt_e5_ankunft,ansage_omiya   # sound
 
-Both run the module against a stand-in for SimConnect, here for 60 seconds at Nagoya. The second one also prints what the EFB app receives.
+They run the module against a stand-in for SimConnect, the first two here for 60 seconds at Nagoya. The second one also prints what the EFB app receives, the last one checks trains and doors of the Tohoku line.
 
     python infra/pruef.py
 
@@ -124,7 +156,6 @@ checks the scenery files, models and track data: missing models, ids used twice,
 
 ## Ideas for contributions
 
-- Train and station sound. See the notes in `AGENTS.md`, nothing we tried could be heard.
 - Real buildings for the other stations, `infra/shinagawa.py` shows one way
 - Other trains and other lines
 - Better landscape beside the line

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{765149f9-6d03-529e-86f0-cb233c10eea2}">
+    <LODS>
+        <LOD minSize="24" ModelFile="TKD_ShinOsaka_Deck_5_LOD00.gltf"/>
+        <LOD minSize="6" ModelFile="TKD_ShinOsaka_Deck_5_LOD01.gltf"/>
+        <LOD minSize="3" ModelFile="TKD_ShinOsaka_Deck_5_LOD02.gltf"/>
+        <LOD minSize="0.3" ModelFile="TKD_ShinOsaka_Deck_5_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

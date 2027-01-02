@@ -1,3 +1,28 @@
+# Version 2.0 – Tohoku Shinkansen, Real Timetable and Sound
+
+## New
+- **Real timetable:** the trains of the Tokaido, Sanyo and Tohoku Shinkansen (Tokyo - Omiya) run as on a weekday or at the weekend in January 2027, with their real names, numbers, stops and departure times. They follow the time of the simulator, so there are no trains between about midnight and 6 a.m. in Japan.
+- **Real platforms:** trains use the platform of the timetable. In Tokyo they spread over tracks 14 to 19 and 20 to 23, and about as many of them stand there as in reality.
+- **Turning round:** a train that ends at the platform from which it leaves again stays there. Otherwise it leaves the station empty and another set comes in.
+- **Shin-Osaka Station:** a model of its own with all eight tracks (20 to 27), platform gates and the points on both sides.
+- **Hakata Station:** a model of its own with all six tracks (11 to 16), platform gates, the car park on the roof and the points in front of it.
+- **Tohoku Shinkansen, Tokyo - Ueno - Omiya:** the first 30 km of a second line, with its own tracks, viaducts and tunnel entrances.
+- **E5 and H5 series:** 10-car trains with opening doors run on it.
+- **Platform gates on every track:** wherever a train stops, the gates open and close with its doors, now also at the side tracks (for example Kyoto, Nagoya and Shin-Yokohama), track 24 of Shinagawa and all ten tracks of Tokyo. The tracks of Omiya without trains have closed gates.
+- **Omiya Station** and the part of **Ueno Station** above the ground, each with a model of its own.
+- **Sound:** trains, doors, announcements and station halls can be heard. The E5 and H5 have a driving sound of their own, and every station from Tokyo to Hakata and Omiya has its announcement. The announcements follow the timetable and give name, destination and platform of the train, in Japanese and English. The platform gates close a moment before the train doors, with a melody.
+- **EFB map 1.9.0:** the new line with its trains, Ueno and Omiya, and their departure boards, now with train number and platform. Update the map together with the main package: old and new versions do not work with each other.
+- **Trains as camera targets:** programs such as ChasePlane list every visible train as traffic, for example "Shinkansen Nozomi to Hakata", so the camera can follow it.
+
+## Improved
+- **Performance:** trains exist only where you can see them, about 6 km around your camera, and not while they are deep in a tunnel.
+- **Doors on both sides:** the N700S has doors that open on the right as well, for platforms on that side.
+
+## Updating from 1.5.0
+1. Close the simulator.
+2. Delete the old folders `japan-shinkansen` and `japan-shinkansen-efb-map` from your Community folder.
+3. Copy the new folders into your Community folder. Update both, old and new versions do not work with each other.
+
 # Version 1.5.0 – Japan Shinkansen, Hakata Extension
 
 The add-on has a new name. It was called Tokaido Shinkansen N700S and is now called **Japan Shinkansen**, because it covers more than one line.

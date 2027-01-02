@@ -207,10 +207,22 @@ def box(d):
     for x,e in((a,-1),(b,1)): m.add(np.vstack([[(x,0,2.)],np.c_[np.full(len(O),x),O]]),[(e,0,0)]*(len(O)+1),[at.tile_uv('conc',.5,.5)]+[at.tile_uv('conc',(y+7)/14,(9.5-z)/13) for y,z in O],[[0,k,k+1] for k in range(1,len(O))]+[[0,len(O),1]])
     for x in np.arange(-18.75,25,12.5): m.box((x-.6,-4.6,-28),(x+.6,4.6,-2.5),'conc',skip='+z-z')
     return m
+def duct(d):
+    """50 m of closed concrete box that stands on the ground: the ramp of the Tohoku line at Akihabara, where the rails dive from the viaduct below the street"""
+    m=M(); a,b=-25.1,25.1; W,T=6.15,6.0; xs=np.linspace(a,b,{3:9,2:5,1:3,0:2}[d])
+    strip(m,xs,-W,T,W,T,'conc',(0,0,1),(.1,.9))
+    for s in(1,-1):
+        strip(m,xs,s*W,T,s*W,-.6,'wall',(0,s,0)); strip(m,xs,s*W,-.6,s*W,-16.,'conc',(0,s,0))
+        if d>=2:
+            for x in np.arange(-22.5,25,5.): m.box((x-.2,min(s*W,s*(W+.18)),-16.),(x+.2,max(s*W,s*(W+.18)),T),'conc',skip='-z')
+    for x,e in((a,-1),(b,1)): m.add([(x,-W,T),(x,W,T),(x,W,-16.),(x,-W,-16.)],[(e,0,0)]*4,[at.tile_uv('conc',*c) for c in((0,0),(1,0),(1,1),(0,1))],[[0,1,2],[0,2,3]])
+    return m
 # ---------------------------------------------------------------- stations
 # door centres of the 16 cars in the frame of the running train, taken from the train model, and half width of a gate opening. The doors next to a coupling get a narrower opening with one leaf, so that the gates of two cars fit side by side
 DOOR={'01':(-9.28,5.85),'02':(-11.74,11.72),'03':(-8.835,10.553),'04':(-11.72,11.72),'05':(-8.835,11.72),'06':(-11.72,11.72),'07':(-5.717,11.72),'08':(-11.72,),'09':(-8.835,),'10':(11.72,),'11':(-9.206,8.548),'12':(-11.72,11.72),'13':(-8.835,11.72),'14':(-11.72,11.72),'15':(-8.495,9.853),'16':(-5.835,11.715)}
-OPEN=1.12; OPEN_END=.55; ho=lambda q:OPEN_END if abs(q)>11 else OPEN
+# E5 and H5, 10 cars, O = to Omiya (car 10 in front), T = to Tokyo (car 1 in front), from the leaves of the train models; the last car is turned round
+_E5={1:(.20,-8.55),2:(11.73,-11.73),3:(8.565,-10.81),4:(11.73,-11.73),5:(8.745,-8.76),6:(11.73,-11.73),7:(8.565,-10.81),8:(11.73,-11.73),9:(8.755,),10:(.20,)}; E5DOOR={f'{o}{c+1:02d}':tuple((-1 if c==9 else 1)*q for q in _E5[10-c if o=='O' else c+1]) for o in 'OT' for c in range(10)}
+OPEN=1.12; OPEN_END=.55; single=lambda q,car:abs(q)>(10 if car in E5DOOR else 11); ho=lambda q,car:OPEN_END if single(q,car) else OPEN; doors=lambda car:E5DOOR.get(car) or DOOR[car]
 GT=1.30                                                                               # gate height above the platform
 SEC={'near':dict(loop=15.75,p0=HALF+EDGE,p1=15.75-EDGE,edge=18.1),'far':dict(loop=6.75,p0=6.75+EDGE,p1=16.6,edge=16.9),
  'side':dict(loop=None,p0=HALF+EDGE,p1=13.9,edge=14.2)}                                     # side: two tracks only, platforms outside (Shin-Kobe)
@@ -240,7 +252,6 @@ def station(kind,d):
         if d>=1:
             for x in(-6.25,6.25): m.box((x-.18,s*(p0+p1)/2-.18,PH),(x+.18,s*(p0+p1)/2+.18,zr-.1),'white',skip='+z-z')
             for x,e in((a,-1),(b,1)): rib(m,[(x,s*p0,PH),(x,s*p1,PH)],[(x,s*p0,-.2),(x,s*p1,-.2)],'conc',(e,0,0),ur=(0,.5))
-        if kind=='near': closed(m,a,b,s*p1,-s,d)                                        # the gates where trains stop are pieces of their own
         if d>=1:
             for x,e in((a,-1),(b,1)): rib(m,[(x,0,-.25),(x,s*ed,-.25)],[(x,0,-28),(x,s*ed,-28)],'conc',(e,0,0))
     wires(m,a,b,Y,d)
@@ -258,9 +269,9 @@ def throat(kind,k,d):
     wires(m,a,b,(HALF,-HALF),d); gantry(m,0,d,w=float(ed(np.array([0.]))[0])-.5); return m
 def gatefix(car,d):
     """fixed part of the platform gates of one car, x forward, track centre at y = 0, platform on the left (+y)"""
-    m=M(); D=sorted(DOOR[car]); y0,y1=EDGE+.15,EDGE+.33; z0,z1=PH,PH+GT; e=-8. if car=='16' else -12.5; f=8. if car=='01' else 12.5     # from +-8 m on the end pieces go on
+    m=M(); D=sorted(doors(car)); y0,y1=EDGE+.15,EDGE+.33; z0,z1=PH,PH+GT; e=-8. if car in('16','O10','T10') else -12.5; f=8. if car in('01','O01','T01') else 12.5     # from +-8 m on the end pieces go on
     seg=[]
-    for q in D: seg.append((e,q-ho(q))); e=q+ho(q)
+    for q in D: seg.append((e,q-ho(q,car))); e=q+ho(q,car)
     seg=[(a,b) for a,b in seg+[(e,f)] if b-a>.05]
     for a,b in seg:
         n=max(1,round((b-a)/2.5)) if d>=2 else 1; xs=np.linspace(a,b,n+1); strip(m,xs,y0,z1,y0,z0,'gate',(0,-1,0)); strip(m,xs,y1,z1,y1,z0,'gate',(0,1,0))
@@ -268,7 +279,7 @@ def gatefix(car,d):
     if d>=1:
         for q in D:
             for s in(1,-1):
-                w=.16 if s*q<11 else .10; x=q+s*(ho(q)+w); m.box((x-w,y0-.05,z0),(x+w,y1+.12,z1+.12),'blue',skip='-z')
+                w=.16 if s*q<(10 if car in E5DOOR else 11) else .10; x=q+s*(ho(q,car)+w); m.box((x-w,y0-.05,z0),(x+w,y1+.12,z1+.12),'blue',skip='-z')
                 if d>=2: m.box((x-.05,y0+.02,z1+.12),(x+.05,y1-.02,z1+.22),'lamp',skip='-z')
     return m
 def gateend(L,d):
@@ -279,9 +290,9 @@ def gateclosed(d):
 def leaves(car,sg,d):
     """moving leaves that slide towards +x (sg=1) or -x (sg=-1) when the gate opens"""
     m=M()
-    for q in DOOR[car]:
-        if abs(q)>11 and (q<0)!=(sg>0): continue                                       # one leaf that slides towards the middle of the car
-        a,b=(q-OPEN_END-.02,q+OPEN_END+.02) if abs(q)>11 else (q,q+OPEN+.05) if sg>0 else (q-OPEN-.05,q); y0,y1=EDGE+.205,EDGE+.275; z0,z1=PH+.05,PH+GT-.06
+    for q in doors(car):
+        if single(q,car) and (q<0)!=(sg>0): continue                                       # one leaf that slides towards the middle of the car
+        a,b=(q-OPEN_END-.02,q+OPEN_END+.02) if single(q,car) else (q,q+OPEN+.05) if sg>0 else (q-OPEN-.05,q); y0,y1=EDGE+.205,EDGE+.275; z0,z1=PH+.05,PH+GT-.06
         for y,s in((y0,-1),(y1,1)): rib(m,[(a,y,z1),(b,y,z1)],[(a,y,z0),(b,y,z0)],'gate',(0,s,0),ur=(0,.5))
         rib(m,[(a,y0,z1),(b,y0,z1)],[(a,y1,z1),(b,y1,z1)],'white',(0,0,1))
         x=a if sg>0 else b; rib(m,[(x,y0,z1),(x,y1,z1)],[(x,y0,z0),(x,y1,z0)],'black',(-sg,0,0))
@@ -302,7 +313,7 @@ REP=[]; ATLAS='INFRA'
 def write(path,name,mesh,far):
     B.gltf(path,name,mesh,far); g=json.load(open(path+'.gltf')); 
     for i in g['images']: i['uri']=i['uri'].replace('N700S_',ATLAS+'_')
-    lit=not re.search('Viaduct|Embankment|Noise|Bridge|Tunnel|Throat|Gate_End|Gate_Closed',name) and not(('Gate_Fixed' in name and name[-1]!='0') or ('Station' in name and name[-1]>='2'))
+    lit=not re.search('Viaduct|Embankment|Noise|Bridge|Tunnel|Cross|Throat|Gate_End|Gate_Closed',name) and not(('Gate_Fixed' in name and name[-1]!='0') or ('Station' in name and name[-1]>='2'))
     g['materials'][0]['emissiveFactor']=[400,400,400] if lit else [0,0,0]             # far away a pixel of the line covers the whole atlas, signs and lamps included: then everything would glow
     if not lit: g['materials'][0].pop('emissiveTexture',None)
     g['materials'][0]['name']=g['materials'][0]['name'].replace('N700S_Body',ATLAS); g['asset']['generator']='N700S line builder'; json.dump(g,open(path+'.gltf','w'),separators=(',',':'))
@@ -331,6 +342,7 @@ if __name__=='__main__':
     for g in range(-18,19,6): export(f'TKD_Tunnel_Portal_{"N" if g<0 else "P"}{abs(g):02d}',portal,W,g/1000)
     for g in range(-18,19,6): export(f'TKD_Tunnel_PortalLow_{"N" if g<0 else "P"}{abs(g):02d}',portal_low,W,g/1000)
     for g in range(-18,19,6): export(f'TKD_Tunnel_Shell_{"N" if g<0 else "P"}{abs(g):02d}',shell,W,g/1000)
+    for g in range(-24,25,6): export(f'TKD_Tunnel_Duct_{"N" if g<0 else "P"}{abs(g):02d}',duct,W,g/1000)
     for g in range(-18,19,6): export(f'TKD_Tunnel_Box_{"N" if g<0 else "P"}{abs(g):02d}',box,W,g/1000)
     for k in('near','far'):
         export(f'TKD_Station_{k.title()}',lambda d:station(k,d),[40,15,5,.5])

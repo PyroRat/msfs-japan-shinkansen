@@ -35,7 +35,7 @@ def station(d):
             for x,e in((a,-1),(b,1)): I.rib(m,[(x,y0,I.PH),(x,y1,I.PH)],[(x,y0,-.2),(x,y1,-.2)],'conc',(e,0,0),ur=(0,.5))
         if d>=2:                                                                      # light band over the platform
             m.box((a,yc-.5,5.45),(b,yc+.5,5.6),'metal',skip='-z+x-x'); I.strip(m,xs,yc-.5,5.45,yc+.5,5.45,'soffit',(0,0,-1),(.14,.3))
-    I.closed(m,a,b,c['a'][1],-1,d); I.closed(m,a,b,c['b'][0],1,d); I.closed(m,a,b,c['b'][1],-1,d)
+    I.closed(m,a,b,c['a'][1],-1,d); I.closed(m,a,b,c['b'][0],1,d)                          # no trains at 22 and 23; the gates where trains stop are pieces of their own (place.py, gates.py)
     I.strip(m,xs,-c['wedge']-.1,WT,8.4,WT,'soffit',(0,0,-1)); I.strip(m,xs,8.4,WT,c['edge']+.1,WT,'soffit',(0,0,-1))
     for y,s in((-c['wedge'],1),(c['edge'],-1)): I.strip(m,xs,y,WT,y,I.PH if s>0 else -.2,'wall',(0,s,0)); I.strip(m,x1,y-s*.25,-.2,y-s*.25,-12,'conc',(0,-s,0))
     if d>=1:
@@ -224,5 +224,5 @@ LINEPARTS={'TKD_Station_Shinagawa':station,'TKD_Sign_Shinagawa':sign,**{f'TKD_Th
 if __name__=='__main__':
     import multiprocessing as mp
     os.makedirs(OUT,exist_ok=True); only=sys.argv[2:]; jobs=[('line',n) for n in LINEPARTS]+[('part',n) for n in S.PART]; jobs=[j for j in jobs if not only or any(k in j[1] for k in only)]
-    with mp.get_context('fork').Pool(min(4,os.cpu_count())) as p:
+    with mp.get_context('fork' if 'fork' in mp.get_all_start_methods() else 'spawn').Pool(min(4,os.cpu_count())) as p:
         for r in p.imap(one,jobs,chunksize=1): print(r[0][0],'vertices',[x[2] for x in r],'minSize',[x[4] for x in r],flush=True)

@@ -26,6 +26,7 @@ for d in range(struct.unpack_from('<i',b,4)[0]):
     k,step,ns=struct.unpack_from('<ifi',b,p); p+=12; st=[struct.unpack_from('<24siiff',b,p+40*i) for i in range(ns)]; p+=40*ns
     la,lo=[np.frombuffer(b,'<i4',k,p+4*k*i)/1e7 for i in(0,1)]; z,v=[np.frombuffer(b,'<f4',k,p+4*k*i) for i in(2,3)]; p+=17*k
     w=np.hypot(np.diff(la),np.diff(lo)*np.cos(np.radians(la[:-1])))*111195; check(.97*step<w.min() and w.max()<1.03*step,'node spacing',d,w.min(),w.max()); check(abs(np.diff(z)).max()<.35,'height step',d,abs(np.diff(z)).max())
-    check(all(0<=s[1]<k for s in st) and [s[1] for s in st]==sorted(s[1] for s in st),'station nodes',d); names=[s[0].strip(b'\0').decode() for s in st]; print('track',d,k,'nodes',ns,'stations, top speed',round(float(v.max())*3.6),'km/h')
-check(p==len(b),'route file length',p,len(b)); app=[x[0] for x in json.load(open('efb/strecke.json'))['s']]; check(sorted(app)==sorted(names),'stations of the EFB app differ')
+    if d in(0,2): names+=[s[0].strip(b'\0').decode() for s in st][d//2:]                     # station numbers of module and EFB app: Tokyo - Hakata, then Ueno and Omiya
+    check(all(0<=s[1]<k for s in st) and [s[1] for s in st]==sorted(s[1] for s in st),'station nodes',d); print('track',d,k,'nodes',ns,'stations, top speed',round(float(v.max())*3.6),'km/h')
+check(p==len(b),'route file length',p,len(b)); app=[x[0] for x in json.load(open('efb/strecke.json'))['s']]; check(app==names,'stations of the EFB app differ')
 print(n,'scenery entries,',len(guid),'models:',f'{len(bad)} errors' if bad else 'all fine'); sys.exit(bool(bad))

@@ -10,7 +10,7 @@ def samp(M,u,v):
     n=len(M); x,y=u*n-.5,v*n-.5; i,j=np.floor(x).astype(int),np.floor(y).astype(int); f,g=x-i,y-j; q=lambda a,b:M[b%n,a%n]
     return (q(i,j)*(1-f)+q(i+1,j)*f)*(1-g)+(q(i,j+1)*(1-f)+q(i+1,j+1)*f)*g
 A,B=np.meshgrid(*[np.linspace(0,1,65)]*2); bad=0
-for mod,T,f in((iatlas,iatlas.TILES,'INFRA'),(shinagawa_tex,shinagawa_tex.T,'SGW'),(shinagawa_tex,shinagawa_tex.T,'OMY')):
+for mod,T,f in((iatlas,iatlas.TILES,'INFRA'),(shinagawa_tex,shinagawa_tex.T,'SGW'),(shinagawa_tex,shinagawa_tex.T,'OMY'),(shinagawa_tex,shinagawa_tex.T,'UEN'),(shinagawa_tex,shinagawa_tex.T,'SOS'),(shinagawa_tex,shinagawa_tex.T,'HKT')):
     L=mips(f'../sdk-project/PackageSources/modelLib/texture/{f}_EMIS.png')
     for n,(x,y,w,h) in T.items():
         if L[0][y:y+h,x:x+w].any(): continue

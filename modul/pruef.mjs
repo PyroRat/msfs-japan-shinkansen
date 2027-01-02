@@ -1,10 +1,10 @@
 // Runs the module in node against a stand-in for SimConnect: 60 frames per second of simulated time.
 import fs from 'fs';
-const [,,file,lat,lon,secs,start]=process.argv; const LA=+lat,LO=+lon,N=+secs*60; let now=1000n*1000000000n, epoch=BigInt(start||1798456200)*1000000000n;
+const [,,file,lat,lon,secs,start]=process.argv; const LA=+lat,LO=+lon,N=+secs*60; let now=1000n*1000000000n, epoch=BigInt(start||1800406800)*1000000000n;
 let I,mem,cb,no=100,out='',fds=new Map(),nfd=10; const q=[],ob=new Map(),ev=[],bad=[]; const dv=()=>new DataView(mem.buffer),u8=()=>new Uint8Array(mem.buffer);
 const str=p=>{let e=p,b=u8();while(b[e])e++;return Buffer.from(b.slice(p,e)).toString();}; const T=()=>Number(now)/1e9-1000;
 const msg=(id,n,f)=>{const b=Buffer.alloc(n);b.writeUInt32LE(n,0);b.writeUInt32LE(id,8);f&&f(b);q.push(b);};
-const sizes={1:48,2:24,3:8,4:8,5:8}; let max=0,sets=0,removed=0,created={};
+const sizes={1:48,2:24,3:24,4:8,5:8}; let max=0,sets=0,removed=0,created={};
 const env={
  SimConnect_Open:(h)=>{dv().setBigUint64(h,1n,true);msg(2,300);return 0;},SimConnect_Close:()=>0,SimConnect_AddToDataDefinition:()=>0,SimConnect_MapClientEventToSimEvent:()=>0,SimConnect_TransmitClientEvent:()=>0,SimConnect_SubscribeToSystemEvent:()=>0,
  SimConnect_CallDispatch:(h,f)=>{cb=I.exports.__indirect_function_table.get(f);return 0;},

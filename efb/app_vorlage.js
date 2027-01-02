@@ -2,11 +2,11 @@
    Track data (c) OpenStreetMap contributors (ODbL). Map tiles: Geospatial Information Authority of Japan (GSI). */
 (function () {
   'use strict';
-  var ID = 'ShinkansenMap', ROOT = 'coui://html_ui/efb_ui/efb_apps/' + ID + '/', VERSION = '1.7.0';
+  var ID = 'ShinkansenMap', ROOT = 'coui://html_ui/efb_ui/efb_apps/' + ID + '/', VERSION = '1.9.0';
   var R = /*STRECKE*/;
-  var TYPE = ['Nozomi', 'Hikari', 'Hikari', 'Hikari', 'Kodama', 'Doctor Yellow'], DY = 5, TCOL = ['#b8860b', '#c0392b', '#c0392b', '#c0392b', '#1f6fb2', '#f2c200'], COL = ['#0b5cad', '#c2410c'], INK = '#17242e', GRN = '#0f7b4f';
-  var DAY = { bg: '#e9eef1', rim: '#ffffff', line: '#1564cc', ink: '#17242e', halo: '#ffffff', st: '#ffffff', stR: '#17242e', grn: '#0f7b4f', area: 'rgba(15,123,79,0.08)', col: COL, tcol: TCOL };
-  var NIGHT = { bg: '#0e161d', rim: '#0e161d', line: '#52baff', ink: '#e6edf2', halo: '#0b1218', st: '#0e161d', stR: '#d5e0e8', grn: '#35c48a', area: 'rgba(53,196,138,0.10)', col: ['#4d9ff0', '#ff8a4c'], tcol: ['#e8b93a', '#ff6b5e', '#ff6b5e', '#ff6b5e', '#5fa8ee', '#ffd21f'] };
+  var TYPE = ['Nozomi', 'Hikari', 'Kodama', 'Mizuho', 'Sakura', 'Tsubame', 'Hayabusa', 'Yamabiko', 'Nasuno', '', 'Doctor Yellow'], EMPTY = 9, DY = 10, TCOL = ['#b8860b', '#c0392b', '#1f6fb2', '#c8641b', '#d6588f', '#5b6b78', '#00857a', '#3c8d40', '#a0622d', '#7a8791', '#f2c200'], COL = ['#0b5cad', '#c2410c', '#00857a', '#b0267d'], INK = '#17242e', GRN = '#0f7b4f';
+  var DAY = { bg: '#e9eef1', rim: '#ffffff', line: '#1564cc', ink: '#17242e', halo: '#ffffff', line2: '#00958a', st: '#ffffff', stR: '#17242e', grn: '#0f7b4f', area: 'rgba(15,123,79,0.08)', col: COL, tcol: TCOL };
+  var NIGHT = { bg: '#0e161d', rim: '#0e161d', line: '#52baff', ink: '#e6edf2', halo: '#0b1218', line2: '#2fd0c0', st: '#0e161d', stR: '#d5e0e8', grn: '#35c48a', area: 'rgba(53,196,138,0.10)', col: ['#4d9ff0', '#ff8a4c', '#2fd0c0', '#f07cc0'], tcol: ['#e8b93a', '#ff6b5e', '#ff6b5e', '#ff6b5e', '#5fa8ee', '#ffd21f', '#2fd0c0', '#c08cf0'] };
   var TX = /*SPRACHEN*/, FONT = 'TkdJP, sans-serif';
   function fill(t, a, b) { return t.replace('{0}', a).replace('{1}', b); }
   function mx(o) { return (o + 180) / 360; }
@@ -14,12 +14,12 @@
   function km(a, b) { var k = Math.PI / 180, x = (b[1] - a[1]) * Math.cos((a[0] + b[0]) / 2 * k), y = b[0] - a[0]; return Math.sqrt(x * x + y * y) * 111.195; }
   function el(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
   function clear(e) { while (e.firstChild) e.removeChild(e.firstChild); }
-  // the line once in map units, thinned for every second zoom step, so that far out only a few points are drawn
-  var LINE = [], FIT = [9, -9, 9, -9];
-  (function () {
-    var P = R.p.map(function (p) { return [mx(p[1]), my(p[0])]; }); P.forEach(function (q) { FIT[0] = Math.min(FIT[0], q[0]); FIT[1] = Math.max(FIT[1], q[0]); FIT[2] = Math.min(FIT[2], q[1]); FIT[3] = Math.max(FIT[3], q[1]); });
+  // the lines (Tokaido and Sanyo, Tohoku) once in map units, thinned for every second zoom step, so that far out only a few points are drawn
+  var FIT = [9, -9, 9, -9], LINES = [R.p, R.q].map(function (points) {
+    var LINE = [], P = points.map(function (p) { return [mx(p[1]), my(p[0])]; }); P.forEach(function (q) { FIT[0] = Math.min(FIT[0], q[0]); FIT[1] = Math.max(FIT[1], q[0]); FIT[2] = Math.min(FIT[2], q[1]); FIT[3] = Math.max(FIT[3], q[1]); });
     for (var k = 5; k <= 19; k += 2) { var e = 1.2 / 256 / Math.pow(2, k + 1), o = [], l = null; P.forEach(function (q, i) { if (!l || i === P.length - 1 || Math.abs(q[0] - l[0]) + Math.abs(q[1] - l[1]) > e) { o.push(q[0], q[1]); l = q; } }); LINE.push(o); }
-  })();
+    return LINE;
+  });
   // which ways of changing colours does this browser know? Tried once on a tiny canvas; without them the map is only covered with a dark tint
   var MODES = null;
   function modes() {
@@ -167,8 +167,9 @@
     function px(a, o) { return [(mx(o) - cx) * sc() + W / 2, (my(a) - cy) * sc() + H / 2]; }
     function key(t) { return t[0] + ':' + t[2]; }
     function name(i) { if (i < 0) return ''; var n = R.s[i][0], S = T.st; return S ? (Array.isArray(S) ? S[i] : S[n]) || n : n; }
-    function kind(k) { return T.type ? T.type[k === DY ? 3 : k === 4 ? 2 : k ? 1 : 0] : TYPE[k]; }
-    function trip(t, to) { return fill(T.to, kind(t), name(to)); }
+    function kind(k, no) { return k === EMPTY ? T.empty : ((T.type || TYPE)[k] || '') + (no && k !== DY ? ' ' + no : ''); }
+    function trip(t, to, no) { return t === EMPTY ? T.empty : fill(T.to, kind(t, no), name(to)); }
+    function plat(n) { return n ? ', ' + fill(T.gl, n) : ''; }
     function wait(s) { if (s < 30) return T.now; var m = Math.max(1, Math.round(s / 60)); return fill(T.in, m < 60 ? fill(T.min, m) : fill(T.h, Math.floor(m / 60), two(m % 60))); }
     var clockAt=0, clockValue;
     function clock(s) { var t, now=Date.now(); try {
@@ -239,9 +240,11 @@
         for (i = 1; i < 8 && Z - i >= 5; i++) { f = Math.pow(2, i); var px_ = Math.floor(x / f), py_ = Math.floor(y / f); t = tile(Z - i, px_, py_, false); if (t) { g.drawImage(skin(t), (x - px_ * f) * 256 / f, (y - py_ * f) * 256 / f, 256 / f, 256 / f, X, Y, s + 0.6, s + 0.6); break; } }
         for (i = 2; i > 0; i--) { f = Math.pow(2, i); if (Z + i <= 18) for (a = 0; a < f; a++) for (b = 0; b < f; b++) { t = tile(Z + i, x * f + a, y * f + b, false); if (t) g.drawImage(skin(t), X + a * s / f, Y + b * s / f, s / f + 0.6, s / f + 0.6); } }
       }
-      routeSegments.length=0; var L = LINE[Math.max(0, Math.min(LINE.length - 1, Math.floor((z - 5) / 2)))], on = false, ax = 0, ay = 0, bx, by; m = OVER + u; g.beginPath();
-      for (i = 0; i < L.length; i += 2) { bx = L[i] * S + ox; by = L[i + 1] * S + oy; if (i) { if (Math.max(ax, bx) < -m || Math.min(ax, bx) > W + m || Math.max(ay, by) < -m || Math.min(ay, by) > H + m) on = false; else { routeSegments.push(ax,ay,bx,by); if (!on) g.moveTo(ax, ay); g.lineTo(bx, by); on = true; } } ax = bx; ay = by; }
-      g.lineJoin = 'round'; g.lineWidth = u * 0.5; g.strokeStyle = C.rim; g.stroke(); g.lineWidth = u * 0.25; g.strokeStyle = C.line; g.stroke();
+      routeSegments.length=0; m = OVER + u; g.lineJoin = 'round';
+      for (var w = 0; w < 4; w++) {          // the edge of both lines first, then their colours
+      var A = LINES[w % 2], L = A[Math.max(0, Math.min(A.length - 1, Math.floor((z - 5) / 2)))], on = false, ax = 0, ay = 0, bx, by; g.beginPath();
+      for (i = 0; i < L.length; i += 2) { bx = L[i] * S + ox; by = L[i + 1] * S + oy; if (i) { if (Math.max(ax, bx) < -m || Math.min(ax, bx) > W + m || Math.max(ay, by) < -m || Math.min(ay, by) > H + m) on = false; else { if (w < 2) routeSegments.push(ax,ay,bx,by); if (!on) g.moveTo(ax, ay); g.lineTo(bx, by); on = true; } } ax = bx; ay = by; }
+      g.lineWidth = u * (w < 2 ? 0.5 : 0.25); g.strokeStyle = w < 2 ? C.rim : w < 3 ? C.line : C.line2; g.stroke(); }
       for (i = 0; i < R.s.length; i++) { q = px(R.s[i][1], R.s[i][2]); if (q[0] < -99 || q[1] < -99 || q[0] > W + 99 || q[1] > H + 99) continue; var sl = station === i; dot(q[0], q[1], u * (sl ? 0.62 : 0.42), sl ? C.stR : C.st, sl ? C.st : C.stR, u * 0.16); }
       base = [cx, cy, z]; sweep();
     }
@@ -301,7 +304,7 @@
       }
     }
     function names(u){
-      var used=[],points=[],rank=[0,34,16,12,27,21,15,7,33,23,9,30,2,19,17,3,14,10,5,4,1,6,18,8,11,13,20,29,22,28,24,32,31,25,26];
+      var used=[],points=[],rank=[0,34,16,12,27,21,15,7,36,33,23,9,30,2,19,17,3,14,10,5,4,1,6,18,8,11,13,20,29,22,28,24,32,31,25,26,35];
       stationBoxes=[]; placed=[]; g=gt; labelAt=Date.now(); relabel=false; hasConflict=false;
       var br=map.getBoundingClientRect ? map.getBoundingClientRect():null;
       if(br && br.width && br.height) [ctl,full,zoomBox,ban,att,scale].forEach(function(e){
@@ -321,7 +324,7 @@
           used.push(box(px(t[3],t[4]),r*2.15+u*.22));
         });
       }
-      var limit=z<7?6:z<8?10:z<9?15:35;
+      var limit=z<7?6:z<8?10:z<9?15:99;
       rank=rank.slice(0,limit);
       if(station>=0){rank=rank.filter(function(i){return i!==station;});rank.unshift(station);}
       rank.forEach(function(i){
@@ -355,9 +358,9 @@
       while (rows.length > spec.length) body.removeChild(rows.pop().e); if (top !== null) body.scrollTop = top;
     }
     function row(p, color, big, small, right, rs, f) { spec.push({ k: 'row', t: [big, small, right, rs || ''], c: color, f: f || null }); }
-    function where(t) { return t[9] >= 0 ? fill(T.at, name(t[9])) : t[6] + ' km/h' + (t[10] >= 0 ? ', ' + name(t[10]) + ' ' + wait(t[11]) : '') + (t[8] ? ', ' + T.tun : ''); }
+    function where(t) { return t[9] >= 0 ? fill(T.at, name(t[9])) + plat(t[14]) : t[6] + ' km/h' + (t[10] >= 0 ? ', ' + name(t[10]) + ' ' + wait(t[11]) : '') + (t[8] ? ', ' + T.tun : ''); }
     function choice(big, on, f) { row(body, on ? C.grn : 'transparent', big, '', '', on ? T.sel : '', f); }
-    function trainRow(t) { var d = km(latest.cam, [t[3], t[4]]); row(body, t[1] === DY ? C.tcol[DY] : C.col[t[0]], trip(t[1], t[12]), where(t), (d < 10 ? d.toFixed(1) : Math.round(d)) + ' km', t[7] ? T.shown : '', function () { pickTrain(t, true); });
+    function trainRow(t) { var d = km(latest.cam, [t[3], t[4]]); row(body, t[1] === DY ? C.tcol[DY] : C.col[t[0]], trip(t[1], t[12], t[13]), where(t), (d < 10 ? d.toFixed(1) : Math.round(d)) + ' km', t[7] ? T.shown : '', function () { pickTrain(t, true); });
       spec[spec.length-1].active=key(t)===sel;
     }
     function panel(force) {
@@ -379,16 +382,16 @@
         text('tkd-h2',awards[lang][0]);
         row(body,'#efbf36','Doctor Yellow',fill(T.dyNum,seenN),awardTitle(),'',openBadge);return;
       }
-      if (view === 'stations') { R.s.forEach(function (s, i) { row(body, C.ink, name(i), T.board, latest ? Math.round(km(latest.cam, [s[1], s[2]])) + ' km' : '', '', function () { pickStation(i, true); }); }); return; }
+      if (view === 'stations') { R.s.forEach(function (s, i) { if (!i || s[0] === 'Ueno') text('tkd-h2', i ? 'Tohoku Shinkansen' : 'Tokaido + Sanyo Shinkansen', i ? C.line2 : C.line); row(body, C.ink, name(i), T.board, latest ? Math.round(km(latest.cam, [s[1], s[2]])) + ' km' : '', '', function () { pickStation(i, true); }); }); return; }
       if (view === 'station') {
         text('tkd-h1', name(station)); text('tkd-sub', T.board + (clock(0) ? ' \u00b7 ' + T.local + ' ' + clock(0) : '')); if (!latest || latest.s !== station || !Array.isArray(latest.b)) return;
-        [0, 1].forEach(function (d) { var L = latest.b.filter(function (x) { return x[0] === d && !x[5] && !x[6]; }), E = latest.b.filter(function (x) { return x[0] === d && !x[5] && x[6]; }), P = latest.b.filter(function (x) { return x[0] === d && x[5] && x[1] !== DY; }), Y = latest.b.filter(function (x) { return x[0] === d && x[5] && x[1] === DY; }); if (!L.length && !E.length && !P.length && !Y.length) return; text('tkd-h2', d ? T.toT : T.toO, C.col[d]);
-          L.concat(E).slice(0, 5).forEach(function (x) { var at = x[3] <= 0; row(body, C.tcol[x[1]], trip(x[1], x[2]), x[6] ? T.term : at ? T.stand : T.arr + ' ' + clock(x[3]), x[6] ? wait(x[3]) : at ? T.dep + ' ' + wait(x[4]) : wait(x[3]), x[6] ? '' : T.dep + ' ' + clock(x[4])); });
-          if (P.length) text('tkd-pass', kind(P[0][1]) + ' ' + T.pass + ', ' + wait(Math.max(0, P[0][3]))); if (Y.length) row(body, C.tcol[DY], trip(DY, Y[0][2]), T.pass, wait(Math.max(0, Y[0][3])), clock(Y[0][3])); });
+        (station === R.s.length - 1 ? [3, 2] : [0, 2, 1, 3]).forEach(function (d) { var L = latest.b.filter(function (x) { return x[0] === d && !x[5] && !x[6]; }), E = latest.b.filter(function (x) { return x[0] === d && !x[5] && x[6]; }), P = latest.b.filter(function (x) { return x[0] === d && x[5] && x[1] !== DY; }), Y = latest.b.filter(function (x) { return x[0] === d && x[5] && x[1] === DY; }); if (!L.length && !E.length && !P.length && !Y.length) return; text('tkd-h2', d === 2 ? T.toM : d ? T.toT + (d > 2 ? ' (Tohoku)' : '') : T.toO, C.col[d]);
+          L.concat(E).slice(0, 5).forEach(function (x) { var at = x[3] <= 0; row(body, C.tcol[x[1]], trip(x[1], x[2], x[7]), (x[6] ? T.term : at ? T.stand : T.arr + ' ' + clock(x[3])) + plat(x[8]), x[6] ? wait(x[3]) : at ? T.dep + ' ' + wait(x[4]) : wait(x[3]), x[6] ? '' : T.dep + ' ' + clock(x[4])); });
+          if (P.length) text('tkd-pass', kind(P[0][1], P[0][7]) + ' ' + T.pass + ', ' + wait(Math.max(0, P[0][3]))); if (Y.length) row(body, C.tcol[DY], trip(DY, Y[0][2]), T.pass, wait(Math.max(0, Y[0][3])), clock(Y[0][3])); });
         return;
       }
       if (!latest || !latest.t.length) { if (sel) { sel=null; follow=false; view='trains'; upd(); } text('tkd-empty', T.pick); return; }
-      if (view === 'train') { var t = train(); if (t) { text('tkd-speed', t[6] + ' km/h'); text('tkd-h1', trip(t[1], t[12]), t[1] === DY ? '' : C.col[t[0]]); text('tkd-sub', (t[9]>=0 ? where(t) : (t[10]>=0 ? name(t[10])+' '+wait(t[11]) : '') + (t[8]?' · '+T.tun:'')) + (t[7] ? ' \u00b7 ' + T.shown : '')); if (t[1] === DY) { text('tkd-pic', '');
+      if (view === 'train') { var t = train(); if (t) { text('tkd-speed', t[6] + ' km/h'); text('tkd-h1', trip(t[1], t[12], t[13]), t[1] === DY ? '' : C.col[t[0]]); text('tkd-sub', (t[0]>1 ? (t[15] ? 'H5' : 'E5')+' \u00b7 ' : '') + (t[9]>=0 ? where(t) : (t[10]>=0 ? name(t[10])+' '+wait(t[11])+plat(t[14]) : '') + (t[8]?' · '+T.tun:'')) + (t[7] ? ' \u00b7 ' + T.shown : '')); if (t[1] === DY) { text('tkd-pic', '');
         row(body,'#efbf36',awards[lang][0],fill(T.dyNum,seenN),awardTitle(),'',openBadge); text('tkd-luck', T.dyLuck); if(!seenN) text('tkd-num',T.dyNone); } } else { sel = null; follow = false; view = 'trains'; upd(); } }
       if (view === 'trains') { var Q = sorted().filter(function (t) { return t[1] === DY; }); if (Q.length) { text('tkd-h2', T.dyRun); Q.forEach(trainRow); } }
       text('tkd-h2', T.near); sorted().filter(function (t) { return t[1] !== DY || view !== 'trains'; }).slice(0, 14).forEach(trainRow);

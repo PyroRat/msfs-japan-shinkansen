@@ -1,13 +1,33 @@
 """Models of Omiya station ->  python omiya_models.py OUT   (26 models TKD_Omiya_*). Places and heights: omiya.py, textures: omiya_tex.py"""
 import sys,os,numpy as np,shapely
 import imodels as I, omiya as S
-from station import Mesh,Yard,lin,bil,write,daylight
+sys.path.insert(0,'..'); from station import Mesh,Yard,lin,bil,write,daylight,lights
 OUT=sys.argv[1]; GND,JR,Z,TOP,PH=S.GND,S.JR,S.Z,S.TOP,I.PH; WE,EE=S.WE,S.EE; CE=Z+7.2; UP=(0,0,1); DN=(0,0,-1)      # CE: ceiling above the Shinkansen
-SY=Yard(S.SHIN,S.SPF,yr=(-130,60),cover=[S.HALL],gap=1.78); JY=Yard(S.JRT,S.JPF,yr=(-170,-25),cover=S.OVER); JY.lay(S.FIELD); FL=JR+6.9                # underside of the buildings above the conventional lines
+SY=Yard(S.SHIN,S.SPF,yr=(-200,60),cover=[S.HALL],gap=1.87,snap=1.3); JY=Yard(S.JRT,S.JPF,yr=(-170,-25),cover=S.OVER); JY.lay(S.FIELD); FL=JR+6.9                # underside of the buildings above the conventional lines
 FAR=(60,30,12.5,12.5)
 def bands(o,ss,lo,hi,z,tile,out,w): # level area between two curves, tiles about w wide
     n=max(1,int(round(np.mean(hi-lo)/w)))
     for k in range(n): o.strip(ss,lo+(hi-lo)*k/n,z,lo+(hi-lo)*(k+1)/n,z,tile,out)
+PAINT=('white','white','white','metal','metal','black','black','grey','blue','brown')
+def car(o,s,y,w,z,kind,c):
+    """parked car, nose towards w along y; kind 0 saloon, 1 small van, 2 van"""
+    L,B,h,a0,a1,b0,b1,H=((2.2,.86,.84,-1.75,.95,-1.15,.3,1.42),(1.7,.74,.9,-1.66,1.05,-1.55,.6,1.72),(2.3,.88,1.,-2.25,1.45,-2.1,.85,1.85))[kind]; f=lambda v:y+w*v; b=sorted((f(-L),f(L)))
+    o.box(s-B,s+B,*b,z+.28,z+(h if o.d else H-.25),c,skip='-z')
+    if o.d<1: return
+    if o.d>=2:
+        for v in(-L*.62,L*.62): q=sorted((f(v-.32),f(v+.32))); o.box(s-B-.02,s+B+.02,*q,z,z+.62,'black',skip='-z+z')
+    k=.14; lo=[(s-B+.03,f(a0),z+h),(s+B-.03,f(a0),z+h),(s+B-.03,f(a1),z+h),(s-B+.03,f(a1),z+h)]; up=[(s-B+k,f(b0),z+H),(s+B-k,f(b0),z+H),(s+B-k,f(b1),z+H),(s-B+k,f(b1),z+H)]
+    for i,n in enumerate(((0,-w,.3),(1,0,.2),(0,w,.5),(-1,0,.2))): j=(i+1)%4; o.face([up[i],up[j],lo[j],lo[i]],'black',n)      # windows all round
+    o.face(up,c,UP)
+def cars(o,cell):
+    """cars in the painted bays: the tile 'north' has 2 x 16 bays of 2.5 m on 40 m x 15 m"""
+    s2=np.array(cell); E,W_=EE(s2),WE(s2); n=max(1,int(round(np.mean(W_-E)/14.6)))
+    for k in range(n):
+        R=np.random.default_rng([int(s2[0])+1000,k])
+        for row,v in((0,2.5),(1,12.35)):
+            for j in range(16):
+                r=R.random(5); u=(j*2.5+1.25+.05)/40; s=s2[0]+(s2[1]-s2[0])*u; e,g=np.interp(s,s2,E),np.interp(s,s2,W_); y=e+(g-e)*(k+v/15)/n
+                if r[0]<.64: car(o,s+(r[3]-.5)*.2,y+(r[4]-.5)*.3,(1 if row else -1)*(1 if r[1]<.3 else -1),TOP,int(np.searchsorted((.5,.82),r[2])),PAINT[int(R.integers(len(PAINT)))])
 # ---------------------------------------------------------------- building over the Shinkansen tracks
 def hall(o,s0,s1,park):
     """shell: walls, roof with parapet; park: stretch of the car park"""
@@ -18,7 +38,7 @@ def hall(o,s0,s1,park):
     a,b=park; s2=lin(a,b,40); bands(o,s2,EE(s2),WE(s2),TOP,'north',UP,14.6)
     if o.d>=2:
         for s in np.arange(a+15,b-10,30.):
-            for v in(-15.,0.,15.): o.box(s-.08,s+.08,v-.08,v+.08,TOP,TOP+5.5,'metal',skip='-z'); o.box(s-.15,s+.15,v-.9,v+.9,TOP+5.4,TOP+5.55,'white')
+            for v in(-15.,0.,15.): o.box(s-.08,s+.08,v-.08,v+.08,TOP,TOP+5.5,'metal',skip='-z'); o.box(s-.15,s+.15,v-.9,v+.9,TOP+5.4,TOP+5.55,'white'); o.face([(s-.14,v-.88,TOP+5.39),(s+.14,v-.88,TOP+5.39),(s+.14,v+.88,TOP+5.39),(s-.14,v+.88,TOP+5.39)],'signs',DN,[(.03,.2),(.15,.2),(.15,.8),(.03,.8)])      # the lit glass: a white part of the sign tile
 def end(o,s,w):
     """end of the building: the trains run in below the front"""
     a,b=float(EE(s)),float(WE(s)); o.wall((s,a),(s,b),CE-.5,TOP,'louver',12,(w,0,0)); o.wall((s,a),(s,b),GND-2,Z-.25,'conc',12,(w,0,0),(0,.5))
@@ -55,7 +75,9 @@ def inside(o,s0,s1,p0,p1):
                 k=int(round((s+180)/12.5))
                 if k%3==0:
                     for q in(1,-1): x=s+5+q*.06; p=[(x,m-2,Z+4.6),(x,m+2,Z+4.6),(x,m+2,Z+3.9),(x,m-2,Z+3.9)]; o.face(p,'signs',(q,0,0),[(0,0),(1,0),(1,1),(0,1)] if q>0 else [(1,0),(0,0),(0,1),(1,1)])
-                elif k%3==1 and y1-y0>8: o.box(s+2,s+10,m-1.3,m+1.3,Z+PH,Z+PH+2.6,'glass',top='white')      # shops and waiting rooms
+                elif k%3==1 and y1-y0>8:                                                 # waiting rooms: a wall up to the knee, panes, a white edge
+                    o.box(s+2,s+10,m-1.3,m+1.3,Z+PH,Z+PH+.7,'grey',skip='+z-z'); o.box(s+2,s+10,m-1.3,m+1.3,Z+PH+2.3,Z+PH+2.7,'white',skip=''); t=np.array([s+2,s+10]); z0,z1=Z+PH+.7,Z+PH+2.3
+                    for q in(1,-1): o.strip(t,m+q*1.3,z1,m+q*1.3,z0,'glass',(0,q,0),(.127,.247),(.13,.87)); x=s+6+q*4; o.face([(x,m-1.3,z1),(x,m+1.3,z1),(x,m+1.3,z0),(x,m-1.3,z0)],'glass',(q,0,0),[(.25,.127),(.5,.127),(.5,.247),(.25,.247)])
                 else: o.box(s+4,s+5,m-.9,m+.9,Z+PH,Z+PH+1.9,'blue')
 # ---------------------------------------------------------------- viaduct in front of and behind the building
 def deck(o,s0,s1):
@@ -68,7 +90,7 @@ def deck(o,s0,s1):
         for v in np.linspace(y0,y1,n+1): o.box(s-.55,s+.55,v-.55,v+.55,GND-1.5,Z-2.1,'conc',skip='+z-z')
         if o.d>=2: o.box(s-.5,s+.5,y0,y1,Z-3.2,Z-2.05,'conc',skip='+z')
     SY.ribbon(o,s0,s1,Z)
-    if o.d>=1: SY.gantries(o,[s for s in np.arange(-580,480,40.) if s0<=s<s1 and not -185<s<255],Z,Z-.25,lambda s:float(S.DW(s))-.5)
+    if o.d>=1: SY.gantries(o,[s for s in np.arange(-820,480,40.) if s0<=s<s1 and not -185<s<255],Z,Z-.25,lambda s:float(S.DW(s))-.5)
     for s,w in((S.DS[0],-1),(S.DS[-1],1)):
         if s in(s0,s1): o.wall((s,float(S.DE(s))),(s,float(S.DW(s))),GND-1.5,Z-.24,'conc',12,(w,0,0),(0,.5))
 def deck_n0(o): deck(o,S.S1,290); SY.platforms(o,S.S1,290,Z,PH)
@@ -124,15 +146,28 @@ def ramp(o):
         for k in np.linspace(k0,int(n*.63),9).astype(int): x,y=P[k]; o.box(x-.45,x+.45,y-.45,y+.45,GND-1,z[k]-.9,'conc',skip='+z-z')
     c=[(213,27),(250,26),(250,50.5),(216,52.5)]; h=GND+14; o.prism(c,GND-1.5,h,'office',25,'roofw',(1,1),vr=(0,.6))
     if o.d>=1: o.patch([(232,28,h+.1),(249,28,h+.1),(249,37,h+.1),(232,37,h+.1)],'hvac',UP)
-INSIDE=dict(Inside_S=lambda o:inside(o,S.S0,-50,-180,-50),Inside_C=lambda o:inside(o,-50,72,-50,72),Inside_N=lambda o:inside(o,72,S.S1,72,S.S1))
-FN=dict(Hall_S=hall_s,Hall_C=hall_c,Hall_N=hall_n,**INSIDE,**{f'Deck_S{k}':lambda o,k=k:deck(o,max(-279-108*k,S.DS[0]),-171-108*k) for k in range(4)},Deck_N0=deck_n0,Deck_N1=lambda o:deck(o,290,385),Deck_N2=lambda o:deck(o,385,S.DS[-1]),
+PARK=S.PARK; INSIDE=dict(Inside_S=lambda o:inside(o,S.S0,-50,-180,-50),Inside_C=lambda o:inside(o,-50,72,-50,72),Inside_N=lambda o:inside(o,72,S.S1,72,S.S1))
+FN=dict(**{f'Cars_{k}':lambda o,c=c:cars(o,c) for k,c in enumerate(S.CELLS)},Hall_S=hall_s,Hall_C=hall_c,Hall_N=hall_n,**INSIDE,**{f'Deck_S{k}':lambda o,k=k:deck(o,max(-279-108*k,S.DS[0]),-171-108*k) for k in range(7)},Deck_N0=deck_n0,Deck_N1=lambda o:deck(o,290,385),Deck_N2=lambda o:deck(o,385,S.DS[-1]),
  Field_1=lambda o:field(o,-330,-170),Field_2=lambda o:field(o,-170,-10),Field_3=lambda o:field(o,-10,150),Field_4=lambda o:field(o,150,300),
  Platforms_S=lambda o:JY.platforms(o,-170,-60,JR,PH),Platforms_M=lambda o:JY.platforms(o,-60,60,JR,PH),Platforms_N=lambda o:JY.platforms(o,60,303,JR,PH),Block=block,Concourse_S=conc_s,Concourse_N=conc_n,East=east,Lumine=lumine,Ramp=ramp)
 assert set(FN)==set(S.PART)
+def lamps(n):
+    """places (s, y, height) of the street lights inside a model: below the ceiling over the platforms, on the masts of the car park, below the roofs of the conventional platforms"""
+    L=[]; span=dict(Inside_S=(S.S0,-50),Inside_C=(-50,72),Inside_N=(72,S.S1),Platforms_S=(-170,-60),Platforms_M=(-60,60),Platforms_N=(60,303)).get(n)
+    if n in INSIDE or n.startswith('Platforms_'):
+        Y,z,st=(SY,CE-.25,15.) if n in INSIDE else (JY,JR+PH+3.1,25.)
+        for k,(_,g,e) in enumerate(Y.P):
+            for s in np.arange(np.ceil(span[0]/st)*st+2+k%2*st/2,span[1],st):
+                if len(e)>1 and e[0,0]+4<s<e[-1,0]-12: L.append((s,(np.interp(s,e[:,0],e[:,1])+np.interp(s,e[:,0],e[:,2]))/2,z))
+    if n in PARK:
+        for s in np.arange(PARK[n][0]+15,PARK[n][1]-10,30.): L+=[(s+.4,v,TOP+5.3) for v in(-15.,0.,15.)]
+    return L
 def job(n):
     def w(path,*a):
-        write(path,*a,'OMY','Field|Deck|Ramp')
+        write(path,*a,'OMY','Field|Deck|Ramp|Cars')
         if n in INSIDE: daylight(path)
+        P=lamps(n)
+        if P and not path.endswith('LOD03'): lights(path,[Mesh(S.PLAN,S.PART[n],3).t([p])[0] for p in P],9000 if n in PARK else 7000)
     def f(d): o=Mesh(S.PLAN,S.PART[n],d); FN[n](o); return o.m
     I.write=w; I.export('TKD_Omiya_'+n,f,[24,6,1.8,.3],out=OUT)
 def check():
@@ -146,6 +181,6 @@ def check():
 if __name__=='__main__':
     import multiprocessing as M
     os.makedirs(OUT,exist_ok=True)
-    with M.get_context('fork').Pool() as P: P.map(job,FN,1)
+    with M.get_context('fork' if 'fork' in M.get_all_start_methods() else 'spawn').Pool(min(8,os.cpu_count())) as P: P.map(job,FN,1)
     check()
     r=sum(len(open(f'{OUT}/TKD_Omiya_{n}.xml').read())>0 for n in FN); print(r,'models')

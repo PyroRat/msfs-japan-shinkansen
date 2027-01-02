@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo>
+	<LODS>
+		<LOD minSize="12" ModelFile="E5_Leaf1_Car10_LOD00.gltf"/>
+		<LOD minSize="1.5" ModelFile="E5_Leaf1_Car10_LOD01.gltf"/>
+	</LODS>
+</ModelInfo>

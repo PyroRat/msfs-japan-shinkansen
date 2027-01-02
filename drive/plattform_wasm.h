@@ -21,8 +21,9 @@ using std::isspace;
 static double wall(){ static double t0=-1; timespec t; clock_gettime(CLOCK_MONOTONIC,&t); double x=t.tv_sec+t.tv_nsec*1e-9; if(t0<0)t0=x; return x-t0; }
 static inline void Sleep(int){}
 // data files are part of the module, so there is nothing to find or open at run time
-extern "C" { extern const char datei_strecke[],datei_strecke_ende[],datei_bahnhof[],datei_bahnhof_ende[]; }
+extern "C" { extern const char datei_strecke[],datei_strecke_ende[],datei_bahnhof[],datei_bahnhof_ende[],datei_gleise[],datei_gleise_ende[],datei_fahrplan[],datei_fahrplan_ende[]; }
 static std::istringstream openData(const char*n){ std::string s=n; if(s=="n700s_route.bin")return std::istringstream(std::string(datei_strecke,datei_strecke_ende)); if(s=="n700s_bahnhof.txt")return std::istringstream(std::string(datei_bahnhof,datei_bahnhof_ende));
+    if(s=="n700s_gleise.bin")return std::istringstream(std::string(datei_gleise,datei_gleise_ende)); if(s=="n700s_fahrplan.txt")return std::istringstream(std::string(datei_fahrplan,datei_fahrplan_ende));
     std::string t; if(FILE*f=fopen(("\\work\\"+s).c_str(),"rb")){ char b[1024]; size_t k; while((k=fread(b,1,sizeof b,f))>0)t.append(b,k); fclose(f); } return std::istringstream(t); }
 static FILE*logFile=0;                                      // \work\n700s.log in the storage folder of the package, plus the console of the simulator
 static void say(bool win,const char*f,...){ char b[1024]; va_list a; va_start(a,f); vsnprintf(b,sizeof b,f,a); va_end(a); if(win)fprintf(stderr,"[N700S] %s",b); static int lines=0; if(logFile&&lines++<20000){ time_t t=time(0); tm*g=gmtime(&t); if(g)fprintf(logFile,"%02d:%02d:%02d ",g->tm_hour,g->tm_min,g->tm_sec); fputs(b,logFile); fflush(logFile); } }

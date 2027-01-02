@@ -1,0 +1,794 @@
+# made by "ansagen_elevenlabs.py zuege", frequent ones first
+gleis 1
+gleis 2
+gleis 3
+gleis 4
+gleis 5
+gleis 6
+gleis 7
+gleis 11
+gleis 12
+gleis 13
+gleis 14
+gleis 15
+gleis 16
+gleis 17
+gleis 18
+gleis 19
+gleis 20
+gleis 21
+gleis 22
+gleis 23
+gleis 24
+gleis 25
+gleis 26
+gleis 27
+ziel tokyo
+ziel shinosaka
+ziel hakata
+ziel okayama
+ziel nagoya
+ziel omiya
+ziel hiroshima
+ziel mishima
+ziel shizuoka
+ziel fukuyama
+ziel himeji
+ziel hamamatsu
+ziel mihara
+ziel kokura
+ziel shinshimonoseki
+ziel shinyamaguchi
+halt aioi
+halt asa
+halt atami
+halt fukuyama
+halt gifuhashima
+halt hamamatsu
+halt higashihiroshima
+halt himeji
+halt hiroshima
+halt kakegawa
+halt kokura
+halt kyoto
+halt maibara
+halt mihara
+halt mikawaanjo
+halt mishima
+halt nagoya
+halt nishiakashi
+halt odawara
+halt okayama
+halt shinagawa
+halt shinfuji
+halt shiniwakuni
+halt shinkobe
+halt shinkurashiki
+halt shinonomichi
+halt shinosaka
+halt shinshimonoseki
+halt shinyamaguchi
+halt shinyokohama
+halt shizuoka
+halt tokuyama
+halt toyohashi
+letzter aioi
+letzter atami
+letzter fukuyama
+letzter gifuhashima
+letzter higashihiroshima
+letzter himeji
+letzter kakegawa
+letzter kokura
+letzter kyoto
+letzter mikawaanjo
+letzter nishiakashi
+letzter okayama
+letzter shinagawa
+letzter shinfuji
+letzter shiniwakuni
+letzter shinkobe
+letzter shinkurashiki
+letzter shinonomichi
+letzter tokuyama
+letzter toyohashi
+letzter ueno
+stunde 6
+stunde 7
+stunde 8
+stunde 9
+stunde 10
+stunde 11
+stunde 12
+stunde 13
+stunde 14
+stunde 15
+stunde 16
+stunde 17
+stunde 18
+stunde 19
+stunde 20
+stunde 21
+stunde 22
+stunde 23
+zug hikari 700
+zug kodama 941
+zug kodama 945
+zug kodama 947
+zug kodama 949
+zug kodama 961
+zug kodama 965
+zug kodama 967
+zug kodama 940
+zug kodama 942
+zug kodama 954
+zug kodama 956
+zug kodama 958
+zug kodama 960
+zug kodama 962
+zug kodama 966
+zug kodama 970
+zug hikari 681
+zug kodama 803
+zug kodama 807
+zug kodama 811
+zug kodama 815
+zug kodama 819
+zug kodama 823
+zug kodama 827
+zug kodama 831
+zug kodama 835
+zug kodama 839
+zug kodama 855
+zug kodama 808
+zug kodama 812
+zug kodama 816
+zug kodama 820
+zug kodama 824
+zug kodama 828
+zug kodama 832
+zug kodama 836
+zug kodama 840
+zug kodama 844
+zug kodama 848
+zug kodama 852
+zug kodama 937
+zug kodama 931
+zug kodama 933
+zug kodama 935
+zug hikari 705
+zug kodama 943
+zug hikari 707
+zug hikari 709
+zug hikari 713
+zug kodama 951
+zug kodama 953
+zug hikari 717
+zug kodama 955
+zug hikari 719
+zug kodama 957
+zug hikari 721
+zug kodama 959
+zug kodama 938
+zug kodama 800
+zug kodama 944
+zug hikari 702
+zug kodama 946
+zug hikari 704
+zug kodama 948
+zug hikari 706
+zug kodama 950
+zug kodama 952
+zug hikari 710
+zug hikari 714
+zug hikari 716
+zug hikari 718
+zug kodama 964
+zug kodama 974
+zug kodama 801
+zug hikari 731
+zug hikari 701
+zug kodama 805
+zug hikari 703
+zug kodama 809
+zug kodama 813
+zug kodama 817
+zug kodama 821
+zug hikari 711
+zug kodama 825
+zug kodama 829
+zug hikari 715
+zug kodama 833
+zug kodama 837
+zug kodama 841
+zug kodama 843
+zug kodama 845
+zug kodama 847
+zug kodama 849
+zug kodama 851
+zug kodama 853
+zug kodama 857
+zug kodama 936
+zug kodama 802
+zug kodama 804
+zug kodama 806
+zug kodama 810
+zug kodama 814
+zug hikari 708
+zug kodama 818
+zug kodama 822
+zug hikari 712
+zug kodama 826
+zug kodama 830
+zug kodama 834
+zug kodama 838
+zug hikari 720
+zug kodama 842
+zug hikari 722
+zug kodama 846
+zug kodama 850
+zug kodama 854
+zug nozomi 1
+zug hikari 733
+zug kodama 865
+zug nozomi 3
+zug nozomi 5
+zug nozomi 7
+zug kodama 867
+zug kodama 939
+zug nozomi 9
+zug nozomi 11
+zug nozomi 13
+zug nozomi 15
+zug nozomi 17
+zug nozomi 19
+zug nozomi 21
+zug nozomi 23
+zug nozomi 25
+zug nozomi 27
+zug nozomi 29
+zug nozomi 31
+zug nozomi 33
+zug nozomi 35
+zug nozomi 37
+zug nozomi 39
+zug nozomi 41
+zug nozomi 43
+zug nozomi 45
+zug nozomi 47
+zug nozomi 49
+zug nozomi 51
+zug nozomi 53
+zug nozomi 55
+zug nozomi 57
+zug nozomi 59
+zug kodama 969
+zug kodama 973
+zug nozomi 2
+zug nozomi 4
+zug nozomi 6
+zug nozomi 8
+zug nozomi 10
+zug nozomi 12
+zug nozomi 14
+zug nozomi 16
+zug nozomi 18
+zug nozomi 20
+zug nozomi 22
+zug nozomi 24
+zug nozomi 26
+zug nozomi 28
+zug nozomi 30
+zug nozomi 32
+zug nozomi 34
+zug nozomi 36
+zug nozomi 38
+zug nozomi 40
+zug nozomi 42
+zug nozomi 44
+zug nozomi 46
+zug nozomi 48
+zug nozomi 50
+zug nozomi 52
+zug nozomi 54
+zug nozomi 56
+zug nozomi 58
+zug nozomi 60
+zug nozomi 62
+zug kodama 860
+zug kodama 862
+zug kodama 976
+zug nozomi 99
+zug hikari 735
+zug nozomi 75
+zug nozomi 77
+zug nozomi 79
+zug hikari 655
+zug nozomi 81
+zug hikari 659
+zug nozomi 83
+zug hikari 663
+zug hikari 680
+zug nozomi 76
+zug nozomi 78
+zug hikari 640
+zug nozomi 64
+zug kodama 863
+zug hikari 631
+zug nozomi 61
+zug nozomi 63
+zug nozomi 65
+zug nozomi 67
+zug nozomi 69
+zug nozomi 71
+zug nozomi 73
+zug hikari 657
+zug hikari 661
+zug nozomi 87
+zug nozomi 89
+zug kodama 911
+zug kodama 975
+zug nozomi 74
+zug hikari 634
+zug kodama 908
+zug kodama 934
+zug hikari 636
+zug kodama 914
+zug kodama 918
+zug nozomi 80
+zug nozomi 82
+zug nozomi 84
+zug nozomi 86
+zug nozomi 90
+zug nozomi 92
+zug nozomi 94
+zug nozomi 96
+zug nozomi 98
+zug nozomi 100
+zug nozomi 102
+zug nozomi 104
+zug kodama 864
+zug nozomi 101
+zug sakura 741
+zug sakura 743
+zug nozomi 103
+zug hikari 633
+zug sakura 745
+zug hikari 635
+zug sakura 749
+zug hikari 637
+zug sakura 751
+zug hikari 639
+zug sakura 753
+zug hikari 641
+zug sakura 755
+zug hikari 643
+zug hikari 645
+zug hikari 647
+zug hikari 649
+zug hikari 651
+zug sakura 765
+zug hikari 653
+zug nozomi 85
+zug sakura 773
+zug nozomi 91
+zug nozomi 95
+zug nozomi 70
+zug nozomi 72
+zug sakura 740
+zug hikari 638
+zug hikari 642
+zug nozomi 88
+zug hikari 644
+zug hikari 646
+zug sakura 748
+zug hikari 648
+zug hikari 650
+zug hikari 652
+zug hikari 654
+zug hikari 656
+zug sakura 760
+zug hikari 658
+zug sakura 762
+zug sakura 764
+zug hikari 660
+zug sakura 766
+zug sakura 768
+zug hikari 662
+zug sakura 770
+zug hikari 664
+zug nozomi 106
+zug nozomi 108
+zug hikari 668
+zug hikari 682
+zug kodama 875
+zug kodama 881
+zug sakura 747
+zug sakura 757
+zug sakura 759
+zug sakura 761
+zug sakura 763
+zug sakura 767
+zug nozomi 93
+zug kodama 909
+zug kodama 913
+zug nozomi 68
+zug nozomi 66
+zug kodama 932
+zug kodama 904
+zug kodama 912
+zug sakura 744
+zug sakura 746
+zug sakura 750
+zug sakura 752
+zug sakura 754
+zug sakura 756
+zug sakura 758
+zug kodama 876
+zug hikari 666
+zug mizuho 601
+zug mizuho 603
+zug mizuho 605
+zug mizuho 607
+zug mizuho 609
+zug mizuho 611
+zug kodama 963
+zug hikari 665
+zug hikari 669
+zug hikari 630
+zug hikari 632
+zug mizuho 600
+zug mizuho 602
+zug mizuho 604
+zug mizuho 606
+zug mizuho 608
+zug mizuho 612
+zug mizuho 614
+zug kodama 972
+zug nozomi 231
+zug sakura 401
+zug nozomi 317
+zug nozomi 237
+zug nozomi 327
+zug nozomi 329
+zug nozomi 241
+zug nozomi 339
+zug nozomi 245
+zug nozomi 343
+zug nozomi 247
+zug nozomi 249
+zug nozomi 353
+zug nozomi 251
+zug nozomi 253
+zug nozomi 255
+zug nozomi 373
+zug nozomi 379
+zug nozomi 257
+zug nozomi 393
+zug nozomi 397
+zug nozomi 259
+zug nozomi 407
+zug nozomi 261
+zug nozomi 427
+zug nozomi 263
+zug nozomi 265
+zug nozomi 267
+zug nozomi 269
+zug nozomi 271
+zug nozomi 275
+zug nozomi 277
+zug kodama 903
+zug nozomi 281
+zug nozomi 283
+zug kodama 905
+zug nozomi 285
+zug mizuho 615
+zug nozomi 287
+zug nozomi 507
+zug kodama 907
+zug nozomi 289
+zug kodama 971
+zug nozomi 291
+zug nozomi 517
+zug nozomi 293
+zug kodama 977
+zug kodama 915
+zug nozomi 230
+zug kodama 930
+zug nozomi 232
+zug kodama 900
+zug nozomi 308
+zug nozomi 310
+zug nozomi 234
+zug nozomi 236
+zug nozomi 316
+zug nozomi 238
+zug nozomi 240
+zug nozomi 322
+zug nozomi 242
+zug nozomi 328
+zug nozomi 244
+zug nozomi 334
+zug kodama 922
+zug nozomi 340
+zug nozomi 352
+zug nozomi 252
+zug nozomi 390
+zug nozomi 394
+zug nozomi 254
+zug nozomi 406
+zug nozomi 410
+zug nozomi 256
+zug nozomi 426
+zug nozomi 258
+zug nozomi 260
+zug nozomi 262
+zug nozomi 264
+zug nozomi 266
+zug nozomi 268
+zug nozomi 270
+zug nozomi 274
+zug nozomi 278
+zug mizuho 610
+zug nozomi 280
+zug nozomi 282
+zug nozomi 510
+zug kodama 968
+zug nozomi 111
+zug nozomi 119
+zug nozomi 127
+zug nozomi 135
+zug nozomi 147
+zug nozomi 116
+zug nozomi 118
+zug nozomi 126
+zug nozomi 128
+zug nozomi 132
+zug kodama 873
+zug kodama 861
+zug kodama 866
+zug sakura 408
+zug kodama 868
+zug nozomi 117
+zug nozomi 124
+zug kodama 889
+zug nozomi 288
+zug hikari 667
+zug nozomi 233
+zug nozomi 235
+zug nozomi 239
+zug nozomi 243
+zug nozomi 361
+zug tsubame 321
+zug nozomi 439
+zug nozomi 453
+zug nozomi 459
+zug nozomi 463
+zug nozomi 273
+zug nozomi 473
+zug nozomi 475
+zug nozomi 279
+zug nozomi 483
+zug nozomi 493
+zug nozomi 300
+zug kodama 902
+zug kodama 906
+zug kodama 910
+zug kodama 916
+zug kodama 920
+zug nozomi 246
+zug kodama 872
+zug nozomi 248
+zug nozomi 362
+zug nozomi 250
+zug nozomi 374
+zug nozomi 378
+zug nozomi 440
+zug nozomi 446
+zug nozomi 456
+zug nozomi 462
+zug nozomi 272
+zug nozomi 476
+zug nozomi 276
+zug kodama 880
+zug yamabiko 51
+zug yamabiko 201
+zug hayabusa 1
+zug yamabiko 203
+zug yamabiko 123
+zug hayabusa 101
+zug hayabusa 3
+zug yamabiko 125
+zug yamabiko 205
+zug hayabusa 103
+zug yamabiko 127
+zug nasuno 253
+zug hayabusa 7
+zug yamabiko 53
+zug hayabusa 71
+zug hayabusa 9
+zug nasuno 255
+zug yamabiko 55
+zug yamabiko 177
+zug yamabiko 133
+zug hayabusa 13
+zug yamabiko 207
+zug hayabusa 15
+zug yamabiko 57
+zug hayabusa 17
+zug yamabiko 135
+zug nasuno 257
+zug hayabusa 19
+zug yamabiko 59
+zug hayabusa 21
+zug yamabiko 137
+zug yamabiko 209
+zug hayabusa 23
+zug yamabiko 61
+zug nasuno 259
+zug hayabusa 25
+zug yamabiko 63
+zug yamabiko 141
+zug yamabiko 211
+zug hayabusa 27
+zug yamabiko 65
+zug hayabusa 29
+zug yamabiko 143
+zug nasuno 261
+zug hayabusa 31
+zug yamabiko 67
+zug yamabiko 145
+zug yamabiko 213
+zug hayabusa 33
+zug yamabiko 147
+zug hayabusa 105
+zug yamabiko 149
+zug nasuno 263
+zug hayabusa 35
+zug yamabiko 151
+zug nasuno 265
+zug hayabusa 107
+zug yamabiko 153
+zug nasuno 267
+zug hayabusa 37
+zug yamabiko 155
+zug yamabiko 217
+zug hayabusa 109
+zug nasuno 269
+zug yamabiko 157
+zug hayabusa 39
+zug yamabiko 219
+zug hayabusa 111
+zug nasuno 271
+zug yamabiko 69
+zug hayabusa 41
+zug nasuno 273
+zug yamabiko 221
+zug yamabiko 223
+zug nasuno 275
+zug nasuno 277
+zug nasuno 279
+zug nasuno 252
+zug nasuno 254
+zug nasuno 258
+zug nasuno 260
+zug nasuno 262
+zug yamabiko 202
+zug nasuno 264
+zug yamabiko 204
+zug hayabusa 102
+zug yamabiko 206
+zug yamabiko 122
+zug nasuno 268
+zug yamabiko 208
+zug yamabiko 126
+zug hayabusa 104
+zug yamabiko 50
+zug hayabusa 8
+zug yamabiko 128
+zug hayabusa 106
+zug hayabusa 10
+zug nasuno 270
+zug yamabiko 210
+zug yamabiko 130
+zug yamabiko 132
+zug hayabusa 108
+zug yamabiko 134
+zug hayabusa 14
+zug nasuno 274
+zug yamabiko 52
+zug yamabiko 138
+zug yamabiko 212
+zug yamabiko 54
+zug yamabiko 140
+zug hayabusa 18
+zug nasuno 276
+zug yamabiko 56
+zug yamabiko 142
+zug hayabusa 20
+zug yamabiko 214
+zug yamabiko 58
+zug hayabusa 22
+zug yamabiko 144
+zug hayabusa 24
+zug nasuno 278
+zug yamabiko 60
+zug hayabusa 26
+zug yamabiko 146
+zug hayabusa 28
+zug yamabiko 216
+zug yamabiko 62
+zug hayabusa 30
+zug yamabiko 150
+zug hayabusa 32
+zug nasuno 280
+zug yamabiko 64
+zug yamabiko 154
+zug hayabusa 110
+zug hayabusa 34
+zug nasuno 282
+zug hayabusa 36
+zug yamabiko 218
+zug yamabiko 156
+zug hayabusa 38
+zug yamabiko 66
+zug yamabiko 220
+zug yamabiko 68
+zug hayabusa 42
+zug yamabiko 222
+zug hayabusa 44
+zug yamabiko 70
+zug yamabiko 72
+zug nozomi 323
+zug nozomi 331
+zug nozomi 333
+zug nozomi 337
+zug nozomi 345
+zug nozomi 355
+zug nozomi 367
+zug nozomi 371
+zug nozomi 413
+zug nozomi 511
+zug nozomi 515
+zug nozomi 324
+zug nozomi 326
+zug nozomi 336
+zug nozomi 338
+zug nozomi 344
+zug nozomi 346
+zug kodama 924
+zug nozomi 358
+zug nozomi 366
+zug nozomi 368
+zug nozomi 514
+zug hikari 798
+zug kodama 877
+zug nozomi 548
+zug nozomi 626
+zug kodama 871
+zug kodama 883
+zug tsubame 302
+zug kodama 882
+zug kodama 884
+zug hayabusa 5
+zug yamabiko 131
+zug hayabusa 11
+zug hayabusa 43
+zug hayabusa 2
+zug hayabusa 4
+zug yamabiko 124
+zug hayabusa 6
+zug hayabusa 40
+zug nozomi 547
+zug nasuno 251
+zug hayabusa 45
+zug nasuno 256
+zug nasuno 266
+zug nasuno 272
+zug hayabusa 158
+zug hayabusa 50
+zug hayabusa 354
+zug kodama 879
+zug kodama 885
+zug kodama 870
+zug kodama 874

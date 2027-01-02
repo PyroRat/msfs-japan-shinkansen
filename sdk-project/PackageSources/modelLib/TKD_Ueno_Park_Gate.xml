@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{432b590e-ccde-5fb2-bb22-c953428bc096}">
+    <LODS>
+        <LOD minSize="24" ModelFile="TKD_Ueno_Park_Gate_LOD00.gltf"/>
+        <LOD minSize="6" ModelFile="TKD_Ueno_Park_Gate_LOD01.gltf"/>
+        <LOD minSize="1.8" ModelFile="TKD_Ueno_Park_Gate_LOD02.gltf"/>
+        <LOD minSize="0.3" ModelFile="TKD_Ueno_Park_Gate_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

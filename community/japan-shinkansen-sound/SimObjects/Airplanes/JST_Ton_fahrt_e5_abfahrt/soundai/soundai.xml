@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SoundInfo Version="0.1">
+  <WwisePackages><MainPackage Name="JST_fahrt_e5_abfahrt_AI" /></WwisePackages>
+  <AlwaysPlaySounds>
+    <Sound WwiseData="true" WwiseEvent="fahrt_e5_abfahrt" PositionX="0" PositionY="0" PositionZ="0"></Sound>
+  </AlwaysPlaySounds>
+</SoundInfo>

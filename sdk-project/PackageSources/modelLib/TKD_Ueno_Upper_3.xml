@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{a3576b50-c7db-5e21-a289-7d2151713100}">
+    <LODS>
+        <LOD minSize="24" ModelFile="TKD_Ueno_Upper_3_LOD00.gltf"/>
+        <LOD minSize="6" ModelFile="TKD_Ueno_Upper_3_LOD01.gltf"/>
+        <LOD minSize="3" ModelFile="TKD_Ueno_Upper_3_LOD02.gltf"/>
+        <LOD minSize="0.3" ModelFile="TKD_Ueno_Upper_3_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

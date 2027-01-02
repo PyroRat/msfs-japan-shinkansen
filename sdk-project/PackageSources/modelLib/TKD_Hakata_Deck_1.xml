@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{30a806f9-6d38-559a-95e0-7f38d66d036f}">
+    <LODS>
+        <LOD minSize="24" ModelFile="TKD_Hakata_Deck_1_LOD00.gltf"/>
+        <LOD minSize="6" ModelFile="TKD_Hakata_Deck_1_LOD01.gltf"/>
+        <LOD minSize="1.8" ModelFile="TKD_Hakata_Deck_1_LOD02.gltf"/>
+        <LOD minSize="0.3" ModelFile="TKD_Hakata_Deck_1_LOD03.gltf"/>
+    </LODS>
+</ModelInfo>

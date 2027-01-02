@@ -5,10 +5,10 @@ The simulator pulls everything inside a cut-out down to the ground. A house or b
 - a building that reaches only a little beyond the cut is taken out completely (buildings.pkl), so that no half of it remains."""
 import os,pickle,numpy as np,shapely
 import section as sec
-CORE={'station':18.4,'throat':0.,'portal':16.,'lowportal':6.6,'Viaduct':6.2,'Embankment':6.6}         # half widths; throat: follows the narrowing structure
-ROOM={'station':16.,'throat':10.,'portal':0.,'lowportal':8.,'Viaduct':8.,'Embankment':8.}              # so far a building may reach beyond the cut and still be taken out completely
+CORE={'station':18.4,'throat':0.,'portal':16.,'lowportal':6.6,'duct':6.6,'Viaduct':6.2,'Embankment':6.6}         # half widths; throat: follows the narrowing structure
+ROOM={'station':16.,'throat':10.,'portal':0.,'lowportal':8.,'duct':8.,'Viaduct':8.,'Embankment':8.}              # so far a building may reach beyond the cut and still be taken out completely
 # areas with photogrammetry in MSFS 2024 (World Update 20 and older): here also the terrain is shaped only below our own structure. lon0,lon1,lat0,lat1
-CITY=dict(tokyo=(139.08,139.80,35.21,35.70),kyoto=(135.70,135.80,34.95,35.02),osaka=(135.44,135.62,34.68,34.80),hiroshima=(132.38,132.53,34.35,34.45))
+CITY=dict(tokyo=(139.08,139.80,35.21,35.70),tokyo_north=(139.68,139.80,35.70,35.79),kyoto=(135.70,135.80,34.95,35.02),osaka=(135.44,135.62,34.68,34.80),hiroshima=(132.38,132.53,34.35,34.45))
 BIG=('motorway','trunk','primary','secondary','tertiary','monorail','standard_gauge'); STEP=2.
 AIR=6.                                                                            # the photogrammetry of a wall stands up to some metres beside its outline on the map: go that far into the free space behind the house (Shinagawa: with 1 m the whole facade stayed as a curtain).
 WIDE,MIN,FACADE=9.5,5.,1.   # open line: the cut takes the edge and the masts of the real viaduct with it (they stand up to 8 m from the middle and otherwise remain as spikes and a wavy wall); large houses stay whole, the cut ends FACADE in front of them, but at least MIN from the middle
@@ -26,8 +26,9 @@ def bridges(spans,END):
         if R and a-R[-1][1]<20: R[-1][1]=max(R[-1][1],b)
         else: R.append([a,b])
     return [(a,b) for a,b in R]
-def cuts(spans,at,taper,END,skip=(),deep=None):
-    """-> [polygon] ; spans [(s0,s1,kind)], at(s) -> xy, taper(a,b) -> half width of a throat, deep(s) -> (left, right) True where the ground beside the line is higher than the rails"""
+def cuts(spans,at,taper,END,skip=(),deep=None,high=None):
+    """-> [polygon] ; spans [(s0,s1,kind)], at(s) -> xy, taper(a,b) -> half width of a throat, deep(s) -> (left, right) True where the ground beside the line is higher than the rails, high(s) -> True on a viaduct high above the ground: there the edge of the real viaduct always goes, even if that takes a strip of a lower roof with it"""
+    hv=lambda x:high is not None and bool(high(x))
     keep=bridges(spans,END); B=[shapely.make_valid(shapely.Polygon(x)) for x in pickle.load(open(sec.f('buildings.pkl'),'rb'))]; T=shapely.STRtree(B); shapely.prepare(np.array(B,object))
     sp=sorted((a,b,k) for a,b,k in spans if b-a>1); s=np.unique(np.r_[np.arange(0,END,STEP),END]); W=np.zeros((len(s),2)); kind=np.full(len(s),'',object); lim=np.zeros(len(s)); out=0
     for a,b,k in sp:
@@ -37,7 +38,7 @@ def cuts(spans,at,taper,END,skip=(),deep=None):
             if w>W[j,0]: W[j]=w; kind[j]=k; lim[j]=ROOM[k]
     P=np.array([at(x) for x in s]); t=np.array([at(min(END,x+4))-at(max(0,x-4)) for x in s]); t/=np.linalg.norm(t,axis=1)[:,None]; l=np.c_[-t[:,1],t[:,0]]; W0=W.copy()
     adj=pickle.load(open(sec.f('adj.pkl'),'rb')); adj=np.minimum.reduce([np.roll(adj,k,0) for k in(-1,0,1)])[np.minimum((s/10).round().astype(int),len(adj)-1)]
-    free=np.isin(kind,('Viaduct','Embankment','lowportal')); hard=np.isin(kind,('station','throat','portal')); q=s<QUIET.get(sec.NAME,-1); gap=np.zeros(len(s),bool)
+    free=np.isin(kind,('Viaduct','Embankment','lowportal','duct')); hard=np.isin(kind,('station','throat','portal')); q=s<QUIET.get(sec.NAME,-1); gap=np.zeros(len(s),bool)
     for a,b in list(keep)+list(skip): gap|=(s>=a)&(s<=b)
     for e,sg in((0,1),(1,-1)):
         rv=np.array([river(x) for x in s]); side=np.where(rv,16.,WIDE); W[free,e]=np.clip(adj[free,e]-2.2,5.8,side[free])                                        # beside other tracks the cut ends at their ballast
@@ -62,7 +63,8 @@ def cuts(spans,at,taper,END,skip=(),deep=None):
                     if 0<=j<len(s) and kind[j]==kind[np.clip(j,k.min(),k.max())]: want[j]=max(want[j],want[np.clip(j,k.min(),k.max())])
                 out+=1
             elif not hard[k].any():
-                for n in N: cap[max(0,r[n]-1):r[n]+2]=np.minimum(cap[max(0,r[n]-1):r[n]+2],max(MIN,U[n]-(FACADE if U[n]>7.5 else 2.)))
+                if hv(s[k[0]]) and B[b].area>1500 and u<7.: continue                            # low halls of a depot under the edge of the viaduct
+                for n in N: cap[max(0,r[n]-1):r[n]+2]=np.minimum(cap[max(0,r[n]-1):r[n]+2],max(6.8,U[n]-FACADE) if hv(s[r[n]]) else max(MIN,U[n]-(FACADE if U[n]>7.5 else 2.)))
         X=np.minimum(np.maximum(base,want),np.where(hard,99.,cap)); W[:,e]=np.where(W0[:,0]>0,X,0)
         # Tokyo station and its approach: as before, whole houses only
         if q.any():

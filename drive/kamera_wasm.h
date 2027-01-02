@@ -1,0 +1,9 @@
+// A target for camera programs such as ChasePlane: every train carries one silent object of category "airplane", 26 mm small, in the middle of its first car (community/japan-shinkansen-camera, made by train/kamera.py).
+// It keeps its name from the first to the last second of the run, also while the train stands. The sound objects cannot do that: only the three nearest moving trains have one, and it changes with the speed.
+static bool eyeOff=false; static set<DWORD> eyeSent;       // eyeOff: the package has no such objects
+static string eyeTitle(const Train*t){ string s="Shinkansen "; if(t->pl->type==EMPTY)return s+"Empty train"; s+=TYPE_NAME[t->pl->type]; if(t->e5())s+=t->pl->h5?" H5":" E5"; return s+" to "+t->pl->q->st[t->pl->c.back().st].name; }
+static Pose eyePose(const Train*t){ Pose p=pose(trk[t->dir],t->s,false,t->pl); p.alt+=2; p.pitch=p.bank=0; return p; }
+static bool eyeFailed(DWORD sendId){ if(!eyeSent.count(sendId))return false; if(!eyeOff)printf("Kameraziele fehlen im Paket\n"); eyeOff=true; return true; }      // without this it would count as a missing train
+static bool eyeAssigned(DWORD req,DWORD obj){ for(auto*t:trains)if(t->alive&&t->eyeReq==req&&req){ t->eye=obj; freeze(obj); tonSet(obj,eyePose(t)); return true; } return false; }
+static void eyeFrame(){ static double sec=0; const bool each=wall()-sec>1; if(each)sec=wall(); int n=0; if(wall()<blockUntil)return;
+    for(auto*t:trains){ if(!t->alive)continue; if(t->eye){ if(each||t->s!=t->eyeS){tonSet(t->eye,eyePose(t));t->eyeS=t->s;} } else if(!t->eyeReq&&!eyeOff&&t->got==t->n&&n++<1){ t->eyeReq=REQ_TON++; const string s=eyeTitle(t); create(s.c_str(),eyePose(t),t->eyeReq); DWORD id=0; if(SUCCEEDED(SimConnect_GetLastSentPacketID(hs,&id))&&id){ if(eyeSent.size()>64)eyeSent.erase(eyeSent.begin()); eyeSent.insert(id); } } } }

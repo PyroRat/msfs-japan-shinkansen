@@ -15,3 +15,5 @@ sdk-project/_PackageInt/
 *.user
 infra/out/
 tools/fototool/*.exe
+klang/elevenlabs/
+community/*.log

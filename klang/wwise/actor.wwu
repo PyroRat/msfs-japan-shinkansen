@@ -1,0 +1,3207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{F43A7EC8-8F50-5E44-81A6-122B645D3628}" SchemaVersion="110">
+	<AudioObjects>
+		<WorkUnit Name="N700S" ID="{F43A7EC8-8F50-5E44-81A6-122B645D3628}" PersistMode="Standalone">
+			<ChildrenList>
+				<ActorMixer Name="N700S_Zug" ID="{06809D73-2A5B-5CB3-9E40-ABC7FC560158}" ShortID="750358589">
+					<PropertyList>
+						<Property Name="3DSpatialization" Type="int16" Value="2" />
+						<Property Name="BelowThresholdBehavior" Type="int16" Value="2" />
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Attenuation">
+							<ObjectRef Name="N700S_Zug_600m" ID="{B4657599-69D7-527E-9E15-57AB31EB220C}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+						</Reference>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<BlendContainer Name="zug" ID="{824D1ED7-D97F-5256-A86E-D098745717FC}" ShortID="89721552">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="BelowThresholdBehavior" Type="int16" Value="2" />
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Zug_600m" ID="{B4657599-69D7-527E-9E15-57AB31EB220C}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="zug_rollen" ID="{BAED663A-466F-5675-B419-7BBA9FF55D01}" ShortID="575547106">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="2" />
+										<Property Name="BelowThresholdBehavior" Type="int16" Value="2" />
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True" />
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="N700S_Zug_600m" ID="{B4657599-69D7-527E-9E15-57AB31EB220C}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="zug_rollen" ID="{5C7773DD-0F5A-52E5-BED8-9D0B8421AA92}">
+											<Language>SFX</Language>
+											<AudioFile>N700S\N700S_zug_rollen.wav</AudioFile>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{3A145A5C-FC09-5706-8B69-0DEADCA2D106}" ShortID="598283669">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Volume" />
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="N700S_KURS" ID="{0B8DEAF4-2863-5EBF-8F1A-233AEEA834C4}" WorkUnitID="{B872EBC9-425B-5F32-AB4D-B09C43ECAADB}" />
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{2CCE6985-3234-5C55-8EA0-23F6CD455A1C}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="3" />
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>11.6667</XPos>
+																				<YPos>-45.9983</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>13.3333</XPos>
+																				<YPos>-39.9777</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>15</XPos>
+																				<YPos>-36.4559</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>16.6667</XPos>
+																				<YPos>-33.9571</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18.3333</XPos>
+																				<YPos>-32.0189</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>20</XPos>
+																				<YPos>-30.4353</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>21.6667</XPos>
+																				<YPos>-28.6391</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>23.3333</XPos>
+																				<YPos>-27.1514</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>25</XPos>
+																				<YPos>-25.8816</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>26.6667</XPos>
+																				<YPos>-24.7741</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>28.3333</XPos>
+																				<YPos>-23.7919</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>30</XPos>
+																				<YPos>-22.9095</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>33.3333</XPos>
+																				<YPos>-21.1133</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36.6667</XPos>
+																				<YPos>-19.6256</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>40</XPos>
+																				<YPos>-18.3559</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>43.3333</XPos>
+																				<YPos>-17.2483</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>46.6667</XPos>
+																				<YPos>-16.2661</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>50</XPos>
+																				<YPos>-15.3838</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>53.3333</XPos>
+																				<YPos>-14.4773</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>56.6667</XPos>
+																				<YPos>-13.6565</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>60</XPos>
+																				<YPos>-12.9067</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>63.3333</XPos>
+																				<YPos>-12.2165</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>66.6667</XPos>
+																				<YPos>-11.5771</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>70</XPos>
+																				<YPos>-10.9815</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>73.3333</XPos>
+																				<YPos>-10.3766</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>76.6667</XPos>
+																				<YPos>-9.81107</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>80</XPos>
+																				<YPos>-9.28013</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>83.3333</XPos>
+																				<YPos>-8.77978</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>86.6667</XPos>
+																				<YPos>-8.30669</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>90</XPos>
+																				<YPos>-7.85804</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>93.3333</XPos>
+																				<YPos>-7.40437</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>96.6667</XPos>
+																				<YPos>-6.97322</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>100</XPos>
+																				<YPos>-6.56247</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>103.333</XPos>
+																				<YPos>-6.17027</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>106.667</XPos>
+																				<YPos>-5.79501</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>110</XPos>
+																				<YPos>-5.43529</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>113.333</XPos>
+																				<YPos>-5.07244</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>116.667</XPos>
+																				<YPos>-4.72413</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>120</XPos>
+																				<YPos>-4.38926</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>123.333</XPos>
+																				<YPos>-4.06682</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>126.667</XPos>
+																				<YPos>-3.75592</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>130</XPos>
+																				<YPos>-3.45576</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>133.333</XPos>
+																				<YPos>-3.15345</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>136.667</XPos>
+																				<YPos>-2.86131</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>140</XPos>
+																				<YPos>-2.57868</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>143.333</XPos>
+																				<YPos>-2.30495</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>146.667</XPos>
+																				<YPos>-2.03959</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>150</XPos>
+																				<YPos>-1.78209</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>153.333</XPos>
+																				<YPos>-1.54456</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>156.667</XPos>
+																				<YPos>-1.31334</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>160</XPos>
+																				<YPos>-1.08813</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>163.333</XPos>
+																				<YPos>-0.868603</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>166.667</XPos>
+																				<YPos>-0.65449</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>170</XPos>
+																				<YPos>-0.445528</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{379F5B5F-A374-5E57-8FBB-9A29E5C8E458}" ShortID="460850112">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Pitch" />
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="N700S_KURS" ID="{0B8DEAF4-2863-5EBF-8F1A-233AEEA834C4}" WorkUnitID="{B872EBC9-425B-5F32-AB4D-B09C43ECAADB}" />
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{9ACB0CB7-50A9-5E1E-8EA0-8E21A68AED34}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="65537" />
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>-1035</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>11.6667</XPos>
+																				<YPos>-1020.15</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>13.3333</XPos>
+																				<YPos>-1005.43</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>15</XPos>
+																				<YPos>-990.835</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>16.6667</XPos>
+																				<YPos>-976.362</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18.3333</XPos>
+																				<YPos>-962.009</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>20</XPos>
+																				<YPos>-947.773</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>21.6667</XPos>
+																				<YPos>-933.654</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>23.3333</XPos>
+																				<YPos>-919.649</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>25</XPos>
+																				<YPos>-905.756</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>26.6667</XPos>
+																				<YPos>-891.974</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>28.3333</XPos>
+																				<YPos>-878.301</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>30</XPos>
+																				<YPos>-864.735</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>33.3333</XPos>
+																				<YPos>-837.918</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36.6667</XPos>
+																				<YPos>-811.51</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>40</XPos>
+																				<YPos>-785.498</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>43.3333</XPos>
+																				<YPos>-759.872</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>46.6667</XPos>
+																				<YPos>-734.619</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>50</XPos>
+																				<YPos>-709.73</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>53.3333</XPos>
+																				<YPos>-685.193</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>56.6667</XPos>
+																				<YPos>-660.999</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>60</XPos>
+																				<YPos>-637.139</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>63.3333</XPos>
+																				<YPos>-613.603</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>66.6667</XPos>
+																				<YPos>-590.383</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>70</XPos>
+																				<YPos>-567.47</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>73.3333</XPos>
+																				<YPos>-544.856</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>76.6667</XPos>
+																				<YPos>-522.534</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>80</XPos>
+																				<YPos>-500.496</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>83.3333</XPos>
+																				<YPos>-478.735</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>86.6667</XPos>
+																				<YPos>-457.244</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>90</XPos>
+																				<YPos>-436.017</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>93.3333</XPos>
+																				<YPos>-415.047</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>96.6667</XPos>
+																				<YPos>-394.327</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>100</XPos>
+																				<YPos>-373.853</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>103.333</XPos>
+																				<YPos>-353.618</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>106.667</XPos>
+																				<YPos>-333.617</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>110</XPos>
+																				<YPos>-313.845</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>113.333</XPos>
+																				<YPos>-294.295</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>116.667</XPos>
+																				<YPos>-274.964</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>120</XPos>
+																				<YPos>-255.847</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>123.333</XPos>
+																				<YPos>-236.938</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>126.667</XPos>
+																				<YPos>-218.233</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>130</XPos>
+																				<YPos>-199.729</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>133.333</XPos>
+																				<YPos>-181.42</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>136.667</XPos>
+																				<YPos>-163.303</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>140</XPos>
+																				<YPos>-145.373</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>143.333</XPos>
+																				<YPos>-127.627</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>146.667</XPos>
+																				<YPos>-110.061</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>150</XPos>
+																				<YPos>-92.6721</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>153.333</XPos>
+																				<YPos>-75.4557</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>156.667</XPos>
+																				<YPos>-58.4088</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>160</XPos>
+																				<YPos>-41.5281</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>163.333</XPos>
+																				<YPos>-24.8104</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>166.667</XPos>
+																				<YPos>-8.25268</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>170</XPos>
+																				<YPos>8.14823</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+									<ActiveSourceList>
+										<ActiveSource Name="zug_rollen" ID="{5C7773DD-0F5A-52E5-BED8-9D0B8421AA92}" Platform="Linked" />
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="zug_wind" ID="{22C402D1-DE64-541F-A634-7B010138DD44}" ShortID="710529811">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="2" />
+										<Property Name="BelowThresholdBehavior" Type="int16" Value="2" />
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True" />
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="N700S_Zug_600m" ID="{B4657599-69D7-527E-9E15-57AB31EB220C}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="zug_wind" ID="{7AF27151-5781-50E8-AF9B-7673567EC9DE}">
+											<Language>SFX</Language>
+											<AudioFile>N700S\N700S_zug_wind.wav</AudioFile>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{5F38ACD7-2C2F-5295-89E8-977591FD4318}" ShortID="331064107">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Volume" />
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="N700S_KURS" ID="{0B8DEAF4-2863-5EBF-8F1A-233AEEA834C4}" WorkUnitID="{B872EBC9-425B-5F32-AB4D-B09C43ECAADB}" />
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{BAAAC680-2D70-5A5D-9B6F-80A6BD7C6541}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="3" />
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>11.6667</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>13.3333</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>15</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>16.6667</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18.3333</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>20</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>21.6667</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>23.3333</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>25</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>26.6667</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>28.3333</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>30</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>33.3333</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36.6667</XPos>
+																				<YPos>-43.9016</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>40</XPos>
+																				<YPos>-41.2949</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>43.3333</XPos>
+																				<YPos>-39.2926</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>46.6667</XPos>
+																				<YPos>-37.6665</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>50</XPos>
+																				<YPos>-36.2974</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>53.3333</XPos>
+																				<YPos>-33.4007</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>56.6667</XPos>
+																				<YPos>-31.2322</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>60</XPos>
+																				<YPos>-29.4984</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>63.3333</XPos>
+																				<YPos>-28.0538</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>66.6667</XPos>
+																				<YPos>-26.8155</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>70</XPos>
+																				<YPos>-25.7319</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>73.3333</XPos>
+																				<YPos>-23.9451</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>76.6667</XPos>
+																				<YPos>-22.464</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>80</XPos>
+																				<YPos>-21.1989</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>83.3333</XPos>
+																				<YPos>-20.095</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>86.6667</XPos>
+																				<YPos>-19.1156</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>90</XPos>
+																				<YPos>-18.2356</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>93.3333</XPos>
+																				<YPos>-16.955</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>96.6667</XPos>
+																				<YPos>-15.8392</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>100</XPos>
+																				<YPos>-14.8505</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>103.333</XPos>
+																				<YPos>-13.963</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>106.667</XPos>
+																				<YPos>-13.1578</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>110</XPos>
+																				<YPos>-12.421</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>113.333</XPos>
+																				<YPos>-11.4263</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>116.667</XPos>
+																				<YPos>-10.5339</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>120</XPos>
+																				<YPos>-9.72468</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>123.333</XPos>
+																				<YPos>-8.98449</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>126.667</XPos>
+																				<YPos>-8.30245</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>130</XPos>
+																				<YPos>-7.67009</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>133.333</XPos>
+																				<YPos>-6.85809</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>136.667</XPos>
+																				<YPos>-6.11556</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>140</XPos>
+																				<YPos>-5.43153</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>143.333</XPos>
+																				<YPos>-4.79746</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>146.667</XPos>
+																				<YPos>-4.20655</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>150</XPos>
+																				<YPos>-3.65328</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>153.333</XPos>
+																				<YPos>-3.02952</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>156.667</XPos>
+																				<YPos>-2.44756</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>160</XPos>
+																				<YPos>-1.90216</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>163.333</XPos>
+																				<YPos>-1.38899</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>166.667</XPos>
+																				<YPos>-0.904455</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>170</XPos>
+																				<YPos>-0.445528</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{18420238-725F-5C29-B004-DF3D1CC55A29}" ShortID="437552836">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Pitch" />
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="N700S_KURS" ID="{0B8DEAF4-2863-5EBF-8F1A-233AEEA834C4}" WorkUnitID="{B872EBC9-425B-5F32-AB4D-B09C43ECAADB}" />
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{A0B56FE1-6829-5BBF-A9D3-C1BAF5F8EF28}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="65537" />
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>-617.488</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>11.6667</XPos>
+																				<YPos>-609.696</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>13.3333</XPos>
+																				<YPos>-601.938</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>15</XPos>
+																				<YPos>-594.216</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>16.6667</XPos>
+																				<YPos>-586.527</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18.3333</XPos>
+																				<YPos>-578.873</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>20</XPos>
+																				<YPos>-571.252</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>21.6667</XPos>
+																				<YPos>-563.665</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>23.3333</XPos>
+																				<YPos>-556.111</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>25</XPos>
+																				<YPos>-548.589</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>26.6667</XPos>
+																				<YPos>-541.101</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>28.3333</XPos>
+																				<YPos>-533.644</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>30</XPos>
+																				<YPos>-526.219</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>33.3333</XPos>
+																				<YPos>-511.465</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36.6667</XPos>
+																				<YPos>-496.835</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>40</XPos>
+																				<YPos>-482.328</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>43.3333</XPos>
+																				<YPos>-467.942</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>46.6667</XPos>
+																				<YPos>-453.674</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>50</XPos>
+																				<YPos>-439.523</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>53.3333</XPos>
+																				<YPos>-425.486</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>56.6667</XPos>
+																				<YPos>-411.562</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>60</XPos>
+																				<YPos>-397.75</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>63.3333</XPos>
+																				<YPos>-384.046</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>66.6667</XPos>
+																				<YPos>-370.451</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>70</XPos>
+																				<YPos>-356.961</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>73.3333</XPos>
+																				<YPos>-343.576</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>76.6667</XPos>
+																				<YPos>-330.293</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>80</XPos>
+																				<YPos>-317.111</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>83.3333</XPos>
+																				<YPos>-304.029</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>86.6667</XPos>
+																				<YPos>-291.046</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>90</XPos>
+																				<YPos>-278.158</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>93.3333</XPos>
+																				<YPos>-265.366</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>96.6667</XPos>
+																				<YPos>-252.668</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>100</XPos>
+																				<YPos>-240.062</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>103.333</XPos>
+																				<YPos>-227.548</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>106.667</XPos>
+																				<YPos>-215.123</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>110</XPos>
+																				<YPos>-202.787</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>113.333</XPos>
+																				<YPos>-190.538</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>116.667</XPos>
+																				<YPos>-178.375</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>120</XPos>
+																				<YPos>-166.297</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>123.333</XPos>
+																				<YPos>-154.303</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>126.667</XPos>
+																				<YPos>-142.391</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>130</XPos>
+																				<YPos>-130.56</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>133.333</XPos>
+																				<YPos>-118.81</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>136.667</XPos>
+																				<YPos>-107.139</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>140</XPos>
+																				<YPos>-95.5467</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>143.333</XPos>
+																				<YPos>-84.031</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>146.667</XPos>
+																				<YPos>-72.5914</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>150</XPos>
+																				<YPos>-61.227</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>153.333</XPos>
+																				<YPos>-49.9366</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>156.667</XPos>
+																				<YPos>-38.7194</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>160</XPos>
+																				<YPos>-27.5744</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>163.333</XPos>
+																				<YPos>-16.5007</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>166.667</XPos>
+																				<YPos>-5.49741</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>170</XPos>
+																				<YPos>5.43641</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+									<ActiveSourceList>
+										<ActiveSource Name="zug_wind" ID="{7AF27151-5781-50E8-AF9B-7673567EC9DE}" Platform="Linked" />
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="zug_motor" ID="{E86F178C-18D9-5B0C-A736-98F946B45A94}" ShortID="974230947">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="2" />
+										<Property Name="BelowThresholdBehavior" Type="int16" Value="2" />
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True" />
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="N700S_Zug_600m" ID="{B4657599-69D7-527E-9E15-57AB31EB220C}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="zug_motor" ID="{F6283B59-860A-550A-B784-0AD91E0AA099}">
+											<Language>SFX</Language>
+											<AudioFile>N700S\N700S_zug_motor.wav</AudioFile>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{F21F813F-0558-5EA5-9D8C-17BE1C7DC92C}" ShortID="109206210">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Volume" />
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="N700S_KURS" ID="{0B8DEAF4-2863-5EBF-8F1A-233AEEA834C4}" WorkUnitID="{B872EBC9-425B-5F32-AB4D-B09C43ECAADB}" />
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{A753A3DE-B210-50E1-88D8-D38E42DB5505}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="3" />
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10.1667</XPos>
+																				<YPos>-37.5012</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10.3333</XPos>
+																				<YPos>-31.4806</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10.5</XPos>
+																				<YPos>-27.9588</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10.6667</XPos>
+																				<YPos>-25.46</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10.8333</XPos>
+																				<YPos>-23.5218</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>11</XPos>
+																				<YPos>-21.9382</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>12.8333</XPos>
+																				<YPos>-17.5012</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>14.6667</XPos>
+																				<YPos>-14.5787</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>16.5</XPos>
+																				<YPos>-12.3958</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18.3333</XPos>
+																				<YPos>-10.6528</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>20.1667</XPos>
+																				<YPos>-9.20176</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>22</XPos>
+																				<YPos>-7.9588</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>33.3333</XPos>
+																				<YPos>-7.7797</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>44.6667</XPos>
+																				<YPos>-7.60422</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>56</XPos>
+																				<YPos>-7.43222</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>67.3333</XPos>
+																				<YPos>-7.26356</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>78.6667</XPos>
+																				<YPos>-7.09811</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>90</XPos>
+																				<YPos>-6.93575</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>103.333</XPos>
+																				<YPos>-7.26356</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>116.667</XPos>
+																				<YPos>-7.60422</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>130</XPos>
+																				<YPos>-7.9588</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>143.333</XPos>
+																				<YPos>-8.32847</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>156.667</XPos>
+																				<YPos>-8.71457</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>170</XPos>
+																				<YPos>-9.11864</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{A8721A79-AC47-5F87-A674-3B17C3F2E793}" ShortID="568436273">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Pitch" />
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="N700S_KURS" ID="{0B8DEAF4-2863-5EBF-8F1A-233AEEA834C4}" WorkUnitID="{B872EBC9-425B-5F32-AB4D-B09C43ECAADB}" />
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{71B0A8AC-DE34-5E34-90E6-C7DB1F1A3DF7}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="65537" />
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>-3986.31</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>12.6667</XPos>
+																				<YPos>-3986.31</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>15.3333</XPos>
+																				<YPos>-3986.31</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18</XPos>
+																				<YPos>-3986.31</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>20.6667</XPos>
+																				<YPos>-3986.31</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>23.3333</XPos>
+																				<YPos>-3986.31</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>26</XPos>
+																				<YPos>-3986.31</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>50</XPos>
+																				<YPos>-2400</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>74</XPos>
+																				<YPos>-1586.31</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>98</XPos>
+																				<YPos>-1035</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>122</XPos>
+																				<YPos>-617.488</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>146</XPos>
+																				<YPos>-281.358</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>170</XPos>
+																				<YPos>0</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+									<ActiveSourceList>
+										<ActiveSource Name="zug_motor" ID="{F6283B59-860A-550A-B784-0AD91E0AA099}" Platform="Linked" />
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="zug_umrichter" ID="{6D2D8CB4-7BC3-50D6-8251-06A36A498330}" ShortID="253392531">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="2" />
+										<Property Name="BelowThresholdBehavior" Type="int16" Value="2" />
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True" />
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="N700S_Zug_600m" ID="{B4657599-69D7-527E-9E15-57AB31EB220C}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="zug_umrichter" ID="{D42C8372-4C24-5CD2-A3EF-5F694107E914}">
+											<Language>SFX</Language>
+											<AudioFile>N700S\N700S_zug_umrichter.wav</AudioFile>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{D7CFB960-E46F-5292-B428-CB24C2BD9AE9}" ShortID="360457711">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Volume" />
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="N700S_KURS" ID="{0B8DEAF4-2863-5EBF-8F1A-233AEEA834C4}" WorkUnitID="{B872EBC9-425B-5F32-AB4D-B09C43ECAADB}" />
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{D5548251-2F13-5713-9BCB-422DF873B0E2}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="3" />
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10.1667</XPos>
+																				<YPos>-30.4576</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10.3333</XPos>
+																				<YPos>-24.437</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10.5</XPos>
+																				<YPos>-20.9151</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10.6667</XPos>
+																				<YPos>-18.4164</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10.8333</XPos>
+																				<YPos>-16.4782</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>11</XPos>
+																				<YPos>-14.8945</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>11.5</XPos>
+																				<YPos>-13.9794</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>12</XPos>
+																				<YPos>-13.1515</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>12.5</XPos>
+																				<YPos>-12.3958</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>13</XPos>
+																				<YPos>-11.7005</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>13.5</XPos>
+																				<YPos>-11.0568</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>14</XPos>
+																				<YPos>-10.4576</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>17</XPos>
+																				<YPos>-10.4576</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>20</XPos>
+																				<YPos>-10.4576</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>23</XPos>
+																				<YPos>-10.4576</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>26</XPos>
+																				<YPos>-10.4576</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>29</XPos>
+																				<YPos>-10.4576</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>32</XPos>
+																				<YPos>-10.4576</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>34</XPos>
+																				<YPos>-12.0412</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36</XPos>
+																				<YPos>-13.9794</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>38</XPos>
+																				<YPos>-16.4782</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>40</XPos>
+																				<YPos>-20</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>42</XPos>
+																				<YPos>-26.0206</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>44</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>65</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>86</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>107</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>128</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>149</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>170</XPos>
+																				<YPos>-200</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{756BFB18-E817-594C-9978-5444E30BEFF0}" ShortID="819041240">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Pitch" />
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="N700S_KURS" ID="{0B8DEAF4-2863-5EBF-8F1A-233AEEA834C4}" WorkUnitID="{B872EBC9-425B-5F32-AB4D-B09C43ECAADB}" />
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{9C2AB13D-D854-5EBF-AC2D-73E365A19895}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="65537" />
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>0</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>11.4667</XPos>
+																				<YPos>0</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>12.9333</XPos>
+																				<YPos>0</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>14.4</XPos>
+																				<YPos>0</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>15.8667</XPos>
+																				<YPos>0</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>17.3333</XPos>
+																				<YPos>0</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18.8</XPos>
+																				<YPos>0</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18.8333</XPos>
+																				<YPos>34.283</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18.8667</XPos>
+																				<YPos>67.9002</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18.9</XPos>
+																				<YPos>100.877</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18.9333</XPos>
+																				<YPos>133.238</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>18.9667</XPos>
+																				<YPos>165.004</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>19</XPos>
+																				<YPos>196.198</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>20.4667</XPos>
+																				<YPos>196.198</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>21.9333</XPos>
+																				<YPos>196.198</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>23.4</XPos>
+																				<YPos>196.198</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>24.8667</XPos>
+																				<YPos>196.198</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>26.3333</XPos>
+																				<YPos>196.198</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>27.8</XPos>
+																				<YPos>196.198</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>27.8333</XPos>
+																				<YPos>226.841</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>27.8667</XPos>
+																				<YPos>256.95</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>27.9</XPos>
+																				<YPos>286.544</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>27.9333</XPos>
+																				<YPos>315.641</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>27.9667</XPos>
+																				<YPos>344.257</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>28</XPos>
+																				<YPos>372.408</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>29.4667</XPos>
+																				<YPos>372.408</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>30.9333</XPos>
+																				<YPos>372.408</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>32.4</XPos>
+																				<YPos>372.408</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>33.8667</XPos>
+																				<YPos>372.408</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>35.3333</XPos>
+																				<YPos>372.408</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36.8</XPos>
+																				<YPos>372.408</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36.8333</XPos>
+																				<YPos>400.108</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36.8667</XPos>
+																				<YPos>427.373</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36.9</XPos>
+																				<YPos>454.214</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36.9333</XPos>
+																				<YPos>480.646</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36.9667</XPos>
+																				<YPos>506.68</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>37</XPos>
+																				<YPos>532.328</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>59.1667</XPos>
+																				<YPos>532.328</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>81.3333</XPos>
+																				<YPos>532.328</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>103.5</XPos>
+																				<YPos>532.328</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>125.667</XPos>
+																				<YPos>532.328</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>147.833</XPos>
+																				<YPos>532.328</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>170</XPos>
+																				<YPos>532.328</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+									<ActiveSourceList>
+										<ActiveSource Name="zug_umrichter" ID="{D42C8372-4C24-5CD2-A3EF-5F694107E914}" Platform="Linked" />
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="zug_klima" ID="{8A3334B5-DE03-5069-8742-B3B02F6AE02E}" ShortID="889882990">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="2" />
+										<Property Name="BelowThresholdBehavior" Type="int16" Value="2" />
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True" />
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="N700S_Zug_600m" ID="{B4657599-69D7-527E-9E15-57AB31EB220C}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="zug_klima" ID="{DC441374-B46F-553F-A9F5-4341E626F1E9}">
+											<Language>SFX</Language>
+											<AudioFile>N700S\N700S_zug_klima.wav</AudioFile>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{4D1AFF9F-DAC4-53C0-9B3B-35D324A5FC29}" ShortID="35451859">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Volume" />
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="N700S_KURS" ID="{0B8DEAF4-2863-5EBF-8F1A-233AEEA834C4}" WorkUnitID="{B872EBC9-425B-5F32-AB4D-B09C43ECAADB}" />
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{2FF19184-6B74-5A22-9F45-9EB127FEA6A7}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="3" />
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>-13.1515</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>36.6667</XPos>
+																				<YPos>-13.1515</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>63.3333</XPos>
+																				<YPos>-13.1515</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>90</XPos>
+																				<YPos>-13.1515</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>116.667</XPos>
+																				<YPos>-13.1515</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>143.333</XPos>
+																				<YPos>-13.1515</YPos>
+																				<Flags>0</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>170</XPos>
+																				<YPos>-13.1515</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+									<ActiveSourceList>
+										<ActiveSource Name="zug_klima" ID="{DC441374-B46F-553F-A9F5-4341E626F1E9}" Platform="Linked" />
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</BlendContainer>
+					</ChildrenList>
+				</ActorMixer>
+				<ActorMixer Name="N700S_Bahnhof" ID="{889494E5-FEBA-5129-B748-8E54B44B9CB6}" ShortID="815698536">
+					<PropertyList>
+						<Property Name="3DSpatialization" Type="int16" Value="2" />
+						<Property Name="BelowThresholdBehavior" Type="int16" Value="2" />
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Attenuation">
+							<ObjectRef Name="N700S_Bahnhof_300m" ID="{A26BD184-5B0D-5C91-9790-74B6F83AD558}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+						</Reference>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<Sound Name="bahnhof_atmosphaere" ID="{672D7979-F33F-5E9E-9247-EE226AC9E915}" ShortID="153275276">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="BelowThresholdBehavior" Type="int16" Value="2" />
+								<Property Name="IsLoopingEnabled" Type="bool" Value="True" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-6.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Bahnhof_300m" ID="{A26BD184-5B0D-5C91-9790-74B6F83AD558}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="bahnhof_atmosphaere" ID="{3AFDF0E0-5840-5562-B06D-0A425948CD32}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_bahnhof_atmosphaere.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="bahnhof_atmosphaere" ID="{3AFDF0E0-5840-5562-B06D-0A425948CD32}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
+				</ActorMixer>
+				<ActorMixer Name="N700S_Tueren" ID="{1E89389A-D2F2-57F0-9392-10338DB49A9E}" ShortID="759569766">
+					<PropertyList>
+						<Property Name="3DSpatialization" Type="int16" Value="2" />
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Attenuation">
+							<ObjectRef Name="N700S_Tuer_150m" ID="{58B2FBD2-F70B-5193-80E9-A5CCEDCAE7A6}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+						</Reference>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<Sound Name="bahnsteigtuer" ID="{D23829F5-98EE-5673-98BC-4B85D59CBFAB}" ShortID="590200059">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-6.02</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Tuer_150m" ID="{58B2FBD2-F70B-5193-80E9-A5CCEDCAE7A6}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="bahnsteigtuer" ID="{A921D52E-6B1C-5DB6-9DA1-3160937EBB02}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_bahnsteigtuer.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="bahnsteigtuer" ID="{A921D52E-6B1C-5DB6-9DA1-3160937EBB02}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="zug_bremse" ID="{5F4B5E11-DF37-5694-BB4C-FEFE55519B2B}" ShortID="755643260">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-6.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Tuer_150m" ID="{58B2FBD2-F70B-5193-80E9-A5CCEDCAE7A6}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="zug_bremse" ID="{EFB3EC3B-7765-5D3D-B9C1-1A0921C4F977}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_zug_bremse.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="zug_bremse" ID="{EFB3EC3B-7765-5D3D-B9C1-1A0921C4F977}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="zug_druckluft" ID="{908EB8C7-E2C8-5806-B2C9-D6D86B9EF85A}" ShortID="741764748">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-6.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Tuer_150m" ID="{58B2FBD2-F70B-5193-80E9-A5CCEDCAE7A6}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="zug_druckluft" ID="{01F95E62-9824-51FB-8860-2231D5D02DCA}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_zug_druckluft.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="zug_druckluft" ID="{01F95E62-9824-51FB-8860-2231D5D02DCA}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="zug_tuer_auf" ID="{CF5AB963-E68F-52AC-A229-59A96FAF695D}" ShortID="828058366">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-2.50</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Tuer_150m" ID="{58B2FBD2-F70B-5193-80E9-A5CCEDCAE7A6}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="zug_tuer_auf" ID="{E8C7E34C-B284-5E38-9A86-A2B92F2E9B52}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_zug_tuer_auf.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="zug_tuer_auf" ID="{E8C7E34C-B284-5E38-9A86-A2B92F2E9B52}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="zug_tuer_zu" ID="{60B6B7B2-B2F7-5BEE-95D3-FEF5F81EB2EA}" ShortID="601137318">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-2.50</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Tuer_150m" ID="{58B2FBD2-F70B-5193-80E9-A5CCEDCAE7A6}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="zug_tuer_zu" ID="{0D0B26FE-D0B5-562C-A041-F7A9936ED685}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_zug_tuer_zu.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="zug_tuer_zu" ID="{0D0B26FE-D0B5-562C-A041-F7A9936ED685}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
+				</ActorMixer>
+				<ActorMixer Name="N700S_Ansagen" ID="{EBC7BD80-7BE6-5F5E-B626-B408CC6BBF08}" ShortID="1063523658">
+					<PropertyList>
+						<Property Name="3DSpatialization" Type="int16" Value="2" />
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Attenuation">
+							<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+						</Reference>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<Sound Name="ansage_Atami" ID="{B919CFBA-E49A-5AE2-8DC9-501DC1211015}" ShortID="736559960">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Atami" ID="{B0320BB3-8AE2-5D7F-9A1C-78529A4B06B0}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Atami.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Atami" ID="{B0320BB3-8AE2-5D7F-9A1C-78529A4B06B0}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_GifuHashima" ID="{2AB6FCEC-7C3C-575A-B9D8-2CBAC9396DEF}" ShortID="1034435087">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_GifuHashima" ID="{51E04406-4979-5BA2-BC0A-07980CEBDE3E}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_GifuHashima.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_GifuHashima" ID="{51E04406-4979-5BA2-BC0A-07980CEBDE3E}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_Hamamatsu" ID="{2DAAFBE9-D395-5030-BB6B-784B5A4BD027}" ShortID="1018120495">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Hamamatsu" ID="{E4A6FC88-DDED-5B02-B787-4A57C6367001}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Hamamatsu.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Hamamatsu" ID="{E4A6FC88-DDED-5B02-B787-4A57C6367001}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_Kakegawa" ID="{6F0ABDF7-9C88-5E89-BAD0-B4975B0CD191}" ShortID="752945184">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Kakegawa" ID="{A448067C-F20F-5B97-BB0B-0AA58C2CF55F}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Kakegawa.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Kakegawa" ID="{A448067C-F20F-5B97-BB0B-0AA58C2CF55F}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_Kyoto" ID="{45A98404-7F78-55BA-A9F5-EE0AD452D26D}" ShortID="605117335">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Kyoto" ID="{996CF9D2-0C68-5C93-B579-0769C017EFB4}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Kyoto.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Kyoto" ID="{996CF9D2-0C68-5C93-B579-0769C017EFB4}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_Maibara" ID="{FA58C9EC-303B-5BB7-85BF-63DC614D3FD1}" ShortID="474326271">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Maibara" ID="{5A982E2E-3DBD-5C83-B9AE-65808DF78AD6}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Maibara.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Maibara" ID="{5A982E2E-3DBD-5C83-B9AE-65808DF78AD6}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_MikawaAnjo" ID="{57212F35-5DAB-528C-B96C-D9B989CFF6A7}" ShortID="238132025">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_MikawaAnjo" ID="{28BDD613-C5FF-5A49-BF82-07630C8CB5D4}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_MikawaAnjo.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_MikawaAnjo" ID="{28BDD613-C5FF-5A49-BF82-07630C8CB5D4}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_Mishima" ID="{F9758497-B521-52F6-A23A-02C5DDF6E65C}" ShortID="188000164">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Mishima" ID="{21F21492-5B34-50ED-94D9-7C18441FAC7D}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Mishima.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Mishima" ID="{21F21492-5B34-50ED-94D9-7C18441FAC7D}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_Nagoya" ID="{F5587364-589E-5137-8015-AE197ED29643}" ShortID="214124334">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Nagoya" ID="{60DF8700-21B7-571C-A376-9F0B2742CA17}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Nagoya.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Nagoya" ID="{60DF8700-21B7-571C-A376-9F0B2742CA17}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_Odawara" ID="{6EA2D365-FAFE-58F7-A0C2-4CC6DAEDF4E9}" ShortID="964881294">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Odawara" ID="{7E00787E-2828-5D6D-8991-10C32262EA3D}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Odawara.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Odawara" ID="{7E00787E-2828-5D6D-8991-10C32262EA3D}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_ShinFuji" ID="{BF8B7184-3F79-564C-A9F6-AACED63F1150}" ShortID="785996027">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_ShinFuji" ID="{B7B3BF13-CF26-5403-AD2D-42448CF16591}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_ShinFuji.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_ShinFuji" ID="{B7B3BF13-CF26-5403-AD2D-42448CF16591}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_ShinOsaka" ID="{AD378572-EBD2-546B-A11C-22960F916790}" ShortID="727846775">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_ShinOsaka" ID="{0554E351-0864-5F2E-B120-05315C3D4338}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_ShinOsaka.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_ShinOsaka" ID="{0554E351-0864-5F2E-B120-05315C3D4338}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_ShinYokohama" ID="{6749C814-93EC-5F31-AFB9-D5AE7695CF10}" ShortID="300226631">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_ShinYokohama" ID="{B457316B-9169-5252-8939-A25B9919DA4C}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_ShinYokohama.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_ShinYokohama" ID="{B457316B-9169-5252-8939-A25B9919DA4C}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_Shinagawa" ID="{A84F6FC5-92FE-5172-8BC7-059705A3E29F}" ShortID="807272121">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Shinagawa" ID="{E873FF8B-317B-5726-AE34-BE13088CC7BF}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Shinagawa.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Shinagawa" ID="{E873FF8B-317B-5726-AE34-BE13088CC7BF}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_Shizuoka" ID="{FCBD3004-295D-53D8-9193-682DC12B6B91}" ShortID="798969597">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Shizuoka" ID="{10E198E5-C585-5FCF-B9CA-A65AB4C6EC28}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Shizuoka.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Shizuoka" ID="{10E198E5-C585-5FCF-B9CA-A65AB4C6EC28}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_Tokyo" ID="{0606804B-BC68-5C80-BABC-4A5EC614A03D}" ShortID="994717787">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Tokyo" ID="{43BF9F5B-54FB-5457-99F9-BA9B20400462}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Tokyo.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Tokyo" ID="{43BF9F5B-54FB-5457-99F9-BA9B20400462}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_Toyohashi" ID="{8419E343-2E99-5DEA-B0C5-A1B92F496F8A}" ShortID="625630306">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_Toyohashi" ID="{605B6C50-B596-5B7F-9004-D8ED766B1F82}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_Toyohashi.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_Toyohashi" ID="{605B6C50-B596-5B7F-9004-D8ED766B1F82}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_durchfahrt" ID="{8F0EB098-290A-5EF1-AB6D-C691766876E2}" ShortID="1024087165">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_durchfahrt" ID="{C2F82C3A-4CE6-52C4-BB61-96FC757FD0B1}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_durchfahrt.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_durchfahrt" ID="{C2F82C3A-4CE6-52C4-BB61-96FC757FD0B1}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_einfahrt" ID="{C11613E0-CC46-5194-B230-AFD6BD27B16B}" ShortID="312201063">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_einfahrt" ID="{1A5960A5-66A2-5456-9D72-867699BE3AA4}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_einfahrt.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_einfahrt" ID="{1A5960A5-66A2-5456-9D72-867699BE3AA4}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="ansage_tueren" ID="{C45F5803-CE98-5AFA-B5E1-593AC348A223}" ShortID="17790625">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="ansage_tueren" ID="{FD7197FF-7CD4-513B-8AC2-EF466C5DE985}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_ansage_tueren.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="ansage_tueren" ID="{FD7197FF-7CD4-513B-8AC2-EF466C5DE985}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="melodie_osaka" ID="{6D0D44BC-A858-5473-8875-B94E55D5FDAC}" ShortID="120240998">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="melodie_osaka" ID="{7EE7DBE4-CADE-5C42-9883-EC9F6C10E437}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_melodie_osaka.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="melodie_osaka" ID="{7EE7DBE4-CADE-5C42-9883-EC9F6C10E437}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="melodie_tokio" ID="{AEDE50E7-B4E0-5836-AFEF-D57C810FD633}" ShortID="939247095">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1.94</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="melodie_tokio" ID="{2B8C34BC-B579-54E1-9AFD-5290AA777DBB}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_melodie_tokio.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="melodie_tokio" ID="{2B8C34BC-B579-54E1-9AFD-5290AA777DBB}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="piep1" ID="{179BA21A-45D9-506E-9BD2-5893A3CE9A73}" ShortID="1005760226">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-3.00</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="piep1" ID="{09B6862C-4561-5036-ACA9-D278FCB5BF47}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_piep1.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="piep1" ID="{09B6862C-4561-5036-ACA9-D278FCB5BF47}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="piep2" ID="{6B6A83FB-D1E0-5E0C-84A5-5BC8999E2B12}" ShortID="612794503">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-3.00</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="piep2" ID="{179209C6-49BE-5571-AD69-49A7C8043BED}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_piep2.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="piep2" ID="{179209C6-49BE-5571-AD69-49A7C8043BED}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="piep3" ID="{16889EE4-AEA9-5A91-984D-2C0EEAE51B79}" ShortID="342644793">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-3.00</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="piep3" ID="{8BB18420-EC5E-53BF-A209-9089D5026C21}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_piep3.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="piep3" ID="{8BB18420-EC5E-53BF-A209-9089D5026C21}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="piep4" ID="{97398307-4455-57CB-9A37-32A5EC0C5762}" ShortID="31209389">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-3.00</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="piep4" ID="{DA57E8FE-BDAA-5F32-B32E-59A1F259989C}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_piep4.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="piep4" ID="{DA57E8FE-BDAA-5F32-B32E-59A1F259989C}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="piep5" ID="{49DCAFD7-B8C4-5703-9441-626B0AD9D8ED}" ShortID="889361330">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-3.00</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="piep5" ID="{F61A7F4A-A97A-58EF-9C27-6C84BC55C6CE}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_piep5.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="piep5" ID="{F61A7F4A-A97A-58EF-9C27-6C84BC55C6CE}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="piep6" ID="{6AF7B4E2-AF91-5445-8BC6-53E4C6547898}" ShortID="497307079">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2" />
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-3.00</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="N700S_Ansage_250m" ID="{3193F7C4-08E5-5840-9796-BBE7BC06FE43}" WorkUnitID="{ED58C331-E1D3-54E5-BDB2-97041E14A9C0}" />
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings_quality7" ID="{79FEAFAF-9EF0-46EB-9D11-FB1640CBFBBE}" WorkUnitID="{72C899CE-308C-4CA7-87C0-8E1504B1D757}" />
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="miscellaneous_outside" ID="{4A8B5323-F453-4DE8-BAF7-C4676658CB9F}" WorkUnitID="{D8341C40-AF31-4D5B-9D65-E60D709F4609}" />
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="piep6" ID="{E3A03564-5DA5-504D-86E4-ADF7A7514953}">
+									<Language>SFX</Language>
+									<AudioFile>N700S\N700S_piep6.wav</AudioFile>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="piep6" ID="{E3A03564-5DA5-504D-86E4-ADF7A7514953}" Platform="Linked" />
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
+				</ActorMixer>
+			</ChildrenList>
+		</WorkUnit>
+	</AudioObjects>
+</WwiseDocument>

@@ -1,5 +1,5 @@
 // asks the module for the EFB data like the app does; efb_test.mjs <wasm> <lat> <lon> <seconds> <station> <out.json>
-import fs from 'fs'; const [,,file,la,lo,secs,station,out]=process.argv; let I,mem,cb,ping,now=1000n*1000000000n; const ep=1798456200n*1000000000n,q=[]; let no=100; const S=[];
+import fs from 'fs'; const [,,file,la,lo,secs,station,out]=process.argv; let I,mem,cb,ping,now=1000n*1000000000n; const ep=1800406800n*1000000000n,q=[]; let no=100; const S=[];
 const dv=()=>new DataView(mem.buffer),u8=()=>new Uint8Array(mem.buffer),str=(p,n)=>{const b=u8();let e=p;while(b[e]&&(!n||e<p+n))e++;return Buffer.from(b.slice(p,e)).toString()};
 const msg=(id,n,f)=>{const b=Buffer.alloc(n);b.writeUInt32LE(n,0);b.writeUInt32LE(id,8);f&&f(b);q.push(b)};
 const env={SimConnect_Open:h=>{dv().setBigUint64(h,1n,true);msg(2,300);return 0},SimConnect_CallDispatch:(h,f)=>{cb=I.exports.__indirect_function_table.get(f);return 0},SimConnect_AICreateSimulatedObject:(h,t,p,r)=>{const o=++no;msg(12,20,b=>{b.writeUInt32LE(r,12);b.writeUInt32LE(o,16)});return 0},
