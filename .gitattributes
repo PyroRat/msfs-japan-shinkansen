@@ -1,0 +1,10 @@
+# generated files and data: git diff and git show only say that they changed (git diff --text shows them)
+sdk-project/PackageSources/scene/*.xml -diff linguist-generated
+sdk-project/PackageSources/modelLib/** -diff linguist-generated
+community/**/*.gltf -diff linguist-generated
+community/**/layout.json -diff linguist-generated
+infra/data/** -diff linguist-generated
+drive/run/** -diff linguist-generated
+fahrplan/zuege.json -diff linguist-generated
+efb/ShinkansenMap.js -diff linguist-generated
+efb/strecke.json -diff linguist-generated

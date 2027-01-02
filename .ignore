@@ -1,0 +1,13 @@
+# For ripgrep and the search of coding agents only, git does not read this file: generated files and data. Search them with rg -u or by name.
+sdk-project/PackageSources/modelLib/
+sdk-project/PackageSources/scene/
+sdk-project/PackageSources/SimObjects/
+community/
+infra/data/
+drive/run/
+fahrplan/zuege.json
+efb/ShinkansenMap.js
+efb/strecke.json
+*.gltf
+*.bin
+layout.json
